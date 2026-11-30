@@ -14,7 +14,7 @@ The nRF7120 DK requires additional Wi-Fi firmware patch options for Matter over 
 
             .. code-block:: console
 
-               -DCONFIG_CHIP_WIFI=y -DCONFIG_WIFI_NRF71_PATCH=y
+               -DCONFIG_CHIP_WIFI=y -DCONFIG_NRF71_WIFI_PATCH=y
 
       .. group-tab:: Command line
 
@@ -22,4 +22,4 @@ The nRF7120 DK requires additional Wi-Fi firmware patch options for Matter over 
 
          .. code-block:: console
 
-            west build -b nrf7120dk/nrf7120/cpuapp -- -DCONFIG_CHIP_WIFI=y -DCONFIG_WIFI_NRF71_PATCH=y
+            west build -b nrf7120dk/nrf7120/cpuapp -- -DCONFIG_CHIP_WIFI=y -DCONFIG_NRF71_WIFI_PATCH=y
