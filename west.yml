@@ -10,7 +10,7 @@ manifest:
     - name: nrf
       remote: ncs
       repo-path: sdk-nrf
-      revision: v3.5.0-preview4
+      revision: 925d497fcb2fcf7d1ed0b7e71a28837200ef051b
       import: true
     - name: matter
       remote: ncs
