@@ -10,13 +10,13 @@ manifest:
     - name: nrf
       remote: ncs
       repo-path: sdk-nrf
-      revision: v3.5.0-preview4
+      revision: v3.5.0-preview6
       import: true
     - name: matter
       remote: ncs
       path: modules/lib/matter
       repo-path: sdk-connectedhomeip
-      revision: 65d3380f26d5d4848179b7af5caf64e3514104c9
+      revision: c46fe07272d136fbc28eef263a55fe2f2aa66e9b
       submodules:
         - name: nlio
           path: third_party/nlio/repo

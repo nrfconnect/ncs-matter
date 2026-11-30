@@ -547,7 +547,7 @@ Configuring the number of Bluetooth LE bridged devices
 
             .. group-tab:: |nRFVSC|
 
-               Add ``-DCONFIG_CHIP_WIFI=y -DCONFIG_WIFI_NRF71_PATCH=y -DCONFIG_BRIDGED_DEVICE_BT=y -DEXTRA_CONF_FILE="bt_max_connections_app.conf"`` to **Extra CMake arguments** in your build configuration.
+               Add ``-DCONFIG_CHIP_WIFI=y -DCONFIG_NRF71_WIFI_PATCH=y -DCONFIG_BRIDGED_DEVICE_BT=y -DEXTRA_CONF_FILE="bt_max_connections_app.conf"`` to **Extra CMake arguments** in your build configuration.
 
             .. group-tab:: Command line
 
@@ -556,7 +556,7 @@ Configuring the number of Bluetooth LE bridged devices
                .. parsed-literal::
                   :class: highlight
 
-                  west build -b nrf7120dk/nrf7120/cpuapp -- -DCONFIG_CHIP_WIFI=y -DCONFIG_WIFI_NRF71_PATCH=y -DCONFIG_BRIDGED_DEVICE_BT=y -DEXTRA_CONF_FILE="bt_max_connections_app.conf"
+                  west build -b nrf7120dk/nrf7120/cpuapp -- -DCONFIG_CHIP_WIFI=y -DCONFIG_NRF71_WIFI_PATCH=y -DCONFIG_BRIDGED_DEVICE_BT=y -DEXTRA_CONF_FILE="bt_max_connections_app.conf"
 
 Configuring Bluetooth LE connection and scan parameters
 -------------------------------------------------------
