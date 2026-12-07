@@ -7,19 +7,15 @@ nRF7120 DK preview
 
    The |addon| provides nRF7120 DK support as an experimental preview for evaluation purposes only.
 
-.. note::
-
-   The nRF7120 SoC is also capable of supporting Thread over IEEE 802.15.4.
-   However, Thread is not supported in this preview release.
-
 Overview
 ********
 
-The preview lets you evaluate selected Matter over Wi-Fi samples on the nRF7120 DK.
-The nRF7120 combines an application processor, a Wi-Fi 6 radio, and a multiprotocol radio for Bluetooth LE in a single SoC.
+The preview lets you evaluate selected Matter over Wi-Fi and Matter over Thread samples on the nRF7120 DK.
+The nRF7120 combines an application processor, a Wi-Fi 6 radio, and a multiprotocol radio for IEEE 802.15.4 and Bluetooth LE in a single SoC.
 As a result, the Matter application and the Wi-Fi and Bluetooth LE stacks can run on the same device without an external Wi-Fi companion chip.
 This is a significant improvement over the nRF54LM20 SoC, which requires an external nRF7002-EB II shield for Wi-Fi support.
 For information about the nRF7120 Matter over Wi-Fi architecture, see :ref:`ug_matter_overview_architecture_integration_designs_wifi`.
+For information about the Matter over Thread architecture, see :ref:`ug_matter_overview_architecture_integration_designs_thread`.
 For more information about the nRF71 Series, see the `nRF71 Series product documentation <https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/app_dev/device_guides/nrf71/index.html#ug-nrf71>`_.
 
 Supported samples

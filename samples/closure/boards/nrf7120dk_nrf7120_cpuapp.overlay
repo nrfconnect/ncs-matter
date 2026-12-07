@@ -28,10 +28,10 @@
 };
 
 &pwm20 {
-	status = "okay";
 	pinctrl-0 = <&pwm_default>;
 	pinctrl-1 = <&pwm_sleep>;
 	pinctrl-names = "default", "sleep";
+	status = "okay";
 };
 
 &pinctrl {
@@ -47,11 +47,6 @@
 			low-power-enable;
 		};
 	};
-};
-
-/* TODO: gpio4 has no gpiote instance assigned in the dtsi file */
-&gpio4 {
-	gpiote-instance = <&gpiote20>;
 };
 
 &wdt31 {

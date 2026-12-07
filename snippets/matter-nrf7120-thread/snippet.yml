@@ -1,0 +1,3 @@
+name: matter-nrf7120-thread
+append:
+  SB_EXTRA_CONF_FILE: sysbuild.conf

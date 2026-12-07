@@ -37,6 +37,26 @@ config MATTER_ADD_ON_OTA_IMAGE_FILE_NAME
 	help
 	  Provides the file name of the generated Matter OTA image in the build directory.
 
+config MATTER_NRF7120_TRANSPORT_SELECTION
+	bool
+	help
+	  Enable transport selection for samples that support both Wi-Fi and Thread
+	  on the nRF7120 DK.
+
+choice MATTER_NRF7120_TRANSPORT
+	prompt "Matter transport on the nRF7120 DK"
+	depends on BOARD_NRF7120DK_NRF7120_CPUAPP
+	depends on MATTER_NRF7120_TRANSPORT_SELECTION
+	default MATTER_NRF7120_WIFI
+
+config MATTER_NRF7120_WIFI
+	bool "Wi-Fi"
+
+config MATTER_NRF7120_THREAD
+	bool "Thread"
+
+endchoice
+
 config MATTER_NRF7002EB_INVERSED_PINOUT
 	bool "Use nRF7002EB pinout for nRF54LM20DK v0.5.1"
 	default y
