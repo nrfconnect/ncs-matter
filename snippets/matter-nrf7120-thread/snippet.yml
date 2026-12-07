@@ -1,0 +1,4 @@
+name: matter-nrf7120-thread
+append:
+  EXTRA_CONF_FILE: nrf7120_thread.conf
+  EXTRA_DTC_OVERLAY_FILE: nrf7120_disable_wifi.overlay

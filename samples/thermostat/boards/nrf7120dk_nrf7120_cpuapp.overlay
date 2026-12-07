@@ -22,7 +22,3 @@
 &wdt31 {
 	status = "okay";
 };
-
-&wifi {
-	status = "okay";
-};

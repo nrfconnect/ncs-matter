@@ -33,13 +33,7 @@ function(${SYSBUILD_CURRENT_MODULE_NAME}_pre_image_cmake)
   endif()
 
   if(SB_CONFIG_SOC_NRF7120)
-    set(nrf7120_wifi_patch_dtsi
-      "${ZEPHYR_NRFXLIB_MODULE_DIR}/dts/vendor/nordic/wifi/nrf7120_wifi_patch_0_1_0.dtsi")
-    if(SB_CONFIG_BOOTLOADER_MCUBOOT)
-      set(nrf7120_wifi_patch_dtsi
-        "${ZEPHYR_NRFXLIB_MODULE_DIR}/dts/vendor/nordic/wifi/nrf7120_wifi_patch_0_1_0_mcuboot.dtsi")
-    endif()
-    add_overlay_dts(${DEFAULT_IMAGE} "${nrf7120_wifi_patch_dtsi}")
+    add_overlay_dts(${DEFAULT_IMAGE} "${ZEPHYR_NRFXLIB_MODULE_DIR}/dts/vendor/nordic/wifi/nrf7120_wifi_patch_0_1_0.dtsi")
   endif()
 
 endfunction(${SYSBUILD_CURRENT_MODULE_NAME}_pre_image_cmake)
