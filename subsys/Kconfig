@@ -136,6 +136,9 @@ config MATTER_USE_DEFAULT_BUTTON_HANDLER
 	  When enabled, the button handler responsible for factory reset and DFU is used alongside
 	  application handler. In order to override this handler, disable this config.
 
+config NRF71_WIFI_PATCH
+	default y if NRF71_WIFI
+
 choice MATTER_ZAP_GENERATION_MODE
 	prompt "Matter ZAP generation mode"
 	default MATTER_ZAP_GENERATION_BUILD_TIME
