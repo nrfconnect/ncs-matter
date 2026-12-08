@@ -18,6 +18,42 @@ Required changes
 
 The following changes are mandatory to make your application work in the same way as in previous releases.
 
+Matter SDK from the upstream repository
+=======================================
+
+.. toggle::
+
+   The |addon| manifest no longer uses the |NCS| fork of the Matter SDK.
+   The ``matter`` project in the :file:`west.yml` file points to the ``v1.7-branch`` branch of the upstream `Matter GitHub repository`_.
+   The project keeps the :file:`modules/lib/matter` path, and the Zephyr module keeps the ``connectedhomeip`` name, so the ``ZEPHYR_CONNECTEDHOMEIP_MODULE_DIR`` variable still points to the Matter SDK.
+
+   To update an existing workspace, complete the following steps:
+
+   1. If you have local changes in the :file:`modules/lib/matter` directory, rebase them on top of the upstream ``v1.7-branch`` branch.
+      Changes that are based on the |NCS| fork might not apply to the upstream repository.
+   #. Update the workspace:
+
+      .. code-block:: console
+
+         west update
+
+   #. Build your application with a pristine build directory, for example by passing the ``-p`` option to the ``west build`` command.
+
+ZAP tool installation directory
+===============================
+
+.. toggle::
+
+   The ``west zap-*`` commands and the build system install the ZAP tool into the :file:`.zap-install` directory in the |addon| repository, for example :file:`ncs-matter/.zap-install`.
+   Previously, the ZAP tool was installed into the :file:`.zap-install` directory in the Matter SDK, that is :file:`modules/lib/matter/.zap-install`, where it was reported as an untracked directory.
+
+   The build system removes the previous installation from the Matter SDK when it installs the ZAP tool automatically.
+   If you added the previous directory to :envvar:`PATH` or set :kconfig:option:`CONFIG_MATTER_ZAP_CLI_INSTALL_PATH` to it, update the path to point to the new directory:
+
+   .. code-block:: console
+
+      export PATH="${ZEPHYR_BASE}/../ncs-matter/.zap-install:${PATH}"
+
 Build-time ZAP code generation
 ==============================
 
@@ -31,7 +67,7 @@ Build-time ZAP code generation
 
    .. important::
 
-      On the first build of a sample, the build system downloads and installs the ZAP tool into the Matter SDK :file:`.zap-install` directory.
+      On the first build of a sample, the build system downloads and installs the ZAP tool into the |addon| :file:`.zap-install` directory.
       This happens automatically when :kconfig:option:`CONFIG_MATTER_ZAP_CLI_INSTALL_PATH` is empty and ``zap-cli`` is not already available on :envvar:`PATH`.
       The download runs once for each Matter SDK revision.
       Later builds reuse the installed tool.
@@ -39,7 +75,7 @@ Build-time ZAP code generation
    You can provide ``zap-cli`` in one of the following ways:
 
    * Leave both :envvar:`PATH` and :kconfig:option:`CONFIG_MATTER_ZAP_CLI_INSTALL_PATH` unset and let the build system install ZAP automatically (recommended for most users).
-   * Add the Matter SDK :file:`.zap-install` directory to :envvar:`PATH` before building.
+   * Add the |addon| :file:`.zap-install` directory to :envvar:`PATH` before building.
    * Set :kconfig:option:`CONFIG_MATTER_ZAP_CLI_INSTALL_PATH` to the directory that contains ``zap-cli``.
 
    .. rubric:: Automatic ZAP installation (default)
@@ -69,21 +105,21 @@ Build-time ZAP code generation
 
       .. group-tab:: |nRFVSC|
 
-         Before building, add the Matter SDK :file:`.zap-install` directory to :envvar:`PATH` in the terminal session used by the extension, then build the application as usual.
+         Before building, add the |addon| :file:`.zap-install` directory to :envvar:`PATH` in the terminal session used by the extension, then build the application as usual.
 
          .. code-block:: console
 
-            export PATH="${ZEPHYR_BASE}/../modules/lib/matter/.zap-install:${PATH}"
+            export PATH="${ZEPHYR_BASE}/../ncs-matter/.zap-install:${PATH}"
 
          Alternatively, add the same export to your shell startup file so it applies to every |nRFVSC| terminal session.
 
       .. group-tab:: Command line
 
-         Export the Matter SDK :file:`.zap-install` directory on :envvar:`PATH`, then build the sample:
+         Export the |addon| :file:`.zap-install` directory on :envvar:`PATH`, then build the sample:
 
          .. code-block:: console
 
-            export PATH="${ZEPHYR_BASE}/../modules/lib/matter/.zap-install:${PATH}"
+            export PATH="${ZEPHYR_BASE}/../ncs-matter/.zap-install:${PATH}"
             west build -b nrf52840dk/nrf52840
 
    .. rubric:: Provide an explicit ZAP install path
@@ -103,7 +139,7 @@ Build-time ZAP code generation
 
          .. code-block:: console
 
-            west build -b nrf52840dk/nrf52840 -- -DCONFIG_MATTER_ZAP_CLI_INSTALL_PATH=\"${ZEPHYR_BASE}/../modules/lib/matter/.zap-install\"
+            west build -b nrf52840dk/nrf52840 -- -DCONFIG_MATTER_ZAP_CLI_INSTALL_PATH=\"${ZEPHYR_BASE}/../ncs-matter/.zap-install\"
 
 .. _migration_200_recommended:
 

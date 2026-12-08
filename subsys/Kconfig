@@ -154,7 +154,7 @@ config MATTER_ZAP_CLI_INSTALL_PATH
 	help
 	  Optional path to a preinstalled ZAP package directory that contains the
 	  zap-cli binary. When empty, the build automatically installs ZAP into
-	  the Matter SDK .zap-install directory before running code generation.
+	  the ncs-matter .zap-install directory before running code generation.
 
 rsource "persistent_storage/Kconfig"
 rsource "watchdog/Kconfig"

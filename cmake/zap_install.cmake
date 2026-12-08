@@ -66,13 +66,27 @@ function(ncs_matter_expose_zap_cli ZAP_CLI_DIR)
     "${ZAP_CLI_DIR} to PATH yourself before building.")
 endfunction()
 
+# Earlier versions installed ZAP into the Matter SDK, where it shows up as an
+# untracked directory. Remove that installation. A link is removed without
+# touching its target.
+function(ncs_matter_remove_legacy_zap_install)
+  set(legacy_zap_dir "${CHIP_ROOT}/.zap-install")
+  if(IS_SYMLINK "${legacy_zap_dir}")
+    file(REMOVE "${legacy_zap_dir}")
+  elseif(IS_DIRECTORY "${legacy_zap_dir}")
+    message(STATUS "Removing legacy ZAP installation: ${legacy_zap_dir}")
+    file(REMOVE_RECURSE "${legacy_zap_dir}")
+  endif()
+endfunction()
+
 function(ncs_matter_ensure_zap_cli)
   string(CONFIGURE "${CONFIG_MATTER_ZAP_CLI_INSTALL_PATH}" manual_zap_dir)
 
   if(NOT "${manual_zap_dir}" STREQUAL "")
     set(zap_dir "${manual_zap_dir}")
   else()
-    set(zap_dir "${CHIP_ROOT}/.zap-install")
+    # Kept in the ncs-matter repository, which ignores it, so that the Matter SDK stays clean.
+    set(zap_dir "${ZEPHYR_NCS_MATTER_MODULE_DIR}/.zap-install")
 
     set(zap_lock_file "${zap_dir}/.install.lock")
     file(MAKE_DIRECTORY "${zap_dir}")
@@ -82,8 +96,11 @@ function(ncs_matter_ensure_zap_cli)
       message(FATAL_ERROR "Failed to acquire ZAP install lock (${zap_lock_file}): ${lock_result}")
     endif()
 
+    ncs_matter_remove_legacy_zap_install()
+
     execute_process(
-      COMMAND "${Python3_EXECUTABLE}" -X utf8 "${NCS_MATTER_ZAP_INSTALL_SCRIPT}" -m "${CHIP_ROOT}"
+      COMMAND "${Python3_EXECUTABLE}" -X utf8 "${NCS_MATTER_ZAP_INSTALL_SCRIPT}"
+              -m "${CHIP_ROOT}" -i "${zap_dir}"
       RESULT_VARIABLE zap_install_result
     )
 

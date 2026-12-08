@@ -15,6 +15,11 @@ Changelog
   * The |NCS| version to v3.4.2.
   * The ``Nrf::Matter::IdentifyCluster`` class to use the code-driven Matter SDK Identify cluster implementation directly, instead of the legacy ``Identify`` wrapper.
     The cluster is registered automatically when you create an ``Nrf::Matter::IdentifyCluster`` object.
+  * The Matter SDK to the ``v1.7-branch`` branch of the upstream `Matter GitHub repository`_, instead of the |NCS| fork of the Matter SDK.
+    See the :ref:`migration_200` page for the steps required to update an existing workspace.
+  * The ZAP tool installation directory to :file:`.zap-install` in the |addon| repository, instead of the Matter SDK repository.
+    The repository ignores the directory, so the Matter SDK no longer contains untracked files after a build.
+    The build system removes the previous installation from the Matter SDK automatically.
 
 * Fixed:
 
@@ -26,4 +31,5 @@ Changelog
 Matter fork
 ***********
 
-|no_changes_yet_note|
+The |addon| no longer uses the |NCS| fork of the Matter SDK.
+It uses the Matter SDK from the upstream `Matter GitHub repository`_.
