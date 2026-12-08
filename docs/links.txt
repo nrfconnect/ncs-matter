@@ -93,6 +93,7 @@
 .. _nrf54l15dk: https://nrfconnectdocs.nordicsemi.com/ncs/|ncs_version|/zephyr/boards/nordic/nrf54l15dk/doc/index.html
 .. _nrf54l15tag: https://nrfconnectdocs.nordicsemi.com/ncs/|ncs_version|/zephyr/boards/nordic/nrf54l15tag/doc/index.html
 .. _nrf54lm20dk: https://nrfconnectdocs.nordicsemi.com/ncs/|ncs_version|/zephyr/boards/nordic/nrf54lm20dk/doc/index.html
+.. _nrf54lc10dk: https://nrfconnectdocs.nordicsemi.com/ncs/|ncs_version|/zephyr/boards/nordic/nrf54lc10dk/doc/index.html
 
 .. ### Matter documentation backtick links (from sdk-nrf links.txt)
 

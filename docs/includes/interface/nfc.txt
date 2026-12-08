@@ -1,3 +1,9 @@
 NFC port with antenna attached:
     Optionally used for obtaining the onboarding information from the Matter accessory device to start the commissioning the device procedure while using a commercial ecosystem.
     See the `Testing with commercial ecosystem`_ section.
+
+    .. note::
+       The nRF54LC10 DK does not provide NFC hardware.
+       For ``nrf54lc10dk/nrf54lc10a/cpuapp`` builds, the |matter_type| disables :kconfig:option:`CONFIG_CHIP_NFC_ONBOARDING_PAYLOAD` by default.
+       The nRF54LC10A SoC does not include an NFC (NFCT) peripheral, so NFC-based Matter commissioning is not available on nRF54LC10A-based designs.
+       Disabling NFC on the nRF54LC10 DK does not prevent you from enabling NFC commissioning on other Matter targets that provide supported NFC hardware; see :ref:`ug_matter_nfc_commissioning`.

@@ -37,9 +37,16 @@ constexpr uint8_t kDefaultMinLevel = 0;
 constexpr uint8_t kDefaultMaxLevel = 254;
 
 Nrf::Matter::IdentifyCluster sIdentifyCluster(kLightEndpointId, true, []() {
-	Nrf::PostTask([] { Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).Set(false); });
 #if defined(CONFIG_PWM)
+	Nrf::PostTask([] { Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).Set(false); });
 	Nrf::PostTask([] { AppTask::Instance().GetPWMDevice().ApplyLevel(); });
+#else
+	Nrf::PostTask([] {
+		bool onOff = false;
+
+		Clusters::OnOff::Attributes::OnOff::Get(kLightEndpointId, &onOff);
+		Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).Set(onOff);
+	});
 #endif
 });
 
@@ -80,6 +87,7 @@ void AppTask::LightingActionEventHandler(const LightingEvent &event)
 	}
 #else
 	Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).Set(!Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).GetState());
+	Instance().UpdateClusterState();
 #endif
 }
 
