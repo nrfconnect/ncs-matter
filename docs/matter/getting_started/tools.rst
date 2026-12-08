@@ -21,6 +21,8 @@ To build and develop Matter applications, you need the `GN`_ meta-build system.
 This system generates the Ninja files that the |addon| uses.
 
 The GN is automatically installed with the |addon|'s toolchain when you install the |NCS| (see `Installing the nRF Connect SDK`_).
+If the GN version found in the ``PATH`` is older than the version required by the Matter SDK (at least 2211), the build system downloads the GN version used by the Matter SDK into the :file:`.gn-install` directory within the |addon| and uses it.
+To always use the GN found in the ``PATH``, for example when building without network access, disable the :kconfig:option:`CONFIG_MATTER_GN_INSTALL` Kconfig option.
 If you are updating from the |NCS| version earlier than v1.5.0, see the following GN installation instructions.
 
 .. toggle:: GN installation instructions
