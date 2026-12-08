@@ -80,6 +80,8 @@ documentation:
         - nrf54l15dk_nrf54l15_cpuapp_tfm
       nrf54l10:
         - nrf54l15dk_nrf54l10_cpuapp
+      nrf54lc10:
+        - nrf54lc10dk_nrf54lc10a_cpuapp
       nrf54l15tag:
         - nrf54l15tag_nrf54l15_cpuapp
       nrf54lm20:
@@ -107,6 +109,7 @@ documentation:
       thingy53_nrf5340_cpuapp: "Nordic Thingy:53"
       nrf54l15dk_nrf54l15_cpuapp: "nRF54L15 DK"
       nrf54l15dk_nrf54l10_cpuapp: "nRF54L10 emulation on nRF54L15 DK"
+      nrf54lc10dk_nrf54lc10a_cpuapp: "nRF54LC10 DK"
       nrf54lm20dk_nrf54lm20a_cpuapp: "nRF54LM20 DK"
       nrf54lm20dk_nrf54lm20b_cpuapp: "nRF54LM20 DK"
       nrf54l15dk_nrf54l15_cpuapp_internal: "nRF54L15 DK with internal memory only"
@@ -122,6 +125,7 @@ documentation:
       nrf54l15dk_nrf54l15_cpuapp_ns_tfm: "nRF54L15 DK with TF-M"
       nrf54l15dk_nrf54l15_cpuapp_tfm: "nRF54L15 DK with TF-M"
       nrf54l15dk_nrf54l10_cpuapp: "nRF54L10 emulation on nRF54L15 DK"
+      nrf54lc10dk_nrf54lc10a_cpuapp: "nRF54LC10 DK"
       nrf54lm20dk_nrf54lm20a_cpuapp_internal: "nRF54LM20 DK with internal memory only"
       nrf54lm20dk_nrf54lm20b_cpuapp_internal: "nRF54LM20 DK with internal memory only"
       nrf54l15tag_nrf54l15_cpuapp: "nRF54L15 DK with internal memory only"

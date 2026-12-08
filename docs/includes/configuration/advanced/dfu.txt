@@ -23,9 +23,19 @@ Device firmware upgrade support
    * nRF52840 DK
    * nRF5340 DK
    * nRF54L10 DK
+   * nRF54LC10A SoC
 
    You can run DFU without external flash memory on the nRF54L15 and nRF54LM20 DKs using the `MCUboot image compression`_ feature.
    To see if the |matter_type| supports this feature, check whether the ``internal`` build configuration is available in the build configuration table.
+
+   .. note::
+      DFU is not enabled by default on the nRF54LC10 DK (``nrf54lc10dk/nrf54lc10a/cpuapp``).
+      DFU is supported on the nRF54LC10A SoC when the design includes external flash, but the nRF54LC10 DK is not populated with external flash.
+      Without external flash there is not enough space for two application images, which any DFU method requires (Matter OTA, SMP, and similar).
+      Matter samples for this target therefore use a single application slot (MCUboot single-app mode) and disable Matter OTA in the sysbuild configuration.
+      To add DFU on nRF54LC10A hardware, connect external flash, define the additional partitions for image swap, and enable the DFU-related Kconfig options for your build.
+      For partition layout examples, see :file:`dts/nrf54l10_cpuapp_partitions.dtsi` in the Matter add-on repository.
+      See :ref:`ncs_matter_hw_requirements_external_flash` for more information.
 
    .. tabs::
 
