@@ -21,7 +21,8 @@ For more information about the nRF71 Series, see the `nRF71 Series product docum
 Supported samples
 *****************
 
-The nRF7120 DK preview supports the following samples:
+The following samples support Matter over Wi-Fi and Matter over Thread.
+Wi-Fi is the default transport:
 
 * :ref:`Matter light bulb <matter_light_bulb_sample_preview>`
 * :ref:`Matter light switch <matter_light_switch_sample_preview>`
@@ -30,20 +31,34 @@ The nRF7120 DK preview supports the following samples:
 * :ref:`Matter closure <matter_closure_sample_preview>`
 * :ref:`Matter bridge <matter_bridge_sample_preview>`
 
+The following samples use Matter over Thread only on the nRF7120 DK:
+
+* :ref:`Matter window covering <matter_window_covering_sample_preview>`
+* :ref:`Matter smoke CO alarm <matter_smoke_co_alarm_sample_preview>`
+* :ref:`Matter temperature sensor <matter_temperature_sensor_sample_preview>`
+* :ref:`Matter contact sensor <matter_contact_sensor_sample_preview>`
+* :ref:`Matter manufacturer-specific <matter_manufacturer_specific_sample_preview>`
+
 Building a sample
 *****************
 
 Complete the :ref:`setup instructions <ncs_matter_setup>` before building a sample.
-Navigate to the directory of a supported sample and use the following build configuration:
 
-.. include:: /includes/building_and_running/nrf7120_wifi.txt
+Wi-Fi and Thread samples
+========================
+
+.. include:: /includes/building_and_running/nrf7120_wifi_thread.txt
+
+Thread-only samples
+===================
+
+.. include:: /includes/building_and_running/nrf7120_thread.txt
 
 Limitations
 ***********
 
 The preview has the following limitations:
 
-* Matter support is limited to Matter over Wi-Fi.
 * Device Firmware Update (DFU) is not supported.
 * MCUboot is not supported.
 * Device Attestation Certificate (DAC) private key migration is not supported because MRAM does not currently support clearing factory data.

@@ -1,6 +1,6 @@
 .. |matter_name| replace:: Window covering
 .. |matter_type| replace:: sample
-.. |matter_dks_thread| replace:: ``nrf52840dk/nrf52840``, ``nrf5340dk/nrf5340/cpuapp``, ``nrf54l15dk/nrf54l15/cpuapp``, ``nrf54lm20dk/nrf54lm20b/cpuapp``, and ``nrf54lm20dk/nrf54lm20a/cpuapp`` board targets
+.. |matter_dks_thread| replace:: ``nrf52840dk/nrf52840``, ``nrf5340dk/nrf5340/cpuapp``, ``nrf54l15dk/nrf54l15/cpuapp``, ``nrf54lm20dk/nrf54lm20b/cpuapp``, ``nrf54lm20dk/nrf54lm20a/cpuapp``, and ``nrf7120dk/nrf7120/cpuapp`` board targets
 .. |matter_dks_internal| replace:: nRF54LM20 DK
 .. |matter_dks_tfm| replace:: ``nrf54l15dk/nrf54l15/cpuapp`` board target
 .. |sample path| replace:: :file:`samples/matter/window_covering`
@@ -131,11 +131,11 @@ First Button:
 
 Second Button:
    When pressed once and released, it moves the window cover towards the open position by one step.
-   Depending on the movement mode of the cover (see `Overview`_), the button decreases the brightness of either  **LED 2** for the lift mode or **LED 3** for the tilt mode.
+   Depending on the movement mode of the cover (see `Overview`_), the button decreases the brightness of the **second LED** for lift mode or the **third LED** for tilt mode.
 
 Third Button:
    When pressed once and released, it moves the cover towards the closed position by one step.
-   Depending on the movement mode of the cover (see `Overview`_), the button increases the brightness of either  **LED 2** for the lift mode or **LED 3** for the tilt mode.
+   Depending on the movement mode of the cover (see `Overview`_), the button increases the brightness of the **second LED** for lift mode or the **third LED** for tilt mode.
 
 Second and Third Buttons:
    When pressed at the same time, they toggle the cover movement mode between lift and tilt.
@@ -157,6 +157,11 @@ Building and running
 .. include:: /includes/building_and_running/intro.txt
 
 |matter_ble_advertising_auto|
+
+nRF7120 DK build configuration
+==============================
+
+.. include:: /includes/building_and_running/nrf7120_thread.txt
 
 Testing
 *******

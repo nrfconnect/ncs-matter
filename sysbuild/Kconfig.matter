@@ -43,14 +43,21 @@ config MATTER_NRF7120_TRANSPORT_SELECTION
 	  Enable transport selection for samples that support both Wi-Fi and Thread
 	  on the nRF7120 DK.
 
+config MATTER_NRF7120_THREAD_ONLY
+	bool
+	help
+	  Restrict the sample to Thread on the nRF7120 DK.
+
 choice MATTER_NRF7120_TRANSPORT
 	prompt "Matter transport on the nRF7120 DK"
 	depends on BOARD_NRF7120DK_NRF7120_CPUAPP
-	depends on MATTER_NRF7120_TRANSPORT_SELECTION
+	depends on MATTER_NRF7120_TRANSPORT_SELECTION || MATTER_NRF7120_THREAD_ONLY
+	default MATTER_NRF7120_THREAD if MATTER_NRF7120_THREAD_ONLY
 	default MATTER_NRF7120_WIFI
 
 config MATTER_NRF7120_WIFI
 	bool "Wi-Fi"
+	depends on !MATTER_NRF7120_THREAD_ONLY
 
 config MATTER_NRF7120_THREAD
 	bool "Thread"

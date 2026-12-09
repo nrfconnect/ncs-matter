@@ -7,6 +7,9 @@
 config MATTER_ADD_ON
 	default y
 
+config MATTER_NRF7120_THREAD_ONLY
+	default y
+
 #### Radio core selection
 config NRF_DEFAULT_IPC_RADIO
 	default y
@@ -21,9 +24,13 @@ config NETCORE_IPC_RADIO_IEEE802154
 config NETCORE_IPC_RADIO_BT_HCI_IPC
 	default y if SOC_SERIES_NRF53
 
+#### Matter OTA
+config MATTER_ADD_ON_OTA
+	default n if BOARD_NRF7120DK_NRF7120_CPUAPP
+
 #### Bootloader
 choice BOOTLOADER
-	default BOOTLOADER_MCUBOOT if !BOARD_NRF21540DK
+	default BOOTLOADER_MCUBOOT if !BOARD_NRF21540DK && !BOARD_NRF7120DK_NRF7120_CPUAPP
 endchoice
 
 if BOOTLOADER_MCUBOOT

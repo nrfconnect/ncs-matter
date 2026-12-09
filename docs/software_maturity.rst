@@ -221,7 +221,7 @@ The following table indicates the software maturity levels of the support for ea
          * - **Matter commissioning over IP**
            - Experimental
          * - **Matter over Thread**
-           - --
+           - Experimental
          * - **Matter over Wi-Fi**
            - Experimental
          * - **OTA DFU over Matter**

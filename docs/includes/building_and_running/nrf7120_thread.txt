@@ -1,0 +1,20 @@
+Sysbuild selects Matter over Thread automatically on the nRF7120 DK.
+No transport snippet or extra CMake arguments are needed.
+
+.. toggle::
+
+   To build the sample for the nRF7120 DK:
+
+   .. tabs::
+
+      .. group-tab:: |nRFVSC|
+
+         Follow the steps for `building an application <How to build an application_>`_ in |nRFVSC| and select the ``nrf7120dk/nrf7120/cpuapp`` board target.
+
+      .. group-tab:: Command line
+
+         Run the following command from the sample directory:
+
+         .. code-block:: console
+
+            west build -b nrf7120dk/nrf7120/cpuapp
