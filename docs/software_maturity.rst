@@ -123,6 +123,7 @@ The following table indicates the software maturity levels of the support for ea
          * - Feature
            - nRF54L05
            - nRF54L10
+           - nRF54LC10A
            - nRF54L15
            - nRF54LM20A
            - nRF54LM20B
@@ -131,6 +132,7 @@ The following table indicates the software maturity levels of the support for ea
            - nRF54LS05B
          * - **Matter - OTA DFU over Bluetooth LE**
            - --
+           - Supported
            - Supported
            - Supported
            - Supported
@@ -144,12 +146,14 @@ The following table indicates the software maturity levels of the support for ea
            - Supported
            - Supported
            - Supported
+           - Supported
            - --
            - --
            - --
          * - **Matter commissioning over Bluetooth LE with NFC onboarding**
            - --
            - Supported
+           - --
            - Supported
            - Supported
            - Supported
@@ -158,6 +162,7 @@ The following table indicates the software maturity levels of the support for ea
            - --
          * - **Matter commissioning over Bluetooth LE with QR code onboarding**
            - --
+           - Supported
            - Supported
            - Supported
            - Supported
@@ -171,11 +176,13 @@ The following table indicates the software maturity levels of the support for ea
            - Supported
            - Supported
            - Supported
+           - Supported
            - --
            - --
            - --
          * - **Matter over Thread**
            - --
+           - Supported
            - Supported
            - Supported
            - Supported
@@ -187,6 +194,7 @@ The following table indicates the software maturity levels of the support for ea
            - --
            - --
            - --
+           - --
            - Supported
            - Supported
            - --
@@ -194,6 +202,7 @@ The following table indicates the software maturity levels of the support for ea
            - --
          * - **OTA DFU over Matter**
            - --
+           - Supported
            - Supported
            - Supported
            - Supported

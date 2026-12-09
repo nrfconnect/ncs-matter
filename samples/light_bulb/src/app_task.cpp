@@ -44,6 +44,7 @@ Nrf::Matter::IdentifyCluster sIdentifyCluster(kLightEndpointId, true, []() {
 	Nrf::PostTask([] {
 		bool onOff = false;
 
+		StackLock lock;
 		Clusters::OnOff::Attributes::OnOff::Get(kLightEndpointId, &onOff);
 		Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).Set(onOff);
 	});

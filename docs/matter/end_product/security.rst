@@ -115,6 +115,12 @@ This is a reference configuration that can be modified in the production firmwar
      - CRACEN [2]_
      - Yes
      - Hardware Unique Key (HUK) + Key Management Unit (KMU)
+   * - nRF54LC10A SoC
+     - Thread
+     - PSA Crypto API
+     - CRACEN [2]_
+     - Yes
+     - Hardware Unique Key (HUK) + Key Management Unit (KMU)
    * - nRF54LM20A and nRF54LM20B SoCs
      - Thread
      - PSA Crypto API
@@ -298,6 +304,11 @@ See the following table to learn about the default secure storage backends for t
      - | Key Management Unit (KMU),
        | Trusted Firmware-M Storage (TF-M)
    * - nRF54L10 SoC
+     - Key Management Unit (KMU)
+     - | Key Management Unit (KMU),
+       | Trusted Storage library + Hardware Unique Key (Zephyr Settings),
+       | Trusted Storage library + SHA-256 hash (Zephyr Settings)
+   * - nRF54LC10A SoC
      - Key Management Unit (KMU)
      - | Key Management Unit (KMU),
        | Trusted Storage library + Hardware Unique Key (Zephyr Settings),
