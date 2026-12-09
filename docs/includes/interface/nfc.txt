@@ -4,6 +4,7 @@ NFC port with antenna attached:
 
     .. note::
        The nRF54LC10 DK does not provide NFC hardware.
-       For ``nrf54lc10dk/nrf54lc10a/cpuapp`` builds, the |matter_type| disables :kconfig:option:`CONFIG_CHIP_NFC_ONBOARDING_PAYLOAD` by default.
+       For the ``nrf54lc10dk/nrf54lc10a/cpuapp`` build target, the |matter_type| disables the :kconfig:option:`CONFIG_CHIP_NFC_ONBOARDING_PAYLOAD` Kconfig option by default.
        The nRF54LC10A SoC does not include an NFC (NFCT) peripheral, so NFC-based Matter commissioning is not available on nRF54LC10A-based designs.
-       Disabling NFC on the nRF54LC10 DK does not prevent you from enabling NFC commissioning on other Matter targets that provide supported NFC hardware; see :ref:`ug_matter_nfc_commissioning`.
+       Disabling NFC on the nRF54LC10 DK does not prevent you from enabling NFC commissioning on other Matter targets that provide supported NFC hardware.
+       For details, see the **NFC-based commissioning** section under **Advanced configuration options**.

@@ -126,6 +126,12 @@ Third LED:
    Indicates the tilt position of the window cover, which is represented by the brightness of the LED.
    The brightness level ranges from ``0`` to ``255``, where the brightness level set to ``0`` (switched off LED) indicates a fully opened window cover (tilted to a horizontal position) and the brightness level set to ``255`` indicates a fully closed window cover (tilted to a vertical position).
 
+   .. note::
+      On the nRF54LC10 DK, the sample builds with the :kconfig:option:`CONFIG_PWM` Kconfig option disabled.
+      The second and third LEDs do not indicate lift or tilt position through brightness.
+      Cover movement, attributes, and buttons behave as on other targets.
+      Verify lift and tilt values over Matter rather than on the indicator LEDs.
+
 First Button:
    .. include:: /includes/interface/main_button.txt
 

@@ -31,8 +31,8 @@ Device firmware upgrade support
    .. note::
       DFU is not enabled by default on the nRF54LC10 DK (``nrf54lc10dk/nrf54lc10a/cpuapp``).
       DFU is supported on the nRF54LC10A SoC when the design includes external flash, but the nRF54LC10 DK is not populated with external flash.
-      Without external flash there is not enough space for two application images, which any DFU method requires (Matter OTA, SMP, and similar).
-      Matter samples for this target therefore use a single application slot (MCUboot single-app mode) and disable Matter OTA in the sysbuild configuration.
+      Without external flash, there is not enough space for two application images, which any DFU method requires (Matter OTA, SMP, and similar).
+      Matter samples for this target use a single application slot (MCUboot single-app mode) and disable Matter OTA in the sysbuild configuration.
       To add DFU on nRF54LC10A hardware, connect external flash, define the additional partitions for image swap, and enable the DFU-related Kconfig options for your build.
       For partition layout examples, see :file:`dts/nrf54l10_cpuapp_partitions.dtsi` in the Matter add-on repository.
       See :ref:`ncs_matter_hw_requirements_external_flash` for more information.

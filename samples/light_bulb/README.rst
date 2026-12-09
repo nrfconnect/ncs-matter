@@ -104,6 +104,12 @@ Second LED:
    Additionally, the LED starts blinking evenly (500 ms on/500 ms off) when the Identify command of the Identify cluster is received on the endpoint ``1``.
    The command's argument can be used to specify the duration of the effect.
 
+   .. note::
+      On the nRF54LC10 DK, the sample builds with the :kconfig:option:`CONFIG_PWM` Kconfig option disabled and uses GPIO for the second LED.
+      The second LED shows on and off only.
+      Level Control (dimming) is not shown as LED brightness.
+      Use a Matter controller, ecosystem application, or UART logs to verify level commands.
+
 First Button:
    .. include:: /includes/interface/main_button.txt
 

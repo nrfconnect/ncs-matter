@@ -10,7 +10,9 @@ For the list of potential issues, see the :ref:`ncs_matter_known_issues` page.
 Changelog
 *********
 
-* Added nRF54LC10 DK (``nrf54lc10dk/nrf54lc10a/cpuapp``) support to the Matter Template, Temperature Sensor, Light Bulb, Smoke CO Alarm, and Window Covering samples.
+* Added nRF54LC10 DK (``nrf54lc10dk/nrf54lc10a/cpuapp``) support to the Matter Template, Temperature Sensor, and Smoke CO Alarm samples.
+
+  The nRF54LC10A SoC is experimental and is not listed in Matter certification or platform CID documentation.
 
 * Updated:
 
