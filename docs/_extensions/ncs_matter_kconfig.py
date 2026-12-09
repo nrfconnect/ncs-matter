@@ -16,10 +16,17 @@ __version__ = '0.0.1'
 _CONFIG_RE = re.compile(r'^\s*config\s+(\w+)', re.MULTILINE)
 
 
+_SKIP_DIR_NAMES = frozenset(
+    {'__pycache__', '_build_sphinx', '_build_doxygen', '.git', 'build'}
+)
+
+
 def _is_kconfig_file(path: Path) -> bool:
-    if '__pycache__' in path.parts:
+    if _SKIP_DIR_NAMES.intersection(path.parts):
         return False
     name = path.name.lower()
+    if name.endswith('.doctree'):
+        return False
     return name == 'kconfig' or name.startswith('kconfig.')
 
 
