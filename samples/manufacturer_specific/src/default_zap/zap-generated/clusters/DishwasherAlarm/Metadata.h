@@ -34,7 +34,9 @@ namespace app
 				namespace Latch
 				{
 					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(Latch::Id, BitFlags<DataModel::AttributeQualityFlags>(),
+						kMetadataEntry(Latch::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace Latch
 				namespace State
@@ -47,7 +49,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(Supported::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace Supported
 				constexpr std::array<DataModel::AttributeEntry, 3> kMandatoryMetadata = {

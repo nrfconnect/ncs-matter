@@ -18,7 +18,7 @@ namespace app
 			{
 
 				// Total number of attributes supported by the cluster, including global attributes
-				inline constexpr uint32_t kAttributesCount = 16;
+				inline constexpr uint32_t kAttributesCount = 18;
 
 				namespace CurrentState
 				{
@@ -74,6 +74,16 @@ namespace app
 				{
 					inline constexpr AttributeId Id = 0x0000000A;
 				} // namespace AvailableTextTracks
+
+				namespace AvailableCommands
+				{
+					inline constexpr AttributeId Id = 0x0000000B;
+				} // namespace AvailableCommands
+
+				namespace ContentInfo
+				{
+					inline constexpr AttributeId Id = 0x0000000C;
+				} // namespace ContentInfo
 
 				namespace GeneratedCommandList
 				{

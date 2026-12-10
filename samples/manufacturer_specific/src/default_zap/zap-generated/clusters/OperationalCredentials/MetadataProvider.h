@@ -35,6 +35,8 @@ namespace app
 					return TrustedRootCertificates::kMetadataEntry;
 				case CurrentFabricIndex::Id:
 					return CurrentFabricIndex::kMetadataEntry;
+				case PQCDeviceAttestationProfile::Id:
+					return PQCDeviceAttestationProfile::kMetadataEntry;
 				default:
 					return std::nullopt;
 				}

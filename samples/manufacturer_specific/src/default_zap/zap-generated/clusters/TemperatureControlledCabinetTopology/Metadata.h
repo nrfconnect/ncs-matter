@@ -37,7 +37,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(Topology::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace Topology
 				constexpr std::array<DataModel::AttributeEntry, 2> kMandatoryMetadata = {

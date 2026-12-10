@@ -30,7 +30,8 @@ namespace app
 					inline constexpr DataModel::AttributeEntry kMetadataEntry(
 						CurrentSessions::Id,
 						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
+							DataModel::AttributeQualityFlags::kListAttribute,
+							DataModel::AttributeQualityFlags::kFabricSensitive),
 						Access::Privilege::kAdminister, std::nullopt);
 				} // namespace CurrentSessions
 				constexpr std::array<DataModel::AttributeEntry, 1> kMandatoryMetadata = {

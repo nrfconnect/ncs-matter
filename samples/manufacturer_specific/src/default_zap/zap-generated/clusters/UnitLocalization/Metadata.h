@@ -34,11 +34,12 @@ namespace app
 				} // namespace TemperatureUnit
 				namespace SupportedTemperatureUnits
 				{
-					inline constexpr DataModel::AttributeEntry kMetadataEntry(
-						SupportedTemperatureUnits::Id,
-						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
-						Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry
+						kMetadataEntry(SupportedTemperatureUnits::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kListAttribute,
+								       DataModel::AttributeQualityFlags::kFixed),
+							       Access::Privilege::kView, std::nullopt);
 				} // namespace SupportedTemperatureUnits
 				constexpr std::array<DataModel::AttributeEntry, 0> kMandatoryMetadata = {
 

@@ -504,8 +504,8 @@ namespace app
 							return Clusters::DeviceEnergyManagement::Id;
 						}
 
-						DataModel::Nullable<int64_t> minPower;
-						DataModel::Nullable<int64_t> maxPower;
+						Optional<int64_t> minPower;
+						Optional<int64_t> maxPower;
 						uint32_t duration = static_cast<uint32_t>(0);
 						AdjustmentCauseEnum cause = static_cast<AdjustmentCauseEnum>(0);
 
@@ -528,8 +528,8 @@ namespace app
 						}
 						static constexpr bool kIsFabricScoped = false;
 
-						DataModel::Nullable<int64_t> minPower;
-						DataModel::Nullable<int64_t> maxPower;
+						Optional<int64_t> minPower;
+						Optional<int64_t> maxPower;
 						uint32_t duration = static_cast<uint32_t>(0);
 						AdjustmentCauseEnum cause = static_cast<AdjustmentCauseEnum>(0);
 

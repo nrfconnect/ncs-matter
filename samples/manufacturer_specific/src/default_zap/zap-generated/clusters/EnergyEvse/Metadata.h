@@ -20,7 +20,7 @@ namespace app
 		namespace EnergyEvse
 		{
 
-			inline constexpr uint32_t kRevision = 3;
+			inline constexpr uint32_t kRevision = 4;
 
 			namespace Attributes
 			{

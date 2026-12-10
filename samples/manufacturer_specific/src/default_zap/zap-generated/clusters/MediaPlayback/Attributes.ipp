@@ -59,6 +59,10 @@ namespace app
 						return DataModel::Decode(reader, activeTextTrack);
 					case Attributes::AvailableTextTracks::TypeInfo::GetAttributeId():
 						return DataModel::Decode(reader, availableTextTracks);
+					case Attributes::AvailableCommands::TypeInfo::GetAttributeId():
+						return DataModel::Decode(reader, availableCommands);
+					case Attributes::ContentInfo::TypeInfo::GetAttributeId():
+						return DataModel::Decode(reader, contentInfo);
 					case Attributes::GeneratedCommandList::TypeInfo::GetAttributeId():
 						return DataModel::Decode(reader, generatedCommandList);
 					case Attributes::AcceptedCommandList::TypeInfo::GetAttributeId():

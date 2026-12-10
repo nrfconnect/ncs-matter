@@ -44,7 +44,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(ThreadNetworkTableSize::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace ThreadNetworkTableSize
 				constexpr std::array<DataModel::AttributeEntry, 3> kMandatoryMetadata = {

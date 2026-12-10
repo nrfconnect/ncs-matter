@@ -63,6 +63,11 @@ namespace app
 				// enum value. This specific should never be transmitted.
 				kUnknownEnumValue = 10,
 			};
+
+			// Bitmap for Feature
+			enum class Feature : uint32_t {
+				kCoreModes = 0x2,
+			};
 		} // namespace OvenMode
 	} // namespace Clusters
 } // namespace app

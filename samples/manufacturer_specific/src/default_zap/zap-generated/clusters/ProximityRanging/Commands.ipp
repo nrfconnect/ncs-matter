@@ -50,7 +50,6 @@ namespace app
 							BLTChannelSoundingDeviceRoleConfig);
 						encoder.Encode(to_underlying(Fields::kFrequencyBand), frequencyBand);
 						encoder.Encode(to_underlying(Fields::kBandwidth), bandwidth);
-						encoder.Encode(to_underlying(Fields::kSecurityMode), securityMode);
 						encoder.Encode(to_underlying(Fields::kTrigger), trigger);
 						encoder.Encode(to_underlying(Fields::kReportingCondition),
 							       reportingCondition);
@@ -88,9 +87,6 @@ namespace app
 								err = DataModel::Decode(reader, frequencyBand);
 							} else if (__context_tag == to_underlying(Fields::kBandwidth)) {
 								err = DataModel::Decode(reader, bandwidth);
-							} else if (__context_tag ==
-								   to_underlying(Fields::kSecurityMode)) {
-								err = DataModel::Decode(reader, securityMode);
 							} else if (__context_tag == to_underlying(Fields::kTrigger)) {
 								err = DataModel::Decode(reader, trigger);
 							} else if (__context_tag ==
@@ -109,7 +105,6 @@ namespace app
 								TLV::Tag aTag) const
 					{
 						DataModel::WrappedStructEncoder encoder{ aWriter, aTag };
-						encoder.Encode(to_underlying(Fields::kResultCode), resultCode);
 						encoder.Encode(to_underlying(Fields::kSessionID), sessionID);
 						return encoder.Finalize();
 					}
@@ -124,9 +119,7 @@ namespace app
 									    CHIP_NO_ERROR);
 							ReturnErrorOnFailure(err);
 
-							if (__context_tag == to_underlying(Fields::kResultCode)) {
-								err = DataModel::Decode(reader, resultCode);
-							} else if (__context_tag == to_underlying(Fields::kSessionID)) {
+							if (__context_tag == to_underlying(Fields::kSessionID)) {
 								err = DataModel::Decode(reader, sessionID);
 							}
 

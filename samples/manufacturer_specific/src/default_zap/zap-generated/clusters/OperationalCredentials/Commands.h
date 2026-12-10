@@ -244,6 +244,9 @@ namespace app
 				{
 					enum class Fields : uint8_t {
 						kCertificateType = 0,
+						kCryptoProfile = 1,
+						kSegmentID = 2,
+						kMaxSegmentSize = 3,
 					};
 
 					struct Type {
@@ -261,6 +264,9 @@ namespace app
 
 						CertificateChainTypeEnum certificateType =
 							static_cast<CertificateChainTypeEnum>(0);
+						Optional<Structs::CryptoProfileChainStruct::Type> cryptoProfile;
+						Optional<uint16_t> segmentID;
+						Optional<uint16_t> maxSegmentSize;
 
 						CHIP_ERROR Encode(TLV::TLVWriter &aWriter, TLV::Tag aTag) const;
 
@@ -284,6 +290,9 @@ namespace app
 
 						CertificateChainTypeEnum certificateType =
 							static_cast<CertificateChainTypeEnum>(0);
+						Optional<Structs::CryptoProfileChainStruct::DecodableType> cryptoProfile;
+						Optional<uint16_t> segmentID;
+						Optional<uint16_t> maxSegmentSize;
 
 						CHIP_ERROR Decode(TLV::TLVReader &reader);
 					};
@@ -292,6 +301,8 @@ namespace app
 				{
 					enum class Fields : uint8_t {
 						kCertificate = 0,
+						kTotalDocumentSize = 1,
+						kNextSegmentID = 2,
 					};
 
 					struct Type {
@@ -308,6 +319,8 @@ namespace app
 						}
 
 						chip::ByteSpan certificate;
+						Optional<uint16_t> totalDocumentSize;
+						Optional<uint16_t> nextSegmentID;
 
 						CHIP_ERROR Encode(DataModel::FabricAwareTLVWriter &aWriter,
 								  TLV::Tag aTag) const;
@@ -329,6 +342,8 @@ namespace app
 						}
 
 						chip::ByteSpan certificate;
+						Optional<uint16_t> totalDocumentSize;
+						Optional<uint16_t> nextSegmentID;
 
 						CHIP_ERROR Decode(TLV::TLVReader &reader);
 					};

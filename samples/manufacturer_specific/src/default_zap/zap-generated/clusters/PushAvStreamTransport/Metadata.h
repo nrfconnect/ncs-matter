@@ -27,11 +27,12 @@ namespace app
 
 				namespace SupportedFormats
 				{
-					inline constexpr DataModel::AttributeEntry kMetadataEntry(
-						SupportedFormats::Id,
-						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
-						Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry
+						kMetadataEntry(SupportedFormats::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kListAttribute,
+								       DataModel::AttributeQualityFlags::kFixed),
+							       Access::Privilege::kView, std::nullopt);
 				} // namespace SupportedFormats
 				namespace CurrentConnections
 				{
@@ -41,6 +42,13 @@ namespace app
 							DataModel::AttributeQualityFlags::kListAttribute),
 						Access::Privilege::kView, std::nullopt);
 				} // namespace CurrentConnections
+				namespace MaxZones
+				{
+					inline constexpr DataModel::AttributeEntry
+						kMetadataEntry(MaxZones::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       Access::Privilege::kView, std::nullopt);
+				} // namespace MaxZones
 				constexpr std::array<DataModel::AttributeEntry, 2> kMandatoryMetadata = {
 					SupportedFormats::kMetadataEntry,
 					CurrentConnections::kMetadataEntry,
@@ -100,6 +108,14 @@ namespace app
 								       DataModel::CommandQualityFlags::kFabricScoped),
 							       Access::Privilege::kOperate);
 				} // namespace FindTransport
+				namespace UpdateMotionZoneOptions
+				{
+					inline constexpr DataModel::AcceptedCommandEntry
+						kMetadataEntry(UpdateMotionZoneOptions::Id,
+							       BitFlags<DataModel::CommandQualityFlags>(
+								       DataModel::CommandQualityFlags::kFabricScoped),
+							       Access::Privilege::kOperate);
+				} // namespace UpdateMotionZoneOptions
 
 			} // namespace Commands
 

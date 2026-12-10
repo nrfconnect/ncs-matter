@@ -52,61 +52,22 @@ namespace app
 			{
 				// Forward-declarations so we can reference these later.
 
-				namespace MfgSpecificPing
-				{
-					struct Type;
-					struct DecodableType;
-				} // namespace MfgSpecificPing
-
 				namespace GenerateRandom
 				{
 					struct Type;
 					struct DecodableType;
 				} // namespace GenerateRandom
 
+				namespace MfgSpecificPing
+				{
+					struct Type;
+					struct DecodableType;
+				} // namespace MfgSpecificPing
+
 			} // namespace Commands
 
 			namespace Commands
 			{
-				namespace MfgSpecificPing
-				{
-					enum class Fields : uint8_t {};
-
-					struct Type {
-					public:
-						// Use GetCommandId instead of commandId directly to avoid naming
-						// conflict with CommandIdentification in ExecutionOfACommand
-						static constexpr CommandId GetCommandId()
-						{
-							return Commands::MfgSpecificPing::Id;
-						}
-						static constexpr ClusterId GetClusterId()
-						{
-							return Clusters::BasicInformation::Id;
-						}
-
-						CHIP_ERROR Encode(TLV::TLVWriter &aWriter, TLV::Tag aTag) const;
-
-						using ResponseType = DataModel::NullObjectType;
-
-						static constexpr bool MustUseTimedInvoke() { return false; }
-					};
-
-					struct DecodableType {
-					public:
-						static constexpr CommandId GetCommandId()
-						{
-							return Commands::MfgSpecificPing::Id;
-						}
-						static constexpr ClusterId GetClusterId()
-						{
-							return Clusters::BasicInformation::Id;
-						}
-						static constexpr bool kIsFabricScoped = false;
-
-						CHIP_ERROR Decode(TLV::TLVReader &reader);
-					};
-				}; // namespace MfgSpecificPing
 				namespace GenerateRandom
 				{
 					enum class Fields : uint8_t {};
@@ -146,6 +107,45 @@ namespace app
 						CHIP_ERROR Decode(TLV::TLVReader &reader);
 					};
 				}; // namespace GenerateRandom
+				namespace MfgSpecificPing
+				{
+					enum class Fields : uint8_t {};
+
+					struct Type {
+					public:
+						// Use GetCommandId instead of commandId directly to avoid naming
+						// conflict with CommandIdentification in ExecutionOfACommand
+						static constexpr CommandId GetCommandId()
+						{
+							return Commands::MfgSpecificPing::Id;
+						}
+						static constexpr ClusterId GetClusterId()
+						{
+							return Clusters::BasicInformation::Id;
+						}
+
+						CHIP_ERROR Encode(TLV::TLVWriter &aWriter, TLV::Tag aTag) const;
+
+						using ResponseType = DataModel::NullObjectType;
+
+						static constexpr bool MustUseTimedInvoke() { return false; }
+					};
+
+					struct DecodableType {
+					public:
+						static constexpr CommandId GetCommandId()
+						{
+							return Commands::MfgSpecificPing::Id;
+						}
+						static constexpr ClusterId GetClusterId()
+						{
+							return Clusters::BasicInformation::Id;
+						}
+						static constexpr bool kIsFabricScoped = false;
+
+						CHIP_ERROR Decode(TLV::TLVReader &reader);
+					};
+				}; // namespace MfgSpecificPing
 			} // namespace Commands
 		} // namespace BasicInformation
 	} // namespace Clusters

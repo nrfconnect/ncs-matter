@@ -20,7 +20,7 @@ namespace app
 		namespace OperationalCredentials
 		{
 
-			inline constexpr uint32_t kRevision = 2;
+			inline constexpr uint32_t kRevision = 3;
 
 			namespace Attributes
 			{
@@ -30,7 +30,8 @@ namespace app
 					inline constexpr DataModel::AttributeEntry kMetadataEntry(
 						NOCs::Id,
 						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
+							DataModel::AttributeQualityFlags::kListAttribute,
+							DataModel::AttributeQualityFlags::kChangesOmitted),
 						Access::Privilege::kAdminister, std::nullopt);
 				} // namespace NOCs
 				namespace Fabrics
@@ -45,7 +46,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(SupportedFabrics::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace SupportedFabrics
 				namespace CommissionedFabrics
@@ -60,7 +62,8 @@ namespace app
 					inline constexpr DataModel::AttributeEntry kMetadataEntry(
 						TrustedRootCertificates::Id,
 						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
+							DataModel::AttributeQualityFlags::kListAttribute,
+							DataModel::AttributeQualityFlags::kChangesOmitted),
 						Access::Privilege::kView, std::nullopt);
 				} // namespace TrustedRootCertificates
 				namespace CurrentFabricIndex
@@ -70,6 +73,14 @@ namespace app
 							       BitFlags<DataModel::AttributeQualityFlags>(),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace CurrentFabricIndex
+				namespace PQCDeviceAttestationProfile
+				{
+					inline constexpr DataModel::AttributeEntry kMetadataEntry(
+						PQCDeviceAttestationProfile::Id,
+						BitFlags<DataModel::AttributeQualityFlags>(
+							DataModel::AttributeQualityFlags::kChangesOmitted),
+						Access::Privilege::kView, std::nullopt);
+				} // namespace PQCDeviceAttestationProfile
 				constexpr std::array<DataModel::AttributeEntry, 6> kMandatoryMetadata = {
 					NOCs::kMetadataEntry,
 					Fabrics::kMetadataEntry,
