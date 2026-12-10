@@ -37,21 +37,24 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MaxMembershipCount::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace MaxMembershipCount
 				namespace MaxMcastAddrCount
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MaxMcastAddrCount::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace MaxMcastAddrCount
 				namespace UsedMcastAddrCount
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(UsedMcastAddrCount::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace UsedMcastAddrCount
 				namespace FabricUnderTest

@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from zap_append import ZapAppend, add_cluster_to_zcl
 from zap_common import (DEFAULT_APP_TEMPLATES_RELATIVE_PATH, DEFAULT_MATTER_PATH, DEFAULT_RULES_RELATIVE_PATH,
+                        DEFAULT_ZAP_INSTALL_PATH,
                         DEFAULT_ZAP_GENERATE_RELATIVE_PATH, DEFAULT_ZAP_VERSION_RELATIVE_PATH, DEFAULT_ZCL_JSON_RELATIVE_PATH,
                         ZapInstaller, find_zap, get_callback_templates_path, post_process_generated_files, update_zcl_in_zap)
 from zap_generate import ZapGenerate
@@ -88,7 +89,8 @@ class TestWestZap(unittest.TestCase):
             cls.recommended_version = f.read().strip()
 
         # Initialize common zap installer
-        cls.zap_installer = ZapInstaller(cls.test_dir)
+        cls.zap_install_dir = cls.test_dir / '.zap-install'
+        cls.zap_installer = ZapInstaller(cls.test_dir, cls.zap_install_dir)
 
     @classmethod
     def tearDownClass(cls):
@@ -236,19 +238,23 @@ class TestWestZap(unittest.TestCase):
             - The zap path is returned correctly.
             - The zap CLI path is returned correctly.
         """
+        # Default install path is in the ncs-matter repository, not in the Matter SDK
+        self.assertEqual(DEFAULT_ZAP_INSTALL_PATH, NCS_MATTER_BASE.resolve() / '.zap-install')
+        self.assertEqual(ZapInstaller(self.test_dir).get_install_path(), DEFAULT_ZAP_INSTALL_PATH)
+
         # Install path
         installer = self.zap_installer
-        expected = self.test_dir / '.zap-install'
+        expected = self.zap_install_dir
         self.assertEqual(installer.get_install_path(), expected)
 
         # Zap path
         installer = self.zap_installer
-        expected = self.test_dir / '.zap-install' / installer.zap_exe
+        expected = self.zap_install_dir / installer.zap_exe
         self.assertEqual(installer.get_zap_path(), expected)
 
         # Zap CLI path
         installer = self.zap_installer
-        expected = self.test_dir / '.zap-install' / installer.zap_cli_exe
+        expected = self.zap_install_dir / installer.zap_cli_exe
         self.assertEqual(installer.get_zap_cli_path(), expected)
 
     def test_clear_install_path(self):
@@ -260,7 +266,7 @@ class TestWestZap(unittest.TestCase):
             - The install lock file is kept.
         """
         with tempfile.TemporaryDirectory() as temp_dir:
-            installer = ZapInstaller(Path(temp_dir))
+            installer = ZapInstaller(Path(temp_dir), Path(temp_dir) / '.zap-install')
             install_path = installer.get_install_path()
             (install_path / 'resources').mkdir(parents=True)
             (install_path / 'resources' / 'app.asar').touch()
@@ -278,7 +284,7 @@ class TestWestZap(unittest.TestCase):
             outside.mkdir()
             (outside / 'keep').touch()
 
-            installer = ZapInstaller(Path(temp_dir) / 'sdk')
+            installer = ZapInstaller(Path(temp_dir) / 'sdk', Path(temp_dir) / 'sdk' / '.zap-install')
             install_path = installer.get_install_path()
             install_path.mkdir(parents=True)
             link = install_path / 'link'

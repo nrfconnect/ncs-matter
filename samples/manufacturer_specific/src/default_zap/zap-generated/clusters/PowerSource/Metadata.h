@@ -20,7 +20,7 @@ namespace app
 		namespace PowerSource
 		{
 
-			inline constexpr uint32_t kRevision = 3;
+			inline constexpr uint32_t kRevision = 4;
 
 			namespace Attributes
 			{
@@ -41,49 +41,56 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(Description::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace Description
 				namespace WiredAssessedInputVoltage
 				{
-					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(WiredAssessedInputVoltage::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry kMetadataEntry(
+						WiredAssessedInputVoltage::Id,
+						BitFlags<DataModel::AttributeQualityFlags>(
+							DataModel::AttributeQualityFlags::kChangesOmitted),
+						Access::Privilege::kView, std::nullopt);
 				} // namespace WiredAssessedInputVoltage
 				namespace WiredAssessedInputFrequency
 				{
-					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(WiredAssessedInputFrequency::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry kMetadataEntry(
+						WiredAssessedInputFrequency::Id,
+						BitFlags<DataModel::AttributeQualityFlags>(
+							DataModel::AttributeQualityFlags::kChangesOmitted),
+						Access::Privilege::kView, std::nullopt);
 				} // namespace WiredAssessedInputFrequency
 				namespace WiredCurrentType
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(WiredCurrentType::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace WiredCurrentType
 				namespace WiredAssessedCurrent
 				{
-					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(WiredAssessedCurrent::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry kMetadataEntry(
+						WiredAssessedCurrent::Id,
+						BitFlags<DataModel::AttributeQualityFlags>(
+							DataModel::AttributeQualityFlags::kChangesOmitted),
+						Access::Privilege::kView, std::nullopt);
 				} // namespace WiredAssessedCurrent
 				namespace WiredNominalVoltage
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(WiredNominalVoltage::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace WiredNominalVoltage
 				namespace WiredMaximumCurrent
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(WiredMaximumCurrent::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace WiredMaximumCurrent
 				namespace WiredPresent
@@ -103,10 +110,11 @@ namespace app
 				} // namespace ActiveWiredFaults
 				namespace BatVoltage
 				{
-					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(BatVoltage::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry kMetadataEntry(
+						BatVoltage::Id,
+						BitFlags<DataModel::AttributeQualityFlags>(
+							DataModel::AttributeQualityFlags::kChangesOmitted),
+						Access::Privilege::kView, std::nullopt);
 				} // namespace BatVoltage
 				namespace BatPercentRemaining
 				{
@@ -140,7 +148,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(BatReplaceability::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace BatReplaceability
 				namespace BatPresent
@@ -162,49 +171,56 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(BatReplacementDescription::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace BatReplacementDescription
 				namespace BatCommonDesignation
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(BatCommonDesignation::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace BatCommonDesignation
 				namespace BatANSIDesignation
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(BatANSIDesignation::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace BatANSIDesignation
 				namespace BatIECDesignation
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(BatIECDesignation::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace BatIECDesignation
 				namespace BatApprovedChemistry
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(BatApprovedChemistry::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace BatApprovedChemistry
 				namespace BatCapacity
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(BatCapacity::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace BatCapacity
 				namespace BatQuantity
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(BatQuantity::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace BatQuantity
 				namespace BatChargeState
@@ -230,10 +246,11 @@ namespace app
 				} // namespace BatFunctionalWhileCharging
 				namespace BatChargingCurrent
 				{
-					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(BatChargingCurrent::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry kMetadataEntry(
+						BatChargingCurrent::Id,
+						BitFlags<DataModel::AttributeQualityFlags>(
+							DataModel::AttributeQualityFlags::kChangesOmitted),
+						Access::Privilege::kView, std::nullopt);
 				} // namespace BatChargingCurrent
 				namespace ActiveBatChargeFaults
 				{

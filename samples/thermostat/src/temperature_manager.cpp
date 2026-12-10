@@ -5,7 +5,10 @@
  */
 
 #include "temperature_manager.h"
+#include "thermostat_cluster.h"
+
 #include <app-common/zap-generated/cluster-objects.h>
+#include <app-common/zap-generated/ids/Attributes.h>
 #include <platform/PlatformManager.h>
 #include <zephyr/logging/log.h>
 
@@ -16,8 +19,6 @@ using namespace ::chip::DeviceLayer;
 using namespace ::chip::app::Clusters;
 using namespace chip::app::Clusters::Thermostat::Attributes;
 using namespace Protocols::InteractionModel;
-
-constexpr EndpointId kThermostatEndpoint = 1;
 
 namespace
 {
@@ -45,16 +46,15 @@ CHIP_ERROR TemperatureManager::Init()
 
 	PlatformMgr().LockChipStack();
 
-	VerifyOrExit(Status::Success == LocalTemperature::Get(kThermostatEndpoint, mLocalTempCelsius),
+	auto * cluster = NcsThermostat::GetCluster();
+	VerifyOrExit(cluster != nullptr, err = CHIP_ERROR_INCORRECT_STATE);
+
+	mLocalTempCelsius = cluster->GetLocalTemperature();
+	VerifyOrExit(Status::Success == NcsThermostat::Delegate().GetOutdoorTemperature(mOutdoorTempCelsius),
 		     err = CHIP_IM_GLOBAL_STATUS(Failure));
-	VerifyOrExit(Status::Success == OutdoorTemperature::Get(kThermostatEndpoint, mOutdoorTempCelsius),
-		     err = CHIP_IM_GLOBAL_STATUS(Failure));
-	VerifyOrExit(Status::Success == OccupiedCoolingSetpoint::Get(kThermostatEndpoint, &mCoolingCelsiusSetPoint),
-		     err = CHIP_IM_GLOBAL_STATUS(Failure));
-	VerifyOrExit(Status::Success == OccupiedHeatingSetpoint::Get(kThermostatEndpoint, &mHeatingCelsiusSetPoint),
-		     err = CHIP_IM_GLOBAL_STATUS(Failure));
-	VerifyOrExit(Status::Success == SystemMode::Get(kThermostatEndpoint, &mThermMode),
-		     err = CHIP_IM_GLOBAL_STATUS(Failure));
+	mCoolingCelsiusSetPoint = cluster->GetSetpoints().occupiedRange.cooling.Temperature();
+	mHeatingCelsiusSetPoint = cluster->GetSetpoints().occupiedRange.heating.Temperature();
+	mThermMode              = cluster->GetSystemMode();
 
 exit:
 	PlatformMgr().UnlockChipStack();
@@ -89,18 +89,16 @@ void TemperatureManager::LogThermostatStatus()
 void TemperatureManager::AttributeChangeHandler(EndpointId endpointId, AttributeId attributeId, uint8_t *value,
 						uint16_t size)
 {
-	Status status;
+	auto * cluster = NcsThermostat::GetCluster();
+	VerifyOrReturn(cluster != nullptr, LOG_ERR("Thermostat cluster not initialized"));
 
 	switch (attributeId) {
 	case LocalTemperature::Id: {
-		status = LocalTemperature::Get(kThermostatEndpoint, mLocalTempCelsius);
-		VerifyOrReturn(Status::Success == status,
-			       LOG_ERR("Failed to get Thermostat LocalTemperature attribute"));
+		mLocalTempCelsius = cluster->GetLocalTemperature();
 	} break;
 
 	case OutdoorTemperature::Id: {
-		status = OutdoorTemperature::Get(kThermostatEndpoint, mOutdoorTempCelsius);
-		VerifyOrReturn(Status::Success == status,
+		VerifyOrReturn(Status::Success == NcsThermostat::Delegate().GetOutdoorTemperature(mOutdoorTempCelsius),
 			       LOG_ERR("Failed to get Thermostat OutdoorTemperature attribute"));
 	} break;
 

@@ -28,21 +28,25 @@ namespace app
 				namespace Type
 				{
 					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(Type::Id, BitFlags<DataModel::AttributeQualityFlags>(),
+						kMetadataEntry(Type::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace Type
 				namespace PhysicalClosedLimitLift
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(PhysicalClosedLimitLift::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace PhysicalClosedLimitLift
 				namespace PhysicalClosedLimitTilt
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(PhysicalClosedLimitTilt::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace PhysicalClosedLimitTilt
 				namespace CurrentPositionLift
@@ -119,7 +123,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(EndProductType::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace EndProductType
 				namespace CurrentPositionLiftPercent100ths

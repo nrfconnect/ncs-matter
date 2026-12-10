@@ -20,18 +20,19 @@ namespace app
 		namespace RvcRunMode
 		{
 
-			inline constexpr uint32_t kRevision = 4;
+			inline constexpr uint32_t kRevision = 5;
 
 			namespace Attributes
 			{
 
 				namespace SupportedModes
 				{
-					inline constexpr DataModel::AttributeEntry kMetadataEntry(
-						SupportedModes::Id,
-						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
-						Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry
+						kMetadataEntry(SupportedModes::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kListAttribute,
+								       DataModel::AttributeQualityFlags::kFixed),
+							       Access::Privilege::kView, std::nullopt);
 				} // namespace SupportedModes
 				namespace CurrentMode
 				{
@@ -40,6 +41,15 @@ namespace app
 							       BitFlags<DataModel::AttributeQualityFlags>(),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace CurrentMode
+				namespace CoreModeTags
+				{
+					inline constexpr DataModel::AttributeEntry
+						kMetadataEntry(CoreModeTags::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kListAttribute,
+								       DataModel::AttributeQualityFlags::kFixed),
+							       Access::Privilege::kView, std::nullopt);
+				} // namespace CoreModeTags
 				constexpr std::array<DataModel::AttributeEntry, 2> kMandatoryMetadata = {
 					SupportedModes::kMetadataEntry,
 					CurrentMode::kMetadataEntry,
@@ -58,6 +68,13 @@ namespace app
 							       BitFlags<DataModel::CommandQualityFlags>(),
 							       Access::Privilege::kOperate);
 				} // namespace ChangeToMode
+				namespace ChangeToModeByCoreTag
+				{
+					inline constexpr DataModel::AcceptedCommandEntry
+						kMetadataEntry(ChangeToModeByCoreTag::Id,
+							       BitFlags<DataModel::CommandQualityFlags>(),
+							       Access::Privilege::kOperate);
+				} // namespace ChangeToModeByCoreTag
 
 			} // namespace Commands
 

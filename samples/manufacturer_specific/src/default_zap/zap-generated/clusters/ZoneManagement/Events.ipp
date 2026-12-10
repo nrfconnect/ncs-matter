@@ -46,6 +46,10 @@ namespace app
 							aWriter, TLV::ContextTag(Fields::kZone), zone));
 						ReturnErrorOnFailure(DataModel::Encode(
 							aWriter, TLV::ContextTag(Fields::kReason), reason));
+						ReturnErrorOnFailure(DataModel::Encode(
+							aWriter, TLV::ContextTag(Fields::kNodeID), nodeID));
+						ReturnErrorOnFailure(DataModel::Encode(
+							aWriter, TLV::ContextTag(Fields::kEndpointID), endpointID));
 						return aWriter.EndContainer(outer);
 					}
 
@@ -63,6 +67,11 @@ namespace app
 								err = DataModel::Decode(reader, zone);
 							} else if (__context_tag == to_underlying(Fields::kReason)) {
 								err = DataModel::Decode(reader, reason);
+							} else if (__context_tag == to_underlying(Fields::kNodeID)) {
+								err = DataModel::Decode(reader, nodeID);
+							} else if (__context_tag ==
+								   to_underlying(Fields::kEndpointID)) {
+								err = DataModel::Decode(reader, endpointID);
 							} else {
 							}
 
@@ -81,6 +90,10 @@ namespace app
 							aWriter, TLV::ContextTag(Fields::kZone), zone));
 						ReturnErrorOnFailure(DataModel::Encode(
 							aWriter, TLV::ContextTag(Fields::kReason), reason));
+						ReturnErrorOnFailure(DataModel::Encode(
+							aWriter, TLV::ContextTag(Fields::kNodeID), nodeID));
+						ReturnErrorOnFailure(DataModel::Encode(
+							aWriter, TLV::ContextTag(Fields::kEndpointID), endpointID));
 						return aWriter.EndContainer(outer);
 					}
 
@@ -98,6 +111,11 @@ namespace app
 								err = DataModel::Decode(reader, zone);
 							} else if (__context_tag == to_underlying(Fields::kReason)) {
 								err = DataModel::Decode(reader, reason);
+							} else if (__context_tag == to_underlying(Fields::kNodeID)) {
+								err = DataModel::Decode(reader, nodeID);
+							} else if (__context_tag ==
+								   to_underlying(Fields::kEndpointID)) {
+								err = DataModel::Decode(reader, endpointID);
 							} else {
 							}
 

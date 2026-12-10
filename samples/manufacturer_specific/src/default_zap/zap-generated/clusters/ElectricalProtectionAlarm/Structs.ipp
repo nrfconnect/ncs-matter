@@ -298,8 +298,8 @@ namespace app
 							       maxTemporaryVoltage);
 						encoder.Encode(to_underlying(Fields::kNominalDischargeCurrent),
 							       nominalDischargeCurrent);
-						encoder.Encode(to_underlying(Fields::kMaximumDishargeCurrent),
-							       maximumDishargeCurrent);
+						encoder.Encode(to_underlying(Fields::kMaximumDischargeCurrent),
+							       maximumDischargeCurrent);
 						encoder.Encode(to_underlying(Fields::kRatedShortCircuitCurrent),
 							       ratedShortCircuitCurrent);
 						encoder.Encode(to_underlying(Fields::kRatedShortTimeWithstandCurrent),
@@ -344,8 +344,9 @@ namespace app
 								err = DataModel::Decode(reader,
 											nominalDischargeCurrent);
 							} else if (__context_tag ==
-								   to_underlying(Fields::kMaximumDishargeCurrent)) {
-								err = DataModel::Decode(reader, maximumDishargeCurrent);
+								   to_underlying(Fields::kMaximumDischargeCurrent)) {
+								err = DataModel::Decode(reader,
+											maximumDischargeCurrent);
 							} else if (__context_tag ==
 								   to_underlying(Fields::kRatedShortCircuitCurrent)) {
 								err = DataModel::Decode(reader,

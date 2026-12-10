@@ -27,6 +27,8 @@ namespace app
 					return SupportedFormats::kMetadataEntry;
 				case CurrentConnections::Id:
 					return CurrentConnections::kMetadataEntry;
+				case MaxZones::Id:
+					return MaxZones::kMetadataEntry;
 				default:
 					return std::nullopt;
 				}
@@ -51,6 +53,8 @@ namespace app
 					return ManuallyTriggerTransport::kMetadataEntry;
 				case FindTransport::Id:
 					return FindTransport::kMetadataEntry;
+				case UpdateMotionZoneOptions::Id:
+					return UpdateMotionZoneOptions::kMetadataEntry;
 
 				default:
 					return std::nullopt;

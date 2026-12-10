@@ -26,6 +26,10 @@ namespace app
 					return Messages::kMetadataEntry;
 				case ActiveMessageIDs::Id:
 					return ActiveMessageIDs::kMetadataEntry;
+				case SupportedLanguageCodes::Id:
+					return SupportedLanguageCodes::kMetadataEntry;
+				case SupportedMimeTypes::Id:
+					return SupportedMimeTypes::kMetadataEntry;
 				default:
 					return std::nullopt;
 				}

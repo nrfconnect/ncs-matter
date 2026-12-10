@@ -11,7 +11,6 @@
 
 #include "window_covering.h"
 
-#include <app-common/zap-generated/attributes/Accessors.h>
 #include <app-common/zap-generated/callback.h>
 #include <app-common/zap-generated/cluster-objects.h>
 #include <app-common/zap-generated/ids/Attributes.h>
@@ -19,7 +18,8 @@
 #include <app/CommandHandler.h>
 #include <app/ConcreteAttributePath.h>
 #include <app/ConcreteCommandPath.h>
-#include <app/clusters/window-covering-server/window-covering-server.h>
+#include <app/clusters/window-covering-server/CodegenIntegration.h>
+#include <app/clusters/window-covering-server/WindowCoveringCluster.h>
 
 using namespace ::chip;
 using namespace ::chip::app::Clusters::WindowCovering;
@@ -68,52 +68,28 @@ void MatterWindowCoveringClusterServerAttributeChangedCallback(const app::Concre
 
 void emberAfWindowCoveringClusterInitCallback(chip::EndpointId endpoint)
 {
-	const auto logOnFailure = [](Protocols::InteractionModel::Status status, const char *attributeName) {
-		if (status != Protocols::InteractionModel::Status::Success) {
-			ChipLogError(Zcl, "Failed to set WindowCovering %s: %x", attributeName, to_underlying(status));
-		}
-	};
+	auto *cluster = FindClusterOnEndpoint(endpoint);
+	VerifyOrReturn(cluster != nullptr);
 
-	app::DataModel::Nullable<chip::Percent100ths> currentPercent100ths;
-	app::DataModel::Nullable<chip::Percent100ths> targetPercent100ths;
-	app::DataModel::Nullable<chip::Percent> currentPercentage;
-	Protocols::InteractionModel::Status status;
-
-	status = Attributes::CurrentPositionLiftPercentage::Get(endpoint, currentPercentage);
-	if (currentPercentage.IsNull()) {
-		logOnFailure(Attributes::CurrentPositionLiftPercentage::Set(endpoint, 0),
-			     "current position lift percentage");
+	NPercent100ths currentLift = cluster->GetCurrentPositionLiftPercent100ths();
+	if (currentLift.IsNull()) {
+		cluster->SetCurrentPositionLiftPercent100ths(NPercent100ths(0));
+		currentLift = NPercent100ths(0);
 	}
 
-	status = Attributes::CurrentPositionTiltPercentage::Get(endpoint, currentPercentage);
-	if (currentPercentage.IsNull()) {
-		logOnFailure(Attributes::CurrentPositionTiltPercentage::Set(endpoint, 0),
-			     "current position tilt percentage");
+	if (cluster->GetTargetPositionLiftPercent100ths().IsNull()) {
+		cluster->SetTargetPositionLiftPercent100ths(currentLift);
 	}
 
-	status = Attributes::CurrentPositionLiftPercent100ths::Get(endpoint, currentPercent100ths);
-	if (currentPercent100ths.IsNull()) {
-		currentPercent100ths.SetNonNull(0);
-		logOnFailure(Attributes::CurrentPositionLiftPercent100ths::Set(endpoint, 0),
-			     "current position lift percent 100ths");
+	NPercent100ths currentTilt = cluster->GetCurrentPositionTiltPercent100ths();
+	if (currentTilt.IsNull()) {
+		cluster->SetCurrentPositionTiltPercent100ths(NPercent100ths(0));
+		currentTilt = NPercent100ths(0);
 	}
 
-	status = Attributes::TargetPositionLiftPercent100ths::Get(endpoint, targetPercent100ths);
-	if (targetPercent100ths.IsNull()) {
-		logOnFailure(Attributes::TargetPositionLiftPercent100ths::Set(endpoint, currentPercent100ths),
-			     "target position lift percent 100ths");
+	if (cluster->GetTargetPositionTiltPercent100ths().IsNull()) {
+		cluster->SetTargetPositionTiltPercent100ths(currentTilt);
 	}
 
-	status = Attributes::CurrentPositionTiltPercent100ths::Get(endpoint, currentPercent100ths);
-	if (currentPercent100ths.IsNull()) {
-		currentPercent100ths.SetNonNull(0);
-		logOnFailure(Attributes::CurrentPositionTiltPercent100ths::Set(endpoint, 0),
-			     "current position tilt percent 100ths");
-	}
-
-	status = Attributes::TargetPositionTiltPercent100ths::Get(endpoint, targetPercent100ths);
-	if (targetPercent100ths.IsNull()) {
-		logOnFailure(Attributes::TargetPositionTiltPercent100ths::Set(endpoint, currentPercent100ths),
-			     "target position tilt percent 100ths");
-	}
+	ConfigStatusUpdateFeatures(endpoint);
 }

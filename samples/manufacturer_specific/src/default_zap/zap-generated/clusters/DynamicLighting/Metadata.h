@@ -27,11 +27,12 @@ namespace app
 
 				namespace AvailableEffects
 				{
-					inline constexpr DataModel::AttributeEntry kMetadataEntry(
-						AvailableEffects::Id,
-						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
-						Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry
+						kMetadataEntry(AvailableEffects::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kListAttribute,
+								       DataModel::AttributeQualityFlags::kFixed),
+							       Access::Privilege::kView, std::nullopt);
 				} // namespace AvailableEffects
 				namespace CurrentEffectID
 				{

@@ -29,23 +29,26 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(Description::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace Description
 				namespace StandardNamespace
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(StandardNamespace::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace StandardNamespace
 				namespace SupportedModes
 				{
-					inline constexpr DataModel::AttributeEntry kMetadataEntry(
-						SupportedModes::Id,
-						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
-						Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry
+						kMetadataEntry(SupportedModes::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kListAttribute,
+								       DataModel::AttributeQualityFlags::kFixed),
+							       Access::Privilege::kView, std::nullopt);
 				} // namespace SupportedModes
 				namespace CurrentMode
 				{

@@ -20,7 +20,7 @@ namespace app
 		namespace ClosureDimension
 		{
 
-			inline constexpr uint32_t kRevision = 1;
+			inline constexpr uint32_t kRevision = 2;
 
 			namespace Attributes
 			{
@@ -43,20 +43,24 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(Resolution::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace Resolution
 				namespace StepValue
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(StepValue::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace StepValue
 				namespace Unit
 				{
 					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(Unit::Id, BitFlags<DataModel::AttributeQualityFlags>(),
+						kMetadataEntry(Unit::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace Unit
 				namespace UnitRange
@@ -77,35 +81,40 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(TranslationDirection::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace TranslationDirection
 				namespace RotationAxis
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(RotationAxis::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace RotationAxis
 				namespace Overflow
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(Overflow::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace Overflow
 				namespace ModulationType
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(ModulationType::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace ModulationType
 				namespace LatchControlModes
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(LatchControlModes::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace LatchControlModes
 				constexpr std::array<DataModel::AttributeEntry, 2> kMandatoryMetadata = {
@@ -135,6 +144,20 @@ namespace app
 								       DataModel::CommandQualityFlags::kTimed),
 							       Access::Privilege::kOperate);
 				} // namespace Step
+				namespace GroupedSetTarget
+				{
+					inline constexpr DataModel::AcceptedCommandEntry
+						kMetadataEntry(GroupedSetTarget::Id,
+							       BitFlags<DataModel::CommandQualityFlags>(),
+							       Access::Privilege::kOperate);
+				} // namespace GroupedSetTarget
+				namespace GroupedStep
+				{
+					inline constexpr DataModel::AcceptedCommandEntry
+						kMetadataEntry(GroupedStep::Id,
+							       BitFlags<DataModel::CommandQualityFlags>(),
+							       Access::Privilege::kOperate);
+				} // namespace GroupedStep
 
 			} // namespace Commands
 

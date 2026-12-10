@@ -27,11 +27,12 @@ namespace app
 
 				namespace SupportedAmbientContexts
 				{
-					inline constexpr DataModel::AttributeEntry kMetadataEntry(
-						SupportedAmbientContexts::Id,
-						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
-						Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry
+						kMetadataEntry(SupportedAmbientContexts::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kListAttribute,
+								       DataModel::AttributeQualityFlags::kFixed),
+							       Access::Privilege::kView, std::nullopt);
 				} // namespace SupportedAmbientContexts
 				namespace ActiveAmbientContextTriggers
 				{
@@ -45,7 +46,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MaxAnalysisStreamCount::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace MaxAnalysisStreamCount
 				namespace CurrentAnalysisStreamCount

@@ -154,7 +154,18 @@ config MATTER_ZAP_CLI_INSTALL_PATH
 	help
 	  Optional path to a preinstalled ZAP package directory that contains the
 	  zap-cli binary. When empty, the build automatically installs ZAP into
-	  the Matter SDK .zap-install directory before running code generation.
+	  the ncs-matter .zap-install directory before running code generation.
+
+config MATTER_GN_INSTALL
+	bool "Install the gn version required by the Matter SDK"
+	default y
+	help
+	  Make the Matter library build use a gn version supported by the Matter SDK.
+	  If the gn found on PATH is older than the version required by the Matter
+	  SDK and Pigweed, the build downloads the gn version pinned by Pigweed from
+	  CIPD into the ncs-matter .gn-install directory and uses it. Disable this
+	  option to always use the gn found on PATH, for example when building
+	  without network access.
 
 rsource "persistent_storage/Kconfig"
 rsource "watchdog/Kconfig"

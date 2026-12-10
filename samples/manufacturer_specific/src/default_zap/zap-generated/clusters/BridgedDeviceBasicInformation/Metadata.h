@@ -20,7 +20,7 @@ namespace app
 		namespace BridgedDeviceBasicInformation
 		{
 
-			inline constexpr uint32_t kRevision = 6;
+			inline constexpr uint32_t kRevision = 7;
 
 			namespace Attributes
 			{
@@ -29,28 +29,32 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(VendorName::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace VendorName
 				namespace VendorID
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(VendorID::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace VendorID
 				namespace ProductName
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(ProductName::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace ProductName
 				namespace ProductID
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(ProductID::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace ProductID
 				namespace NodeLabel
@@ -64,63 +68,72 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(HardwareVersion::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace HardwareVersion
 				namespace HardwareVersionString
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(HardwareVersionString::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace HardwareVersionString
 				namespace SoftwareVersion
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(SoftwareVersion::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace SoftwareVersion
 				namespace SoftwareVersionString
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(SoftwareVersionString::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace SoftwareVersionString
 				namespace ManufacturingDate
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(ManufacturingDate::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace ManufacturingDate
 				namespace PartNumber
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(PartNumber::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace PartNumber
 				namespace ProductURL
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(ProductURL::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace ProductURL
 				namespace ProductLabel
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(ProductLabel::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace ProductLabel
 				namespace SerialNumber
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(SerialNumber::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace SerialNumber
 				namespace Reachable
@@ -134,14 +147,16 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(UniqueID::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace UniqueID
 				namespace ProductAppearance
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(ProductAppearance::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace ProductAppearance
 				namespace DeviceLocation

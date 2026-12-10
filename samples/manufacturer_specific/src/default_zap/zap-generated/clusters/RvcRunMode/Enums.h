@@ -73,6 +73,7 @@ namespace app
 
 			// Bitmap for Feature
 			enum class Feature : uint32_t {
+				kCoreModes = 0x2,
 				kDirectModeChange = 0x100000,
 			};
 		} // namespace RvcRunMode

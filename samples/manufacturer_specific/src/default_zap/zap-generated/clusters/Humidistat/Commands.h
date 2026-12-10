@@ -66,7 +66,7 @@ namespace app
 				{
 					enum class Fields : uint8_t {
 						kUserSetpoint = 0,
-						kMode = 1,
+						kHumidistatMode = 1,
 						kMistType = 2,
 						kContinuous = 3,
 						kSleep = 4,
@@ -87,7 +87,7 @@ namespace app
 						}
 
 						Optional<chip::Percent> userSetpoint;
-						Optional<ModeEnum> mode;
+						Optional<HumidistatModeEnum> humidistatMode;
 						Optional<chip::BitMask<MistTypeBitmap>> mistType;
 						Optional<bool> continuous;
 						Optional<bool> sleep;
@@ -113,7 +113,7 @@ namespace app
 						static constexpr bool kIsFabricScoped = false;
 
 						Optional<chip::Percent> userSetpoint;
-						Optional<ModeEnum> mode;
+						Optional<HumidistatModeEnum> humidistatMode;
 						Optional<chip::BitMask<MistTypeBitmap>> mistType;
 						Optional<bool> continuous;
 						Optional<bool> sleep;

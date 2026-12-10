@@ -90,6 +90,25 @@ namespace app
 						static constexpr bool MustUseTimedWrite() { return false; }
 					};
 				} // namespace CurrentMode
+				namespace CoreModeTags
+				{
+					struct TypeInfo {
+						using Type = chip::app::DataModel::List<const uint16_t>;
+						using DecodableType = chip::app::DataModel::DecodableList<uint16_t>;
+						using DecodableArgType =
+							const chip::app::DataModel::DecodableList<uint16_t> &;
+
+						static constexpr ClusterId GetClusterId()
+						{
+							return Clusters::EnergyEvseMode::Id;
+						}
+						static constexpr AttributeId GetAttributeId()
+						{
+							return Attributes::CoreModeTags::Id;
+						}
+						static constexpr bool MustUseTimedWrite() { return false; }
+					};
+				} // namespace CoreModeTags
 				namespace GeneratedCommandList
 				{
 					struct TypeInfo
@@ -153,6 +172,7 @@ namespace app
 						Attributes::SupportedModes::TypeInfo::DecodableType supportedModes;
 						Attributes::CurrentMode::TypeInfo::DecodableType currentMode =
 							static_cast<uint8_t>(0);
+						Attributes::CoreModeTags::TypeInfo::DecodableType coreModeTags;
 						Attributes::GeneratedCommandList::TypeInfo::DecodableType
 							generatedCommandList;
 						Attributes::AcceptedCommandList::TypeInfo::DecodableType

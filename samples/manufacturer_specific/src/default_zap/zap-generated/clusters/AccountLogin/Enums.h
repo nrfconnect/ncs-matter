@@ -31,6 +31,11 @@ namespace app
 	{
 		namespace AccountLogin
 		{
+
+			// Bitmap for Feature
+			enum class Feature : uint32_t {
+				kOAuth = 0x1,
+			};
 		} // namespace AccountLogin
 	} // namespace Clusters
 } // namespace app

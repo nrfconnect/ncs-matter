@@ -21,6 +21,8 @@ To build and develop Matter applications, you need the `GN`_ meta-build system.
 This system generates the Ninja files that the |addon| uses.
 
 The GN is automatically installed with the |addon|'s toolchain when you install the |NCS| (see `Installing the nRF Connect SDK`_).
+If the GN version found in the ``PATH`` is older than the version required by the Matter SDK (at least 2211), the build system downloads the GN version used by the Matter SDK into the :file:`.gn-install` directory within the |addon| and uses it.
+To always use the GN found in the ``PATH``, for example when building without network access, disable the :kconfig:option:`CONFIG_MATTER_GN_INSTALL` Kconfig option.
 If you are updating from the |NCS| version earlier than v1.5.0, see the following GN installation instructions.
 
 .. toggle:: GN installation instructions
@@ -203,7 +205,7 @@ You can install the ZAP tool either automatically or manually:
 
       You can use the Matter west commands to automatically download and install the appropriate ZAP tool version dedicated to your current Matter revision.
       This tool checks the version of the Matter stack, which is located in the default location based on the ``ZEPHYR_BASE`` variable.
-      The ``zap-gui`` and ``zap-generate`` commands automatically install the right version of the ZAP tool in the ``.zap-install`` directory within the |addon|.
+      The ``zap-gui`` and ``zap-generate`` commands automatically install the right version of the ZAP tool in the :file:`.zap-install` directory within the |addon|.
       After the first installation, if the version of the Matter SDK did not change, the installed version will be used for all command invocations.
 
       To install the ZAP tool according to the default Matter SDK location, use the following command:

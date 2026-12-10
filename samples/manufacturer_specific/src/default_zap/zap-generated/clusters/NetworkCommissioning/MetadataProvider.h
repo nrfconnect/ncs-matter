@@ -69,6 +69,8 @@ namespace app
 					return ConnectNetwork::kMetadataEntry;
 				case ReorderNetwork::Id:
 					return ReorderNetwork::kMetadataEntry;
+				case QueryIdentity::Id:
+					return QueryIdentity::kMetadataEntry;
 
 				default:
 					return std::nullopt;

@@ -5,18 +5,20 @@ manifest:
   remotes:
     - name: ncs
       url-base: https://github.com/nrfconnect
+    - name: connectedhomeip
+      url-base: https://github.com/project-chip
 
   projects:
     - name: nrf
       remote: ncs
       repo-path: sdk-nrf
-      revision: v3.4.2
+      revision: v3.4.0
       import: true
     - name: matter
-      remote: ncs
+      remote: connectedhomeip
       path: modules/lib/matter
-      repo-path: sdk-connectedhomeip
-      revision: 9730c52488d43f21e2b6e75e9219e9f17194278b
+      repo-path: connectedhomeip
+      revision: pull/75803/head
       submodules:
         - name: nlio
           path: third_party/nlio/repo
@@ -28,11 +30,6 @@ manifest:
           path: third_party/jsoncpp/repo
         - name: uriparser
           path: third_party/uriparser/repo
-      userdata:
-        ncs:
-          upstream-url: https://github.com/project-chip/connectedhomeip
-          upstream-sha: badaac1eae0df6902c1d009981c0e0d18845aeea
-          compare-by-default: false
 
   self:
     path: ncs-matter

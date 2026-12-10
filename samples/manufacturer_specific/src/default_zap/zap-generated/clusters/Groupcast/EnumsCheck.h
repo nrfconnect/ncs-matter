@@ -38,6 +38,7 @@ namespace app
 			case EnumType::kFailedAuth:
 			case EnumType::kNoAvailableKey:
 			case EnumType::kSendFailure:
+			case EnumType::kUnknownGroup:
 				return val;
 			default:
 				return EnumType::kUnknownEnumValue;

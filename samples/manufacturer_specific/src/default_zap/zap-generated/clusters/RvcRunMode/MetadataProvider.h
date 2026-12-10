@@ -26,6 +26,8 @@ namespace app
 					return SupportedModes::kMetadataEntry;
 				case CurrentMode::Id:
 					return CurrentMode::kMetadataEntry;
+				case CoreModeTags::Id:
+					return CoreModeTags::kMetadataEntry;
 				default:
 					return std::nullopt;
 				}
@@ -39,6 +41,8 @@ namespace app
 				switch (commandId) {
 				case ChangeToMode::Id:
 					return ChangeToMode::kMetadataEntry;
+				case ChangeToModeByCoreTag::Id:
+					return ChangeToModeByCoreTag::kMetadataEntry;
 
 				default:
 					return std::nullopt;

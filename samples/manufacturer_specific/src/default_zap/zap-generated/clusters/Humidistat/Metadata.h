@@ -25,44 +25,58 @@ namespace app
 			namespace Attributes
 			{
 
-				namespace Mode
+				namespace SupportedModes
 				{
 					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(Mode::Id, BitFlags<DataModel::AttributeQualityFlags>(),
+						kMetadataEntry(SupportedModes::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kListAttribute,
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
-				} // namespace Mode
-				namespace SystemState
+				} // namespace SupportedModes
+				namespace HumidistatMode
 				{
 					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(SystemState::Id,
+						kMetadataEntry(HumidistatMode::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       Access::Privilege::kView, Access::Privilege::kOperate);
+				} // namespace HumidistatMode
+				namespace HumidistatSystemState
+				{
+					inline constexpr DataModel::AttributeEntry
+						kMetadataEntry(HumidistatSystemState::Id,
 							       BitFlags<DataModel::AttributeQualityFlags>(),
 							       Access::Privilege::kView, std::nullopt);
-				} // namespace SystemState
+				} // namespace HumidistatSystemState
 				namespace UserSetpoint
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(UserSetpoint::Id,
 							       BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+							       Access::Privilege::kView, Access::Privilege::kOperate);
 				} // namespace UserSetpoint
 				namespace MinSetpoint
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MinSetpoint::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace MinSetpoint
 				namespace MaxSetpoint
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MaxSetpoint::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace MaxSetpoint
 				namespace Step
 				{
 					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(Step::Id, BitFlags<DataModel::AttributeQualityFlags>(),
+						kMetadataEntry(Step::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace Step
 				namespace TargetSetpoint
@@ -77,31 +91,46 @@ namespace app
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MistType::Id,
 							       BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+							       Access::Privilege::kView, Access::Privilege::kOperate);
 				} // namespace MistType
 				namespace Continuous
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(Continuous::Id,
 							       BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+							       Access::Privilege::kView, Access::Privilege::kOperate);
 				} // namespace Continuous
 				namespace Sleep
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(Sleep::Id, BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+							       Access::Privilege::kView, Access::Privilege::kOperate);
 				} // namespace Sleep
 				namespace Optimal
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(Optimal::Id,
 							       BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+							       Access::Privilege::kView, Access::Privilege::kOperate);
 				} // namespace Optimal
-				constexpr std::array<DataModel::AttributeEntry, 2> kMandatoryMetadata = {
-					Mode::kMetadataEntry,
-					SystemState::kMetadataEntry,
+				namespace CondPumpEnabled
+				{
+					inline constexpr DataModel::AttributeEntry
+						kMetadataEntry(CondPumpEnabled::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       Access::Privilege::kView, Access::Privilege::kOperate);
+				} // namespace CondPumpEnabled
+				namespace CondRunCount
+				{
+					inline constexpr DataModel::AttributeEntry
+						kMetadataEntry(CondRunCount::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       Access::Privilege::kView, std::nullopt);
+				} // namespace CondRunCount
+				constexpr std::array<DataModel::AttributeEntry, 3> kMandatoryMetadata = {
+					SupportedModes::kMetadataEntry,
+					HumidistatMode::kMetadataEntry,
+					HumidistatSystemState::kMetadataEntry,
 
 				};
 

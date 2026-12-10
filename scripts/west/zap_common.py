@@ -25,6 +25,8 @@ DEFAULT_MATTER_PATH = Path.resolve(Path(os.environ.get('ZEPHYR_BASE', "")) / '..
 DEFAULT_ZCL_JSON_RELATIVE_PATH = Path('src/app/zap-templates/zcl/zcl.json')
 DEFAULT_APP_TEMPLATES_RELATIVE_PATH = Path('src/app/zap-templates/app-templates.json')
 NCS_ZAP_TEMPLATES_DIR = Path(__file__).resolve().parent / 'zap-templates'
+# Kept in the ncs-matter repository, which ignores it, so that the Matter SDK stays clean.
+DEFAULT_ZAP_INSTALL_PATH = Path(__file__).resolve().parents[2] / '.zap-install'
 NCS_CALLBACK_TEMPLATES_PATH = NCS_ZAP_TEMPLATES_DIR / 'callback-templates.json'
 DEFAULT_MATTER_TYPES_RELATIVE_PATH = Path('src/app/zap-templates/zcl/data-model/chip/chip-types.xml')
 DEFAULT_ZAP_VERSION_RELATIVE_PATH = Path('scripts/setup/zap.version')
@@ -360,14 +362,13 @@ def display_zap_message(output: subprocess.CompletedProcess[str]) -> None:
 
 
 class ZapInstaller:
-    INSTALL_DIR = Path('.zap-install')
     # Held by cmake/zap_install.cmake while installing; must survive cleanup.
     INSTALL_LOCK_NAME = '.install.lock'
     ZAP_URL_PATTERN = 'https://github.com/project-chip/zap/releases/download/%s/%s.zip'
 
-    def __init__(self, matter_path: Path):
+    def __init__(self, matter_path: Path, install_path: Path = DEFAULT_ZAP_INSTALL_PATH):
         self.matter_path = matter_path
-        self.install_path = matter_path / ZapInstaller.INSTALL_DIR
+        self.install_path = install_path
         self.current_os = platform.system()
 
         def unzip_darwin(zip: Path, out: Path):
@@ -528,6 +529,7 @@ class ZapInstaller:
             log.inf(f'Unzipping ZAP package to {self.install_path}...')
 
             try:
+                self.install_path.mkdir(parents=True, exist_ok=True)
                 self.unzip(zip_file_path, self.install_path)
             except Exception as e:
                 raise RuntimeError(f'Failed to unzip ZAP package: {e}')

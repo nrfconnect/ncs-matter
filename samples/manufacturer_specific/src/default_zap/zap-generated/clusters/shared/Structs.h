@@ -550,7 +550,7 @@ namespace app
 					public:
 						chip::CharSpan name;
 						DataModel::Nullable<chip::BitMask<Globals::TestGlobalBitmap>> myBitmap;
-						Optional<DataModel::Nullable<Globals::TestGlobalEnum>> myEnum;
+						DataModel::Nullable<Globals::TestGlobalEnum> myEnum;
 
 						CHIP_ERROR Decode(TLV::TLVReader &reader);
 
