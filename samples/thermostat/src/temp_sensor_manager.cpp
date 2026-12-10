@@ -7,6 +7,12 @@
 #include "temp_sensor_manager.h"
 #include "app/task_executor.h"
 #include "temperature_measurement/sensor.h"
+#include "thermostat_cluster.h"
+
+#include <app-common/zap-generated/ids/Attributes.h>
+#include <app-common/zap-generated/ids/Clusters.h>
+#include <app/data-model/Nullable.h>
+#include <app/reporting/reporting.h>
 
 #include <zephyr/logging/log.h>
 
@@ -14,8 +20,8 @@ LOG_MODULE_DECLARE(app, CONFIG_CHIP_APP_LOG_LEVEL);
 
 using namespace chip;
 using namespace chip::DeviceLayer;
-
-static constexpr EndpointId kThermostatEndpoint = 1;
+using namespace chip::app::Clusters::Thermostat;
+using namespace chip::app::Clusters::Thermostat::Attributes;
 
 k_timer sSensorTimer;
 
@@ -51,27 +57,39 @@ void TempSensorManager::SensorTimerEventHandler()
 void TempSensorManager::SetLocalTemperature(int16_t temperature)
 {
 	PlatformMgr().LockChipStack();
-	app::Clusters::Thermostat::Attributes::LocalTemperature::Set(kThermostatEndpoint, temperature);
+	if (auto * cluster = NcsThermostat::GetCluster()) {
+		cluster->SetLocalTemperature(chip::app::DataModel::MakeNullable(temperature));
+	}
 	PlatformMgr().UnlockChipStack();
 }
 
 void TempSensorManager::ClearLocalTemperature()
 {
 	PlatformMgr().LockChipStack();
-	app::Clusters::Thermostat::Attributes::LocalTemperature::SetNull(kThermostatEndpoint);
+	if (auto * cluster = NcsThermostat::GetCluster()) {
+		cluster->SetLocalTemperature(chip::app::DataModel::NullNullable);
+	}
 	PlatformMgr().UnlockChipStack();
 }
 
 void TempSensorManager::SetOutdoorTemperature(int16_t temperature)
 {
 	PlatformMgr().LockChipStack();
-	app::Clusters::Thermostat::Attributes::OutdoorTemperature::Set(kThermostatEndpoint, temperature);
+	bool changed = false;
+	NcsThermostat::Delegate().SetOutdoorTemperature(chip::app::DataModel::MakeNullable(temperature), changed);
+	if (changed) {
+		MatterReportingAttributeChangeCallback(NcsThermostat::kEndpointId, Id, OutdoorTemperature::Id);
+	}
 	PlatformMgr().UnlockChipStack();
 }
 
 void TempSensorManager::ClearOutdoorTemperature()
 {
 	PlatformMgr().LockChipStack();
-	app::Clusters::Thermostat::Attributes::OutdoorTemperature::SetNull(kThermostatEndpoint);
+	bool changed = false;
+	NcsThermostat::Delegate().SetOutdoorTemperature(chip::app::DataModel::NullNullable, changed);
+	if (changed) {
+		MatterReportingAttributeChangeCallback(NcsThermostat::kEndpointId, Id, OutdoorTemperature::Id);
+	}
 	PlatformMgr().UnlockChipStack();
 }
