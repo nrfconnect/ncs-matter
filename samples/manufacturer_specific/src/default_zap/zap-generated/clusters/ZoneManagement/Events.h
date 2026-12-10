@@ -55,6 +55,8 @@ namespace app
 					enum class Fields : uint8_t {
 						kZone = 0,
 						kReason = 1,
+						kNodeID = 2,
+						kEndpointID = 3,
 					};
 
 					struct Type {
@@ -76,6 +78,8 @@ namespace app
 						uint16_t zone = static_cast<uint16_t>(0);
 						ZoneEventTriggeredReasonEnum reason =
 							static_cast<ZoneEventTriggeredReasonEnum>(0);
+						Optional<chip::NodeId> nodeID;
+						Optional<chip::EndpointId> endpointID;
 
 						CHIP_ERROR Encode(TLV::TLVWriter &aWriter, TLV::Tag aTag) const;
 					};
@@ -98,6 +102,8 @@ namespace app
 						uint16_t zone = static_cast<uint16_t>(0);
 						ZoneEventTriggeredReasonEnum reason =
 							static_cast<ZoneEventTriggeredReasonEnum>(0);
+						Optional<chip::NodeId> nodeID;
+						Optional<chip::EndpointId> endpointID;
 
 						CHIP_ERROR Decode(TLV::TLVReader &reader);
 					};
@@ -109,6 +115,8 @@ namespace app
 					enum class Fields : uint8_t {
 						kZone = 0,
 						kReason = 1,
+						kNodeID = 2,
+						kEndpointID = 3,
 					};
 
 					struct Type {
@@ -130,6 +138,8 @@ namespace app
 						uint16_t zone = static_cast<uint16_t>(0);
 						ZoneEventStoppedReasonEnum reason =
 							static_cast<ZoneEventStoppedReasonEnum>(0);
+						Optional<chip::NodeId> nodeID;
+						Optional<chip::EndpointId> endpointID;
 
 						CHIP_ERROR Encode(TLV::TLVWriter &aWriter, TLV::Tag aTag) const;
 					};
@@ -152,6 +162,8 @@ namespace app
 						uint16_t zone = static_cast<uint16_t>(0);
 						ZoneEventStoppedReasonEnum reason =
 							static_cast<ZoneEventStoppedReasonEnum>(0);
+						Optional<chip::NodeId> nodeID;
+						Optional<chip::EndpointId> endpointID;
 
 						CHIP_ERROR Decode(TLV::TLVReader &reader);
 					};

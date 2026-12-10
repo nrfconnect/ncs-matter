@@ -36,7 +36,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(DegradationDirection::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace DegradationDirection
 				namespace ChangeIndication
@@ -62,11 +63,12 @@ namespace app
 				} // namespace LastChangedTime
 				namespace ReplacementProductList
 				{
-					inline constexpr DataModel::AttributeEntry kMetadataEntry(
-						ReplacementProductList::Id,
-						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
-						Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry
+						kMetadataEntry(ReplacementProductList::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kListAttribute,
+								       DataModel::AttributeQualityFlags::kFixed),
+							       Access::Privilege::kView, std::nullopt);
 				} // namespace ReplacementProductList
 				constexpr std::array<DataModel::AttributeEntry, 1> kMandatoryMetadata = {
 					ChangeIndication::kMetadataEntry,

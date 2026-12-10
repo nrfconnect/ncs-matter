@@ -20,7 +20,7 @@ namespace app
 		namespace ClosureControl
 		{
 
-			inline constexpr uint32_t kRevision = 1;
+			inline constexpr uint32_t kRevision = 2;
 
 			namespace Attributes
 			{
@@ -65,7 +65,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(LatchControlModes::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace LatchControlModes
 				constexpr std::array<DataModel::AttributeEntry, 4> kMandatoryMetadata = {
@@ -103,6 +104,13 @@ namespace app
 								       DataModel::CommandQualityFlags::kTimed),
 							       Access::Privilege::kManage);
 				} // namespace Calibrate
+				namespace GroupedMoveTo
+				{
+					inline constexpr DataModel::AcceptedCommandEntry
+						kMetadataEntry(GroupedMoveTo::Id,
+							       BitFlags<DataModel::CommandQualityFlags>(),
+							       Access::Privilege::kOperate);
+				} // namespace GroupedMoveTo
 
 			} // namespace Commands
 

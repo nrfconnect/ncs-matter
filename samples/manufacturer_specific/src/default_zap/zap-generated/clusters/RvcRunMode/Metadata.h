@@ -20,18 +20,19 @@ namespace app
 		namespace RvcRunMode
 		{
 
-			inline constexpr uint32_t kRevision = 4;
+			inline constexpr uint32_t kRevision = 5;
 
 			namespace Attributes
 			{
 
 				namespace SupportedModes
 				{
-					inline constexpr DataModel::AttributeEntry kMetadataEntry(
-						SupportedModes::Id,
-						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
-						Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry
+						kMetadataEntry(SupportedModes::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kListAttribute,
+								       DataModel::AttributeQualityFlags::kFixed),
+							       Access::Privilege::kView, std::nullopt);
 				} // namespace SupportedModes
 				namespace CurrentMode
 				{

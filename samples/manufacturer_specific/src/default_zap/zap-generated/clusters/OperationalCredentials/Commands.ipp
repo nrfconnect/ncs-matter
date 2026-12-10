@@ -107,6 +107,9 @@ namespace app
 						DataModel::WrappedStructEncoder encoder{ aWriter, aTag };
 						encoder.Encode(to_underlying(Fields::kCertificateType),
 							       certificateType);
+						encoder.Encode(to_underlying(Fields::kCryptoProfile), cryptoProfile);
+						encoder.Encode(to_underlying(Fields::kSegmentID), segmentID);
+						encoder.Encode(to_underlying(Fields::kMaxSegmentSize), maxSegmentSize);
 						return encoder.Finalize();
 					}
 
@@ -122,6 +125,14 @@ namespace app
 
 							if (__context_tag == to_underlying(Fields::kCertificateType)) {
 								err = DataModel::Decode(reader, certificateType);
+							} else if (__context_tag ==
+								   to_underlying(Fields::kCryptoProfile)) {
+								err = DataModel::Decode(reader, cryptoProfile);
+							} else if (__context_tag == to_underlying(Fields::kSegmentID)) {
+								err = DataModel::Decode(reader, segmentID);
+							} else if (__context_tag ==
+								   to_underlying(Fields::kMaxSegmentSize)) {
+								err = DataModel::Decode(reader, maxSegmentSize);
 							}
 
 							ReturnErrorOnFailure(err);
@@ -136,6 +147,9 @@ namespace app
 					{
 						DataModel::WrappedStructEncoder encoder{ aWriter, aTag };
 						encoder.Encode(to_underlying(Fields::kCertificate), certificate);
+						encoder.Encode(to_underlying(Fields::kTotalDocumentSize),
+							       totalDocumentSize);
+						encoder.Encode(to_underlying(Fields::kNextSegmentID), nextSegmentID);
 						return encoder.Finalize();
 					}
 
@@ -151,6 +165,12 @@ namespace app
 
 							if (__context_tag == to_underlying(Fields::kCertificate)) {
 								err = DataModel::Decode(reader, certificate);
+							} else if (__context_tag ==
+								   to_underlying(Fields::kTotalDocumentSize)) {
+								err = DataModel::Decode(reader, totalDocumentSize);
+							} else if (__context_tag ==
+								   to_underlying(Fields::kNextSegmentID)) {
+								err = DataModel::Decode(reader, nextSegmentID);
 							}
 
 							ReturnErrorOnFailure(err);

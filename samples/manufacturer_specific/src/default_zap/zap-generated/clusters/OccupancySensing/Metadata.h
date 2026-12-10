@@ -20,7 +20,7 @@ namespace app
 		namespace OccupancySensing
 		{
 
-			inline constexpr uint32_t kRevision = 7;
+			inline constexpr uint32_t kRevision = 8;
 
 			namespace Attributes
 			{
@@ -36,14 +36,16 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(OccupancySensorType::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace OccupancySensorType
 				namespace OccupancySensorTypeBitmap
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(OccupancySensorTypeBitmap::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace OccupancySensorTypeBitmap
 				namespace HoldTime
@@ -57,7 +59,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(HoldTimeLimits::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace HoldTimeLimits
 				namespace PredictedOccupancy

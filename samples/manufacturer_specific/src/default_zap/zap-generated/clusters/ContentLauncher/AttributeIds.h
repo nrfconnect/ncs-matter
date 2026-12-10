@@ -18,7 +18,7 @@ namespace app
 			{
 
 				// Total number of attributes supported by the cluster, including global attributes
-				inline constexpr uint32_t kAttributesCount = 7;
+				inline constexpr uint32_t kAttributesCount = 9;
 
 				namespace AcceptHeader
 				{
@@ -29,6 +29,16 @@ namespace app
 				{
 					inline constexpr AttributeId Id = 0x00000001;
 				} // namespace SupportedStreamingProtocols
+
+				namespace Movable
+				{
+					inline constexpr AttributeId Id = 0x00000002;
+				} // namespace Movable
+
+				namespace Presets
+				{
+					inline constexpr AttributeId Id = 0x00000003;
+				} // namespace Presets
 
 				namespace GeneratedCommandList
 				{
