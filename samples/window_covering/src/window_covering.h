@@ -9,7 +9,8 @@
 #include "board/board.h"
 #include "pwm/pwm_device.h"
 
-#include <app/clusters/window-covering-server/window-covering-server.h>
+#include <app/clusters/window-covering-server/CodegenIntegration.h>
+#include <app/clusters/window-covering-server/WindowCoveringCluster.h>
 
 #include <cstdint>
 
