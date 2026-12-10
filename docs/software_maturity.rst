@@ -133,7 +133,7 @@ The following table indicates the software maturity levels of the support for ea
          * - **Matter - OTA DFU over Bluetooth LE**
            - --
            - Supported
-           - Supported
+           - --
            - Supported
            - Supported
            - Supported
@@ -143,7 +143,7 @@ The following table indicates the software maturity levels of the support for ea
          * - **Matter Intermittently Connected Device**
            - --
            - Supported
-           - Supported
+           - Experimental
            - Supported
            - Supported
            - Supported
@@ -163,7 +163,7 @@ The following table indicates the software maturity levels of the support for ea
          * - **Matter commissioning over Bluetooth LE with QR code onboarding**
            - --
            - Supported
-           - Supported
+           - Experimental
            - Supported
            - Supported
            - Supported
@@ -173,7 +173,7 @@ The following table indicates the software maturity levels of the support for ea
          * - **Matter commissioning over IP**
            - --
            - Supported
-           - Supported
+           - Experimental
            - Supported
            - Supported
            - Supported
@@ -183,7 +183,7 @@ The following table indicates the software maturity levels of the support for ea
          * - **Matter over Thread**
            - --
            - Supported
-           - Supported
+           - Experimental
            - Supported
            - Supported
            - Supported
@@ -203,7 +203,7 @@ The following table indicates the software maturity levels of the support for ea
          * - **OTA DFU over Matter**
            - --
            - Supported
-           - Supported
+           - --
            - Supported
            - Supported
            - Supported
