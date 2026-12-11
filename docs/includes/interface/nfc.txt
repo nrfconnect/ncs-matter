@@ -1,3 +1,7 @@
 NFC port with antenna attached:
     Optionally used for obtaining the onboarding information from the Matter accessory device to start the commissioning the device procedure while using a commercial ecosystem.
     See the `Testing with commercial ecosystem`_ section.
+
+    .. note::
+       The nRF54LC10 DK does not provide NFC hardware.
+       For the ``nrf54lc10dk/nrf54lc10a/cpuapp`` build target, the |matter_type| disables the :kconfig:option:`CONFIG_CHIP_NFC_ONBOARDING_PAYLOAD` Kconfig option by default.

@@ -15,6 +15,10 @@ NFC-based commissioning
    It is supported on Nordic DK targets that provide NFCT, such as the nRF52840 DK, nRF5340 DK, nRF54L15 DK, and nRF54LM20 DK.
 
    .. note::
+      The nRF54LC10A SoC does not include an NFC (NFCT) peripheral, so NFC-based Matter commissioning is not available on nRF54LC10A-based designs.
+      Disabling NFC on the nRF54LC10 DK does not prevent you from enabling NFC commissioning on other Matter targets that provide supported NFC hardware.
+
+   .. note::
       You cannot use NFC-based commissioning if the :kconfig:option:`CONFIG_CHIP_NFC_ONBOARDING_PAYLOAD` Kconfig option is enabled.
       This Kconfig option may be enabled in Matter samples by default.
 

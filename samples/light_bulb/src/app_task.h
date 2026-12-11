@@ -35,6 +35,8 @@ public:
 	void InitPWMDDevice();
 	Nrf::PWMDevice &GetPWMDevice() { return mPWMDevice; }
 
+	void ToggleOnOffFromButton();
+
 private:
 	CHIP_ERROR Init();
 

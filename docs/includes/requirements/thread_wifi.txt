@@ -9,7 +9,7 @@ This requires additional hardware depending on the setup you choose.
 IPv6 network support
 ====================
 
-The following development kits for this |matter_type| offer IPv6 network support for Matter:
+The following board targets for this |matter_type| offer IPv6 network support for Matter:
 
 * Matter over Thread is supported for the |matter_dks_thread|.
 * Matter over Wi-Fi is supported for the |matter_dks_wifi|.

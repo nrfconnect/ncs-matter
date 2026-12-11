@@ -40,6 +40,14 @@ Nrf::Matter::IdentifyCluster sIdentifyCluster(kLightEndpointId, true, []() {
 	Nrf::PostTask([] { Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).Set(false); });
 #if defined(CONFIG_PWM)
 	Nrf::PostTask([] { AppTask::Instance().GetPWMDevice().ApplyLevel(); });
+#else
+	Nrf::PostTask([] {
+		bool onOff = false;
+
+		StackLock lock;
+		Clusters::OnOff::Attributes::OnOff::Get(kLightEndpointId, &onOff);
+		Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).Set(onOff);
+	});
 #endif
 });
 
@@ -79,7 +87,7 @@ void AppTask::LightingActionEventHandler(const LightingEvent &event)
 		LOG_INF("An action could not be initiated.");
 	}
 #else
-	Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).Set(!Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).GetState());
+	Instance().ToggleOnOffFromButton();
 #endif
 }
 
@@ -122,6 +130,26 @@ void AppTask::ActionCompleted(Nrf::PWMDevice::Action_t action, int32_t actor)
 }
 #endif /* CONFIG_PWM */
 
+void AppTask::ToggleOnOffFromButton()
+{
+	SystemLayer().ScheduleLambda([] {
+		StackLock lock;
+		bool onOff = false;
+
+		Protocols::InteractionModel::Status status =
+			Clusters::OnOff::Attributes::OnOff::Get(kLightEndpointId, &onOff);
+		if (status != Protocols::InteractionModel::Status::Success) {
+			LOG_ERR("Reading on/off cluster failed: %x", to_underlying(status));
+			return;
+		}
+
+		status = Clusters::OnOff::Attributes::OnOff::Set(kLightEndpointId, !onOff);
+		if (status != Protocols::InteractionModel::Status::Success) {
+			LOG_ERR("Updating on/off cluster failed: %x", to_underlying(status));
+		}
+	});
+}
+
 void AppTask::UpdateClusterState()
 {
 	SystemLayer().ScheduleLambda([this] {
@@ -129,29 +157,22 @@ void AppTask::UpdateClusterState()
 		/* write the new on/off value */
 		Protocols::InteractionModel::Status status =
 			Clusters::OnOff::Attributes::OnOff::Set(kLightEndpointId, mPWMDevice.IsTurnedOn());
-#else
-		Protocols::InteractionModel::Status status = Clusters::OnOff::Attributes::OnOff::Set(
-			kLightEndpointId, Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).GetState());
-#endif
 		if (status != Protocols::InteractionModel::Status::Success) {
 			LOG_ERR("Updating on/off cluster failed: %x", to_underlying(status));
 		}
 
-#if defined(CONFIG_PWM)
 		/* write the current level */
 		status = Clusters::LevelControl::Attributes::CurrentLevel::Set(kLightEndpointId, mPWMDevice.GetLevel());
-#else
-		/* write the current level */
-		if (Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).GetState()) {
-			status = Clusters::LevelControl::Attributes::CurrentLevel::Set(kLightEndpointId, 100);
-		} else {
-			status = Clusters::LevelControl::Attributes::CurrentLevel::Set(kLightEndpointId, 0);
-		}
-#endif
-
 		if (status != Protocols::InteractionModel::Status::Success) {
 			LOG_ERR("Updating level cluster failed: %x", to_underlying(status));
 		}
+#else
+		Protocols::InteractionModel::Status status = Clusters::OnOff::Attributes::OnOff::Set(
+			kLightEndpointId, Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).GetState());
+		if (status != Protocols::InteractionModel::Status::Success) {
+			LOG_ERR("Updating on/off cluster failed: %x", to_underlying(status));
+		}
+#endif
 	});
 }
 
