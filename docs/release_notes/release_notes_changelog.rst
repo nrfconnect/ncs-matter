@@ -10,7 +10,8 @@ For the list of potential issues, see the :ref:`ncs_matter_known_issues` page.
 Changelog
 *********
 
-* Added experimental Matter over Wi-Fi support for the nRF7120 DK to selected samples.
+* Added experimental Matter over Wi-Fi and Matter over Thread support for the nRF7120 DK to selected samples.
+  Samples that support both transports use Matter over Wi-Fi by default, and you can select Matter over Thread using the :ref:`matter-nrf7120-thread <snippet_matter_nrf7120_thread>` snippet.
   For supported samples, build instructions, and limitations, see the :ref:`nRF7120 DK preview <ncs_matter_nrf7120_preview>`.
 
 * Updated the ``Nrf::Matter::IdentifyCluster`` class to use the code-driven Matter SDK Identify cluster implementation directly, instead of the legacy ``Identify`` wrapper.

@@ -1,0 +1,29 @@
+On the nRF7120 DK, sysbuild selects Matter over Wi-Fi by default and enables the firmware patch automatically.
+To build for Matter over Thread instead, select the :ref:`matter-nrf7120-thread <snippet_matter_nrf7120_thread>` snippet.
+
+.. toggle::
+
+   To build the sample for the nRF7120 DK:
+
+   .. tabs::
+
+      .. group-tab:: |nRFVSC|
+
+         Follow the steps for `building an application <How to build an application_>`_ in |nRFVSC| and select the ``nrf7120dk/nrf7120/cpuapp`` board target.
+         For Thread, add ``-DSNIPPET=matter-nrf7120-thread`` to :guilabel:`Extra CMake arguments`.
+
+      .. group-tab:: Command line
+
+         Run the appropriate command from the sample directory, using a pristine build when switching transports.
+
+         For Wi-Fi:
+
+         .. code-block:: console
+
+            west build -b nrf7120dk/nrf7120/cpuapp
+
+         For Thread:
+
+         .. code-block:: console
+
+            west build -b nrf7120dk/nrf7120/cpuapp -S matter-nrf7120-thread

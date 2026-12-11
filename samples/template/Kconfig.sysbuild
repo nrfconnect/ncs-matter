@@ -7,6 +7,9 @@
 config MATTER_ADD_ON
 	default y
 
+config MATTER_NRF7120_TRANSPORT_SELECTION
+	default y
+
 #### Radio core selection
 config NRF_DEFAULT_IPC_RADIO
 	default y

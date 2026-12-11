@@ -1,0 +1,61 @@
+/*
+ * Copyright (c) 2026 Nordic Semiconductor ASA
+ *
+ * SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+ */
+
+#include <nrf7120_cpuapp_partitions.dtsi>
+
+/ {
+	chosen {
+		zephyr,entropy = &psa_rng;
+		/* TODO: MRAM is not chosen as the flash controller by default */
+		zephyr,flash-controller = &mram_controller;
+	};
+
+	aliases {
+		pwm-led1 = &pwm_led1;
+		pwm-led2 = &pwm_led2;
+	};
+
+	pwmleds {
+		pwm_led2: pwm_led_2 {
+			pwms = <&pwm20 2 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+		};
+	};
+
+	psa_rng: psa-rng {
+		compatible = "zephyr,psa-crypto-rng";
+		status = "okay";
+	};
+};
+
+&pwm_led1 {
+	pwms = <&pwm20 1 PWM_MSEC(20) PWM_POLARITY_NORMAL>;
+};
+
+&pwm20 {
+	pinctrl-0 = <&pwm_default>;
+	pinctrl-1 = <&pwm_sleep>;
+	pinctrl-names = "default", "sleep";
+	status = "okay";
+};
+
+&pinctrl {
+	pwm_default: pwm_default {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT1, 4, 9)>, <NRF_PSEL(PWM_OUT2, 4, 10)>;
+		};
+	};
+
+	pwm_sleep: pwm_sleep {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT1, 4, 9)>, <NRF_PSEL(PWM_OUT2, 4, 10)>;
+			low-power-enable;
+		};
+	};
+};
+
+&wdt31 {
+	status = "okay";
+};

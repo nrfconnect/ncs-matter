@@ -32,8 +32,24 @@ function(${SYSBUILD_CURRENT_MODULE_NAME}_pre_image_cmake)
     add_overlay_dts(${DEFAULT_IMAGE} ${ZEPHYR_NCS_MATTER_MODULE_DIR}/dts/nrf54lm20_0_5_1_nrf7002eb.dts)
   endif()
 
-  if(SB_CONFIG_SOC_NRF7120)
-    add_overlay_dts(${DEFAULT_IMAGE} ${ZEPHYR_NRFXLIB_MODULE_DIR}/nrf71_wifi/bins/0.1.0/nrf7120_wifi_patch.dtsi)
+  if(SB_CONFIG_MATTER_NRF7120_WIFI)
+    set_config_bool(${DEFAULT_IMAGE} CONFIG_CHIP_WIFI y)
+    set_config_bool(${DEFAULT_IMAGE} CONFIG_WIFI_NRF71_PATCH y)
+    set_config_bool(${DEFAULT_IMAGE} CONFIG_NRF_WIFI_LOW_POWER y)
+    set_config_bool(${DEFAULT_IMAGE} CONFIG_MPSL_CX y)
+  elseif(SB_CONFIG_MATTER_NRF7120_THREAD)
+    set_config_bool(${DEFAULT_IMAGE} CONFIG_CHIP_WIFI n)
+    add_overlay_dts(${DEFAULT_IMAGE} "${ZEPHYR_NCS_MATTER_MODULE_DIR}/dts/nrf7120_disable_wifi.overlay")
+  endif()
+
+  if(SB_CONFIG_SOC_NRF7120 AND NOT SB_CONFIG_MATTER_NRF7120_THREAD)
+    set(nrf7120_wifi_patch_dtsi
+      "${ZEPHYR_NRFXLIB_MODULE_DIR}/dts/vendor/nordic/wifi/nrf7120_wifi_patch_0_1_0.dtsi")
+    if(SB_CONFIG_BOOTLOADER_MCUBOOT)
+      set(nrf7120_wifi_patch_dtsi
+        "${ZEPHYR_NRFXLIB_MODULE_DIR}/dts/vendor/nordic/wifi/nrf7120_wifi_patch_0_1_0_mcuboot.dtsi")
+    endif()
+    add_overlay_dts(${DEFAULT_IMAGE} "${nrf7120_wifi_patch_dtsi}")
   endif()
 
 endfunction(${SYSBUILD_CURRENT_MODULE_NAME}_pre_image_cmake)
