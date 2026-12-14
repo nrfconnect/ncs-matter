@@ -103,6 +103,23 @@ config MATTER_PERSISTENT_STORAGE
 	help
 	  Matter persistent storage support with the configurable backend.
 
+config MATTER_THERMOSTAT_PRESETS
+	bool "Thermostat cluster Presets feature"
+	help
+	  Enables the Nrf::Matter::ThermostatPresetsDelegate class, a complete implementation of the
+	  Presets feature of the Thermostat cluster. It stores the presets in the Matter key-value store,
+	  applies the preset setpoints when a preset becomes active, clamps the preset setpoints to the
+	  setpoint limits, and reports the Presets and ActivePresetHandle attribute changes.
+
+config MATTER_THERMOSTAT_PRESETS_MAX
+	int "Maximum number of thermostat presets"
+	default 8
+	range 1 32
+	depends on MATTER_THERMOSTAT_PRESETS
+	help
+	  Maximum number of presets of one Thermostat endpoint. Each preset uses about 100 bytes of RAM
+	  twice (current and pending presets) and about 110 bytes in the persistent storage.
+
 config MATTER_ZAP_FILE_PATH
 	string "Path in sample, under which ZAP file is located"
 	help
