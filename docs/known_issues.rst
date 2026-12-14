@@ -45,6 +45,40 @@ KRKNWK-22597: Heap corruption and fault during CASE session recovery in the bind
 
   **Workaround:**  Manually cherry-pick the following commit from the |addon| main branch: ``2f4c26e87e63de54ec4907c4ac8f698f748b9527``
 
+.. _ncs_matter_known_issue_thermostat_presets:
+
+.. rst-class:: simple v1-0-0 v1-0-1
+
+Thermostat cluster Presets feature incomplete in the cluster server
+  The Thermostat cluster server leaves parts of the Presets feature to the application delegate and does not implement other parts that the specification requires:
+
+  * The ``SetActivePresetRequest`` command does not apply the heating and cooling setpoints of the preset to the ``OccupiedHeatingSetpoint`` and ``OccupiedCoolingSetpoint`` attributes.
+  * The setpoints of the presets that a client writes are not clamped to the setpoint limits, as the server only clamps a temporary copy.
+    A preset with setpoints out of the limits is accepted and activating it fails later.
+  * The server does not report the changes of the ``Presets`` and ``ActivePresetHandle`` attributes to the subscribers.
+  * The server never generates the ``ActivePresetChange`` event.
+  * The presets and the active preset are not stored, and are lost after a reboot.
+
+  **Workaround:** Use the ``Nrf::Matter::ThermostatPresetsDelegate`` class of the :file:`subsys/clusters/thermostat_presets.h` file from the |addon| main branch, enabled with the :option:`CONFIG_MATTER_THERMOSTAT_PRESETS` Kconfig option.
+  It implements the missing parts in the delegate, as shown in the :ref:`matter_thermostat_sample` sample.
+
+.. _ncs_matter_known_issue_thermostat_atomic_write:
+
+.. rst-class:: simple v1-0-0 v1-0-1
+
+Thermostat cluster atomic writes not restricted to the client that started them
+  The Thermostat cluster server does not enforce the Atomic Write State rules of the ``AtomicRequest`` command, which is used to edit the ``Presets`` attribute:
+
+  * An ``AtomicRequest`` command received on a group session is accepted, while the specification requires the ``INVALID_COMMAND`` status.
+  * The ``CommitWrite`` and ``RollbackWrite`` requests are accepted from any client that names the same attributes, not only from the client that started the atomic write.
+  * A ``BeginWrite`` request from another client for a different attribute replaces the open atomic write, so the pending writes of the first client are lost and its ``CommitWrite`` request fails.
+    This only affects thermostats that support both the ``Presets`` and the ``Schedules`` attributes.
+
+  The issue affects applications that enable the Presets feature of the Thermostat cluster.
+  It cannot be fixed in the application delegate.
+
+  **Workaround:** Backport the `Thermostat atomic write fix`_ from the Matter SDK ``main`` branch (commit ``f368e4862fd``) to the Matter SDK used by the |addon|.
+
 .. _ncs_matter_known_issue_dac_priv_key_its_kmu:
 
 .. rst-class:: simple v1-0-0
