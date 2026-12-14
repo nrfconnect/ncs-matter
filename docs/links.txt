@@ -233,6 +233,7 @@
 .. _`NFC URI`: https://nrfconnectdocs.nordicsemi.com/ncs/|ncs_version|/nrf/libraries/nfc/ndef/uri_msg.html
 .. _`NFC T2T library`: https://nrfconnectdocs.nordicsemi.com/ncs/|ncs_version|/nrf/libraries/nfc/t2t/index.html
 .. _Providing CMake options: https://nrfconnectdocs.nordicsemi.com/ncs/|ncs_version|/nrf/app_dev/config_and_build/cmake/index.html#cmake-options
+.. _`known issues on the main branch`: https://nrfconnectdocs.nordicsemi.com/addons/ncs-matter/latest/known_issues.html
 .. _Matter add-on repository: https://github.com/nrfconnect/ncs-matter
 
 .. _Matter add-on: https://github.com/nrfconnect/ncs-matter

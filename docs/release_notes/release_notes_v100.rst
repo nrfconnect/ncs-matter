@@ -36,7 +36,7 @@ For the list of potential issues, see the :ref:`ncs_matter_known_issues` page.
           See :ref:`migration_101`.
 
    Always verify your update path before any production release or OTA rollout.
-   See also :ref:`ncs_matter_known_issue_dac_priv_key_its_kmu`.
+   See also `known issues on the main branch`_.
 
 Changelog
 *********
