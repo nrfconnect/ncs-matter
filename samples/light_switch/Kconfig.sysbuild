@@ -26,6 +26,10 @@ choice BOOTLOADER
 	default BOOTLOADER_MCUBOOT if !BOARD_NRF21540DK
 endchoice
 
+# The nRF54LM20 Dongle uses a single application slot with no external flash.
+config MATTER_ADD_ON_OTA
+	default n if BOARD_NRF54LM20DONGLE
+
 if BOOTLOADER_MCUBOOT
 
 #### DFU multi-image support
@@ -63,6 +67,6 @@ endif # BOOTLOADER_MCUBOOT
 
 #### Enable generating factory data
 config MATTER_ADD_ON_FACTORY_DATA_GENERATE
-	default y if !BOARD_NRF21540DK
+	default y if !BOARD_NRF21540DK && !BOARD_NRF54LM20DONGLE
 
 source "share/sysbuild/Kconfig"

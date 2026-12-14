@@ -23,3 +23,14 @@ config MATTER_USE_DEFAULT_BUTTON_HANDLER
 	help
 	  When enabled, the button handler responsible for factory reset and DFU is used alongside
 	  application handler. In order to override this handler, disable this config.
+
+config MATTER_USE_SINGLE_BUTTON_HANDLER
+	bool "Multiplex application, BLE advertising, and factory reset onto a single button"
+	default n
+	depends on MATTER_USE_DEFAULT_BUTTON_HANDLER
+	help
+	  When enabled, a single button handles the presses as follows:
+
+	  - Short press: application action
+	  - Medium press: BLE advertising/SMP DFU
+	  - Long press: factory reset

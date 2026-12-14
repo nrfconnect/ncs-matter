@@ -75,6 +75,11 @@ void AppTask::TimerEventHandler(const Timer &timerType)
 
 void AppTask::ButtonEventHandler(Nrf::ButtonState state, Nrf::ButtonMask hasChanged)
 {
+#ifdef CONFIG_MATTER_USE_SINGLE_BUTTON_HANDLER
+	if ((APPLICATION_BUTTON_MASK & state & hasChanged)) {
+		Nrf::PostTask([] { LightSwitch::GetInstance().InitiateActionSwitch(LightSwitch::Action::Toggle); });
+	}
+#else
 	if ((APPLICATION_BUTTON_MASK & state & hasChanged)) {
 		LOG_INF("Button has been pressed, keep in this state for at least 500 ms to change light sensitivity of bound lighting devices.");
 		Instance().StartTimer(Timer::DimmerTrigger, kDimmerTriggeredTimeout);
@@ -86,6 +91,7 @@ void AppTask::ButtonEventHandler(Nrf::ButtonState state, Nrf::ButtonMask hasChan
 		Server::GetInstance().GetICDManager().OnNetworkActivity();
 #endif
 	}
+#endif
 }
 
 void AppTask::StartTimer(Timer timer, uint32_t timeoutMs)

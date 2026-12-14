@@ -36,7 +36,11 @@ Nrf::Matter::IdentifyCluster sIdentifyCluster(kTemperatureSensorEndpointId);
 
 #ifdef CONFIG_CHIP_ICD_UAT_SUPPORT
 #ifdef CONFIG_MATTER_USE_DEFAULT_BUTTON_HANDLER
+#ifdef CONFIG_MATTER_USE_SINGLE_BUTTON_HANDLER
+#define UAT_BUTTON_MASK FUNCTION_BUTTON_MASK
+#else
 #define UAT_BUTTON_MASK DK_BTN3_MSK
+#endif
 #endif
 #endif
 

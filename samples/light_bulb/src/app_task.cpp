@@ -37,7 +37,7 @@ constexpr uint8_t kDefaultMinLevel = 0;
 constexpr uint8_t kDefaultMaxLevel = 254;
 
 Nrf::Matter::IdentifyCluster sIdentifyCluster(kLightEndpointId, true, []() {
-	Nrf::PostTask([] { Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).Set(false); });
+	Nrf::PostTask([] { Nrf::GetBoard().GetLED(Nrf::Matter::kIdentifyLed).Set(false); });
 #if defined(CONFIG_PWM)
 	Nrf::PostTask([] { AppTask::Instance().GetPWMDevice().ApplyLevel(); });
 #else

@@ -45,6 +45,12 @@ bool Board::Init(button_handler_t buttonHandler, LedStateHandler ledStateHandler
 #if NUMBER_OF_LEDS >= 4
 	mLED4.Init(DK_LED4);
 #endif
+#if NUMBER_OF_LEDS >= 5
+	mLED5.Init(static_cast<uint32_t>(DeviceLeds::LED5));
+#endif
+#if NUMBER_OF_LEDS >= 6
+	mLED6.Init(static_cast<uint32_t>(DeviceLeds::LED6));
+#endif
 #endif /* CONFIG_MATTER_LEDS */
 
 /* Initialize buttons */
@@ -58,6 +64,10 @@ bool Board::Init(button_handler_t buttonHandler, LedStateHandler ledStateHandler
 		return false;
 	}
 
+#ifdef CONFIG_MATTER_USE_SINGLE_BUTTON_HANDLER
+	// In single-button mode, Board forwards only short-press releases to the application handler
+	mButtonHandler = buttonHandler;
+#else
 	/* Register an additional button handler for the user purposes */
 	if (buttonHandler) {
 		static struct button_handler handler = {
@@ -65,6 +75,7 @@ bool Board::Init(button_handler_t buttonHandler, LedStateHandler ledStateHandler
 		};
 		dk_button_handler_add(&handler);
 	}
+#endif
 
 #ifdef CONFIG_MATTER_CERTIFICATION
 	{
@@ -108,6 +119,12 @@ void Board::ForEachLED(const std::function<void(Nrf::LEDWidget &)> &func)
 #if NUMBER_OF_LEDS >= 4
 	func(mLED4);
 #endif
+#if NUMBER_OF_LEDS >= 5
+	func(mLED5);
+#endif
+#if NUMBER_OF_LEDS >= 6
+	func(mLED6);
+#endif
 }
 
 void Board::ResetAllLeds()
@@ -119,6 +136,12 @@ void Board::ResetAllLeds()
 #endif
 #if NUMBER_OF_LEDS >= 4
 	mLED4SavedState = mLED4.GetState();
+#endif
+#if NUMBER_OF_LEDS >= 5
+	mLED5SavedState = mLED5.GetState();
+#endif
+#if NUMBER_OF_LEDS >= 6
+	mLED6SavedState = mLED6.GetState();
 #endif
 	ForEachLED([](Nrf::LEDWidget &led) { led.Set(false); });
 }
@@ -132,6 +155,12 @@ void Board::RestoreAllLedsState()
 #endif
 #if NUMBER_OF_LEDS >= 4
 	mLED4.Set(mLED4SavedState);
+#endif
+#if NUMBER_OF_LEDS >= 5
+	mLED5.Set(mLED5SavedState);
+#endif
+#if NUMBER_OF_LEDS >= 6
+	mLED6.Set(mLED6SavedState);
 #endif
 }
 
@@ -189,6 +218,14 @@ LEDWidget &Board::GetLED(DeviceLeds led)
 	case DeviceLeds::LED4:
 		return mLED4;
 #endif
+#if NUMBER_OF_LEDS >= 5
+	case DeviceLeds::LED5:
+		return mLED5;
+#endif
+#if NUMBER_OF_LEDS >= 6
+	case DeviceLeds::LED6:
+		return mLED6;
+#endif
 	case DeviceLeds::LED2:
 		return mLED2;
 	case DeviceLeds::LED1:
@@ -216,6 +253,30 @@ void Board::FunctionTimerTimeoutCallback(k_timer *timer)
 
 void Board::FunctionTimerEventHandler()
 {
+#ifdef CONFIG_MATTER_USE_SINGLE_BUTTON_HANDLER
+	if (sInstance.mFunction == BoardFunctions::ShortPress) {
+		LOG_INF("Release button within %ums to start BLE advertising.",
+			AdvertisingConsts::kAdvertisingTriggerTimeout);
+
+		sInstance.StartTimer(AdvertisingConsts::kAdvertisingTriggerTimeout);
+		sInstance.mFunction = BoardFunctions::BLEAdvertising;
+	} else if (sInstance.mFunction == BoardFunctions::BLEAdvertising) {
+		LOG_INF("Factory reset has been triggered. Release button within %ums to cancel.",
+			FactoryResetConsts::kFactoryResetCancelWindowTimeout);
+
+		/* Start timer for kFactoryResetCancelWindowTimeout to allow user to cancel, if required. */
+		sInstance.StartTimer(FactoryResetConsts::kFactoryResetCancelWindowTimeout);
+		sInstance.mFunction = BoardFunctions::FactoryReset;
+
+		/* Turn off all LEDs before starting blink to make sure blink is coordinated. */
+		sInstance.ResetAllLeds();
+		sInstance.ForEachLED([](Nrf::LEDWidget &led) { led.Blink(LedConsts::kBlinkRate_ms); });
+	} else if (sInstance.mFunction == BoardFunctions::FactoryReset) {
+		/* Actually trigger Factory Reset */
+		sInstance.mFunction = BoardFunctions::None;
+		chip::Server::GetInstance().ScheduleFactoryReset();
+	}
+#else
 	/* If we reached here, the button was held past FactoryResetTriggerTimeout, initiate factory reset */
 	if (sInstance.mFunction == BoardFunctions::SoftwareUpdate) {
 		LOG_INF("Factory reset has been triggered. Release button within %ums to cancel.",
@@ -233,10 +294,18 @@ void Board::FunctionTimerEventHandler()
 		sInstance.mFunction = BoardFunctions::None;
 		chip::Server::GetInstance().ScheduleFactoryReset();
 	}
+#endif
 }
 
 void Board::ButtonEventHandler(ButtonState buttonState, ButtonMask hasChanged)
 {
+#ifdef CONFIG_MATTER_USE_SINGLE_BUTTON_HANDLER
+	if (FUNCTION_BUTTON_MASK & hasChanged) {
+		ButtonAction action =
+			(FUNCTION_BUTTON_MASK & buttonState) ? ButtonAction::Pressed : ButtonAction::Released;
+		PostTask([action] { SingleButtonHandler(action); });
+	}
+#else
 	if (BLUETOOTH_ADV_BUTTON_MASK & hasChanged) {
 		ButtonAction action =
 			(BLUETOOTH_ADV_BUTTON_MASK & buttonState) ? ButtonAction::Pressed : ButtonAction::Released;
@@ -248,8 +317,10 @@ void Board::ButtonEventHandler(ButtonState buttonState, ButtonMask hasChanged)
 			(FUNCTION_BUTTON_MASK & buttonState) ? ButtonAction::Pressed : ButtonAction::Released;
 		PostTask([action] { FunctionHandler(action); });
 	}
+#endif
 }
 
+#ifndef CONFIG_MATTER_USE_SINGLE_BUTTON_HANDLER
 void Board::FunctionHandler(const ButtonAction &action)
 {
 	if (action == ButtonAction::Pressed) {
@@ -271,6 +342,7 @@ void Board::FunctionHandler(const ButtonAction &action)
 		}
 	}
 }
+#endif
 
 void Board::StartBLEAdvertisementHandler(const ButtonAction &action)
 {
@@ -290,6 +362,40 @@ void Board::StartBLEAdvertisementHandler(const ButtonAction &action)
 	}
 #endif /* CONFIG_MATTER_CUSTOM_BLUETOOTH_ADVERTISING */
 }
+
+#ifdef CONFIG_MATTER_USE_SINGLE_BUTTON_HANDLER
+void Board::SingleButtonHandler(const ButtonAction &action)
+{
+	if (action == ButtonAction::Pressed) {
+		if (!sInstance.mFunctionTimerActive && sInstance.mFunction == BoardFunctions::None) {
+			sInstance.mFunction = BoardFunctions::ShortPress;
+			sInstance.StartTimer(AdvertisingConsts::kShortPressTimeout);
+		}
+	} else {
+		if (!sInstance.mFunctionTimerActive) {
+			return;
+		}
+
+		if (sInstance.mFunction == BoardFunctions::ShortPress) {
+			sInstance.CancelTimer();
+			sInstance.mFunction = BoardFunctions::None;
+			if (sInstance.mButtonHandler) {
+				sInstance.mButtonHandler(FUNCTION_BUTTON_MASK, FUNCTION_BUTTON_MASK);
+			}
+		} else if (sInstance.mFunction == BoardFunctions::BLEAdvertising) {
+			sInstance.CancelTimer();
+			sInstance.mFunction = BoardFunctions::None;
+			StartBLEAdvertisementHandler(ButtonAction::Pressed);
+		} else if (sInstance.mFunction == BoardFunctions::FactoryReset) {
+			sInstance.CancelTimer();
+			sInstance.RestoreAllLedsState();
+			sInstance.mLedStateHandler();
+			sInstance.mFunction = BoardFunctions::None;
+			LOG_INF("Factory reset has been canceled");
+		}
+	}
+}
+#endif
 
 void Board::StartBLEAdvertisement()
 {
