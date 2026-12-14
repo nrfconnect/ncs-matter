@@ -5,6 +5,8 @@
  */
 
 #include "temperature_manager.h"
+#include "presets.h"
+
 #include <app-common/zap-generated/cluster-objects.h>
 #include <platform/PlatformManager.h>
 #include <zephyr/logging/log.h>
@@ -82,8 +84,9 @@ void TemperatureManager::LogThermostatStatus()
 	}
 	LOG_INF("	HeatingSetpoint - %d,%d'C", ReturnCompleteValue(mHeatingCelsiusSetPoint),
 		ReturnRemainderValue(mHeatingCelsiusSetPoint));
-	LOG_INF("	CoolingSetpoint - %d,%d'C \n", ReturnCompleteValue(mCoolingCelsiusSetPoint),
+	LOG_INF("	CoolingSetpoint - %d,%d'C", ReturnCompleteValue(mCoolingCelsiusSetPoint),
 		ReturnRemainderValue(mCoolingCelsiusSetPoint));
+	GetThermostatPresets().LogActivePreset();
 }
 
 void TemperatureManager::AttributeChangeHandler(EndpointId endpointId, AttributeId attributeId, uint8_t *value,

@@ -2812,12 +2812,18 @@ endpoint 1 {
     ram      attribute minSetpointDeadBand default = 25;
     ram      attribute controlSequenceOfOperation default = 0x04;
     ram      attribute systemMode default = 0x01;
+    callback attribute presetTypes;
+    ram      attribute numberOfPresets default = 0;
+    ram      attribute activePresetHandle;
+    callback attribute presets;
     callback attribute generatedCommandList;
     callback attribute acceptedCommandList;
     callback attribute attributeList;
-    ram      attribute featureMap default = 0x23;
+    ram      attribute featureMap default = 0x123;
     callback attribute clusterRevision;
 
     handle command SetpointRaiseLower;
+    handle command SetActivePresetRequest;
+    handle command AtomicRequest;
   }
 }
