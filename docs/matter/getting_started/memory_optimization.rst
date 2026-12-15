@@ -282,7 +282,7 @@ To see all statistics for each running thread, use the following UART shell comm
 
 .. code-block:: console
 
-    kernel stacks
+    kernel thread stacks
 
 You will see statistics similar to the following ones, although the number of threads may be different:
 
