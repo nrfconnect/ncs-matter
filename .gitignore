@@ -13,6 +13,9 @@ __pycache__/
 /docs/_build*
 /docs/venv
 
+# ZAP tool installed by the build system and west zap commands
+/.zap-install/
+
 # Ignore backup zap files
 *.zap~
 
