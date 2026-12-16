@@ -53,4 +53,28 @@ jobs:
           label-prefix: 'manifest-'
           verbosity-level: '1'
           labels: 'manifest'
-          dnm-labels: 'DNM'
+
+      - name: Update DNM label
+        env:
+          GH_TOKEN: ${{ secrets.NCS_NORDICBUILDER_ACTION_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api -H "Accept: application/vnd.github.raw" \
+            "repos/${HEAD_REPO}/contents/west.yml?ref=${HEAD_SHA}" > "${RUNNER_TEMP}/west.yml"
+          has_pr_revision=$(python3 -c '
+          import re, sys, yaml
+          with open(sys.argv[1]) as f:
+              projects = yaml.safe_load(f)["manifest"]["projects"]
+          pattern = re.compile(r"(refs/)?pull/[0-9]+/head")
+          print(any(pattern.fullmatch(str(p.get("revision", ""))) for p in projects))
+          ' "${RUNNER_TEMP}/west.yml")
+          if [ "${has_pr_revision}" = "True" ]; then
+            echo "west.yml points to a pull request revision, adding DNM"
+            gh api -X POST "repos/${REPO}/issues/${PR_NUMBER}/labels" -f 'labels[]=DNM'
+          else
+            echo "No pull request revision in west.yml, removing DNM"
+            gh api -X DELETE "repos/${REPO}/issues/${PR_NUMBER}/labels/DNM" || true
+          fi
