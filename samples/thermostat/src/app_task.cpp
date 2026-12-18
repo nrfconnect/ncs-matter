@@ -8,12 +8,14 @@
 
 #include "temp_sensor_manager.h"
 #include "temperature_manager.h"
+#include "presets.h"
 
 #include "app/matter_init.h"
 #include "app/task_executor.h"
 #include "clusters/identify.h"
 
 #include <app-common/zap-generated/attributes/Accessors.h>
+#include <platform/PlatformManager.h>
 #include <setup_payload/OnboardingCodesUtil.h>
 
 #include <zephyr/logging/log.h>
@@ -58,6 +60,12 @@ CHIP_ERROR AppTask::Init()
 			LOG_ERR("TempSensorManager Init fail");
 			return err;
 		}
+
+		/* Apply the setpoints of the active preset restored from the persistent storage. */
+		chip::DeviceLayer::PlatformMgr().LockChipStack();
+		GetThermostatPresets().RestoreActivePreset();
+		chip::DeviceLayer::PlatformMgr().UnlockChipStack();
+
 		err = TemperatureManager::Instance().Init();
 		if (err != CHIP_NO_ERROR) {
 			LOG_ERR("TemperatureManager Init fail");

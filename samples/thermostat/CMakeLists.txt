@@ -27,6 +27,7 @@ target_sources(app PRIVATE
   src/main.cpp
   src/temp_sensor_manager.cpp
   src/temperature_manager.cpp
+  src/presets.cpp
   src/temperature_measurement/sensor.cpp
   src/zcl_callbacks.cpp
   ${ZEPHYR_NCS_MATTER_MODULE_DIR}/subsys/binding/binding_handler.cpp

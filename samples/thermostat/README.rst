@@ -66,9 +66,16 @@ Thermostat features
 
 The thermostat sample implements the following features:
 
-* Temperature measurement - The thermostat sample can measure the temperature and print it to the terminal.
-* Temperature control - The thermostat sample can control the temperature of the connected devices.
-* :ref:`Binding <matter_thermostat_sample_binding>` - The thermostat sample can bind with the temperature sensor to be able to control it.
+* Temperature measurement - The sample can measure the temperature and print it to the terminal.
+* Temperature control - The sample can control the temperature of the connected devices.
+* Presets - The sample supports the Presets feature of the Thermostat cluster.
+  It provides the built-in Occupied, Unoccupied and Sleep presets, and a Matter controller can add, edit or remove presets and activate one with the ``SetActivePresetRequest`` command.
+  Activating a preset applies its heating and cooling setpoints and changing a setpoint manually clears the active preset.
+  The presets and the active preset are stored in the non-volatile memory, and the setpoints of the active preset are applied again after a reboot.
+  A factory reset restores the built-in presets.
+  The setpoints of the presets added or edited by a controller are clamped to the setpoint limits.
+  The feature is implemented by the ``Nrf::Matter::ThermostatPresetsDelegate`` class of the :file:`subsys/clusters/thermostat_presets.h` file, enabled with the :option:`CONFIG_MATTER_THERMOSTAT_PRESETS` Kconfig option that you can reuse in your application.
+* :ref:`Binding <matter_thermostat_sample_binding>` - The sample can bind with the temperature sensor to be able to control it.
 
 .. _matter_thermostat_sample_binding:
 

@@ -60,6 +60,10 @@ if(CONFIG_MATTER_PERSISTENT_STORAGE)
             ${MATTER_COMMONS_SRC_DIR}/persistent_storage/backends/persistent_storage_secure.cpp)
 endif()
 
+if(CONFIG_MATTER_THERMOSTAT_PRESETS)
+    target_sources(app PRIVATE ${MATTER_COMMONS_SRC_DIR}/clusters/thermostat_presets.cpp)
+endif()
+
 if(CONFIG_MATTER_WATCHDOG)
     target_sources(app PRIVATE ${MATTER_COMMONS_SRC_DIR}/watchdog/watchdog.cpp)
 endif()

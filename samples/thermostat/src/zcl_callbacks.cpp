@@ -8,6 +8,7 @@
 #include "app_task.h"
 #include "temp_sensor_manager.h"
 #include "temperature_manager.h"
+#include "presets.h"
 
 #include <app-common/zap-generated/ids/Attributes.h>
 #include <app-common/zap-generated/ids/Clusters.h>
@@ -34,5 +35,14 @@ void MatterPostAttributeChangeCallback(const chip::app::ConcreteAttributePath &a
 	} else if (clusterId == Thermostat::Id) {
 		TemperatureManager::Instance().AttributeChangeHandler(attributePath.mEndpointId, attributeId, value,
 								      size);
+	}
+}
+
+void emberAfThermostatClusterInitCallback(EndpointId endpoint)
+{
+	/* Load the stored presets and register the delegate that implements the Presets feature. */
+	CHIP_ERROR err = GetThermostatPresets().Init(endpoint);
+	if (err != CHIP_NO_ERROR) {
+		LOG_ERR("Thermostat presets init failed: %" CHIP_ERROR_FORMAT, err.Format());
 	}
 }
