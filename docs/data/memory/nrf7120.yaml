@@ -7,7 +7,7 @@ board:
   ram_total_kb: 1016
 legend_threshold_kb: 8
 layouts:
-  release:
+  debug:
     partitions:
     - id: slot0
       label: Application
@@ -21,7 +21,7 @@ layouts:
       label: Settings
       size_kb: 48
       order: 3
-  debug:
+  release:
     partitions:
     - id: slot0
       label: Application
@@ -53,109 +53,212 @@ reference_regions:
     label: Non-volatile storage
     size_bytes: 49152
     offset_bytes: 4124672
-- id: sram_cpuapp_sram
-  title: Static RAM (cpuapp_sram)
-  total_bytes: 1040352
-  base_address: 0
-  partitions:
-  - id: cpuapp_sram
-    label: Static RAM
-    size_bytes: 1040352
-    offset_bytes: 0
 samples:
-- label: Bridge (Debug)
+- label: Bridge (Debug Wi-Fi)
   layout: debug
   usage:
     nvm:
-      slot0: 940.0
+      slot0: 979.0
       factory_data: 4.0
       storage: 48.0
-    ram_used_kb: 348.0
-- label: Bridge (Release)
+    ram_used_kb: 371.0
+- label: Bridge (Debug, Thread)
+  layout: debug
+  usage:
+    nvm:
+      slot0: 788.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 205.0
+- label: Bridge (Release, Wi-Fi)
   layout: release
   usage:
     nvm:
-      slot0: 832.0
+      slot0: 889.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 368.0
+- label: Closure (Debug, Wi-Fi)
+  layout: debug
+  usage:
+    nvm:
+      slot0: 943.0
       factory_data: 4.0
       storage: 48.0
     ram_used_kb: 345.0
-- label: Closure (Debug)
+- label: Closure (Debug, Thread)
   layout: debug
   usage:
     nvm:
-      slot0: 926.0
+      slot0: 752.0
       factory_data: 4.0
       storage: 48.0
-    ram_used_kb: 337.0
-- label: Closure (Release)
+    ram_used_kb: 176.0
+- label: Closure (Release, Wi-Fi)
   layout: release
   usage:
     nvm:
-      slot0: 802.0
+      slot0: 851.0
       factory_data: 4.0
       storage: 48.0
-    ram_used_kb: 330.0
-- label: Light Bulb (Debug)
+    ram_used_kb: 338.0
+- label: Contact Sensor (Debug, Thread)
   layout: debug
   usage:
     nvm:
-      slot0: 938.0
+      slot0: 711.0
       factory_data: 4.0
       storage: 48.0
-    ram_used_kb: 337.0
-- label: Light Bulb (Release)
+    ram_used_kb: 164.0
+- label: Contact Sensor (Release, Thread)
   layout: release
   usage:
     nvm:
-      slot0: 812.0
+      slot0: 627.0
       factory_data: 4.0
       storage: 48.0
-    ram_used_kb: 330.0
-- label: Light Switch (Debug)
+    ram_used_kb: 159.0
+- label: Light Bulb (Debug, Wi-Fi)
   layout: debug
   usage:
     nvm:
-      slot0: 948.0
+      slot0: 954.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 345.0
+- label: Light Bulb (Debug, Thread)
+  layout: debug
+  usage:
+    nvm:
+      slot0: 763.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 176.0
+- label: Light Bulb (Release, Wi-Fi)
+  layout: release
+  usage:
+    nvm:
+      slot0: 862.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 338.0
+- label: Light Switch (Debug, Wi-Fi)
+  layout: debug
+  usage:
+    nvm:
+      slot0: 964.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 347.0
+- label: Light Switch (Debug, Thread)
+  layout: debug
+  usage:
+    nvm:
+      slot0: 731.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 164.0
+- label: Light Switch (Release, Wi-Fi)
+  layout: release
+  usage:
+    nvm:
+      slot0: 870.0
       factory_data: 4.0
       storage: 48.0
     ram_used_kb: 339.0
-- label: Light Switch (Release)
-  layout: release
-  usage:
-    nvm:
-      slot0: 820.0
-      factory_data: 4.0
-      storage: 48.0
-    ram_used_kb: 331.0
-- label: Template (Debug)
+- label: Smoke CO Alarm (Debug, Thread)
   layout: debug
   usage:
     nvm:
-      slot0: 903.0
+      slot0: 717.0
       factory_data: 4.0
       storage: 48.0
-    ram_used_kb: 336.0
-- label: Template (Release)
+    ram_used_kb: 164.0
+- label: Smoke CO Alarm (Release, Thread)
   layout: release
   usage:
     nvm:
-      slot0: 783.0
+      slot0: 631.0
       factory_data: 4.0
       storage: 48.0
-    ram_used_kb: 329.0
-- label: Thermostat (Debug)
+    ram_used_kb: 160.0
+- label: Temperature Sensor (Debug, Thread)
   layout: debug
   usage:
     nvm:
-      slot0: 962.0
+      slot0: 711.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 164.0
+- label: Temperature Sensor (Release, Thread)
+  layout: release
+  usage:
+    nvm:
+      slot0: 628.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 159.0
+- label: Template (Debug, Wi-Fi)
+  layout: debug
+  usage:
+    nvm:
+      slot0: 920.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 344.0
+- label: Template (Debug, Thread)
+  layout: debug
+  usage:
+    nvm:
+      slot0: 683.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 161.0
+- label: Template (Release, Wi-Fi)
+  layout: release
+  usage:
+    nvm:
+      slot0: 833.0
       factory_data: 4.0
       storage: 48.0
     ram_used_kb: 337.0
-- label: Thermostat (Release)
+- label: Thermostat (Debug, Wi-Fi)
+  layout: debug
+  usage:
+    nvm:
+      slot0: 978.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 346.0
+- label: Thermostat (Debug, Thread)
+  layout: debug
+  usage:
+    nvm:
+      slot0: 741.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 162.0
+- label: Thermostat (Release, Wi-Fi)
   layout: release
   usage:
     nvm:
-      slot0: 824.0
+      slot0: 874.0
       factory_data: 4.0
       storage: 48.0
-    ram_used_kb: 330.0
+    ram_used_kb: 339.0
+- label: Window Covering (Debug, Thread)
+  layout: debug
+  usage:
+    nvm:
+      slot0: 712.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 162.0
+- label: Window Covering (Release, Thread)
+  layout: release
+  usage:
+    nvm:
+      slot0: 627.0
+      factory_data: 4.0
+      storage: 48.0
+    ram_used_kb: 157.0

@@ -49,6 +49,15 @@ config MATTER_LEDS
 	help
 	  Enables LEDs module to be used in the application.
 
+config MATTER_BUTTONS
+	bool "Buttons usage"
+	default y
+	depends on DK_LIBRARY
+	help
+	  Initializes the DK buttons and registers the Matter button handlers.
+	  Disable to keep the button GPIOs and their interrupts unconfigured,
+	  for example for power consumption measurements.
+
 config MATTER_SETTINGS_SHELL
 	bool "Settings shell for Matter purposes"
 	default y if CHIP_MEMORY_PROFILING

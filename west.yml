@@ -16,7 +16,7 @@ manifest:
       remote: ncs
       path: modules/lib/matter
       repo-path: sdk-connectedhomeip
-      revision: c46fe07272d136fbc28eef263a55fe2f2aa66e9b
+      revision: ncs-matter-v1.0.0-preview2-nrf7120
       submodules:
         - name: nlio
           path: third_party/nlio/repo

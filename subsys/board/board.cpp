@@ -47,6 +47,7 @@ bool Board::Init(button_handler_t buttonHandler, LedStateHandler ledStateHandler
 #endif
 #endif /* CONFIG_MATTER_LEDS */
 
+#ifdef CONFIG_MATTER_BUTTONS
 /* Initialize buttons */
 #ifdef CONFIG_MATTER_USE_DEFAULT_BUTTON_HANDLER
 	int ret = dk_buttons_init(ButtonEventHandler);
@@ -72,9 +73,12 @@ bool Board::Init(button_handler_t buttonHandler, LedStateHandler ledStateHandler
 			.cb = Nrf::Matter::Certification::ButtonHandler,
 		};
 		dk_button_handler_add(&handler);
-
-		Nrf::Matter::Certification::Init();
 	}
+#endif
+#endif /* CONFIG_MATTER_BUTTONS */
+
+#ifdef CONFIG_MATTER_CERTIFICATION
+	Nrf::Matter::Certification::Init();
 #endif
 
 	/* Initialize function timer */
