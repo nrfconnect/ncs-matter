@@ -27,10 +27,11 @@ namespace app
 
 				namespace UTCTime
 				{
-					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(UTCTime::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry kMetadataEntry(
+						UTCTime::Id,
+						BitFlags<DataModel::AttributeQualityFlags>(
+							DataModel::AttributeQualityFlags::kChangesOmitted),
+						Access::Privilege::kView, std::nullopt);
 				} // namespace UTCTime
 				namespace Granularity
 				{
@@ -78,16 +79,18 @@ namespace app
 				} // namespace DSTOffset
 				namespace LocalTime
 				{
-					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(LocalTime::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry kMetadataEntry(
+						LocalTime::Id,
+						BitFlags<DataModel::AttributeQualityFlags>(
+							DataModel::AttributeQualityFlags::kChangesOmitted),
+						Access::Privilege::kView, std::nullopt);
 				} // namespace LocalTime
 				namespace TimeZoneDatabase
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(TimeZoneDatabase::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace TimeZoneDatabase
 				namespace NTPServerAvailable
@@ -101,21 +104,24 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(TimeZoneListMaxSize::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace TimeZoneListMaxSize
 				namespace DSTOffsetListMaxSize
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(DSTOffsetListMaxSize::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace DSTOffsetListMaxSize
 				namespace SupportsDNSResolve
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(SupportsDNSResolve::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace SupportsDNSResolve
 				constexpr std::array<DataModel::AttributeEntry, 2> kMandatoryMetadata = {

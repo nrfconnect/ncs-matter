@@ -98,6 +98,16 @@ namespace app
 				.deviceTypeRevision = kSecondaryNetworkInterfaceDeviceTypeRevision,
 			};
 
+			constexpr DataModel::DeviceTypeEntry kStreamingAudioPlayer = {
+				.deviceTypeId = kStreamingAudioPlayerDeviceTypeId,
+				.deviceTypeRevision = kStreamingAudioPlayerDeviceTypeRevision,
+			};
+
+			constexpr DataModel::DeviceTypeEntry kCastingAudioPlayer = {
+				.deviceTypeId = kCastingAudioPlayerDeviceTypeId,
+				.deviceTypeRevision = kCastingAudioPlayerDeviceTypeRevision,
+			};
+
 			constexpr DataModel::DeviceTypeEntry kSpeaker = {
 				.deviceTypeId = kSpeakerDeviceTypeId,
 				.deviceTypeRevision = kSpeakerDeviceTypeRevision,
@@ -146,6 +156,11 @@ namespace app
 			constexpr DataModel::DeviceTypeEntry kAirPurifier = {
 				.deviceTypeId = kAirPurifierDeviceTypeId,
 				.deviceTypeRevision = kAirPurifierDeviceTypeRevision,
+			};
+
+			constexpr DataModel::DeviceTypeEntry kIrrigationSystem = {
+				.deviceTypeId = kIrrigationSystemDeviceTypeId,
+				.deviceTypeRevision = kIrrigationSystemDeviceTypeRevision,
 			};
 
 			constexpr DataModel::DeviceTypeEntry kWaterFreezeDetector = {
@@ -238,9 +253,9 @@ namespace app
 				.deviceTypeRevision = kLaundryDryerDeviceTypeRevision,
 			};
 
-			constexpr DataModel::DeviceTypeEntry kHumidifierDehumidifier = {
-				.deviceTypeId = kHumidifierDehumidifierDeviceTypeId,
-				.deviceTypeRevision = kHumidifierDehumidifierDeviceTypeRevision,
+			constexpr DataModel::DeviceTypeEntry kHumidityConditioner = {
+				.deviceTypeId = kHumidityConditionerDeviceTypeId,
+				.deviceTypeRevision = kHumidityConditionerDeviceTypeRevision,
 			};
 
 			constexpr DataModel::DeviceTypeEntry kNetworkInfrastructureManager = {
@@ -251,6 +266,11 @@ namespace app
 			constexpr DataModel::DeviceTypeEntry kThreadBorderRouter = {
 				.deviceTypeId = kThreadBorderRouterDeviceTypeId,
 				.deviceTypeRevision = kThreadBorderRouterDeviceTypeRevision,
+			};
+
+			constexpr DataModel::DeviceTypeEntry kCommissioningByProxy = {
+				.deviceTypeId = kCommissioningByProxyDeviceTypeId,
+				.deviceTypeRevision = kCommissioningByProxyDeviceTypeRevision,
 			};
 
 			constexpr DataModel::DeviceTypeEntry kOnOffLight = {
@@ -366,6 +386,11 @@ namespace app
 			constexpr DataModel::DeviceTypeEntry kDoorbell = {
 				.deviceTypeId = kDoorbellDeviceTypeId,
 				.deviceTypeRevision = kDoorbellDeviceTypeRevision,
+			};
+
+			constexpr DataModel::DeviceTypeEntry kAvAnalysisNode = {
+				.deviceTypeId = kAvAnalysisNodeDeviceTypeId,
+				.deviceTypeRevision = kAvAnalysisNodeDeviceTypeRevision,
 			};
 
 			constexpr DataModel::DeviceTypeEntry kAmbientContextSensor = {
@@ -488,6 +513,11 @@ namespace app
 				.deviceTypeRevision = kElectricalMeterDeviceTypeRevision,
 			};
 
+			constexpr DataModel::DeviceTypeEntry kArcFaultCircuitInterrupter = {
+				.deviceTypeId = kArcFaultCircuitInterrupterDeviceTypeId,
+				.deviceTypeRevision = kArcFaultCircuitInterrupterDeviceTypeRevision,
+			};
+
 			constexpr DataModel::DeviceTypeEntry kElectricalCircuitBreaker = {
 				.deviceTypeId = kElectricalCircuitBreakerDeviceTypeId,
 				.deviceTypeRevision = kElectricalCircuitBreakerDeviceTypeRevision,
@@ -496,6 +526,21 @@ namespace app
 			constexpr DataModel::DeviceTypeEntry kElectricalDistributionEnclosure = {
 				.deviceTypeId = kElectricalDistributionEnclosureDeviceTypeId,
 				.deviceTypeRevision = kElectricalDistributionEnclosureDeviceTypeRevision,
+			};
+
+			constexpr DataModel::DeviceTypeEntry kElectricalSurgeProtector = {
+				.deviceTypeId = kElectricalSurgeProtectorDeviceTypeId,
+				.deviceTypeRevision = kElectricalSurgeProtectorDeviceTypeRevision,
+			};
+
+			constexpr DataModel::DeviceTypeEntry kResidualCurrentCircuitBreaker = {
+				.deviceTypeId = kResidualCurrentCircuitBreakerDeviceTypeId,
+				.deviceTypeRevision = kResidualCurrentCircuitBreakerDeviceTypeRevision,
+			};
+
+			constexpr DataModel::DeviceTypeEntry kAuxiliaryLoadSwitch = {
+				.deviceTypeId = kAuxiliaryLoadSwitchDeviceTypeId,
+				.deviceTypeRevision = kAuxiliaryLoadSwitchDeviceTypeRevision,
 			};
 
 			constexpr DataModel::DeviceTypeEntry kControlBridge = {

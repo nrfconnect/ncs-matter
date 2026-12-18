@@ -36,6 +36,8 @@ namespace app
 					return BLTCSModeCapability::kMetadataEntry;
 				case SessionIDList::Id:
 					return SessionIDList::kMetadataEntry;
+				case RangingConstraints::Id:
+					return RangingConstraints::kMetadataEntry;
 				default:
 					return std::nullopt;
 				}

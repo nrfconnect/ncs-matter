@@ -18,7 +18,7 @@ namespace app
 			{
 
 				// Total number of attributes supported by the cluster, including global attributes
-				inline constexpr uint32_t kAttributesCount = 69;
+				inline constexpr uint32_t kAttributesCount = 76;
 
 				namespace LocalTemperature
 				{
@@ -339,6 +339,41 @@ namespace app
 				{
 					inline constexpr AttributeId Id = 0x00000056;
 				} // namespace ThermostatSuggestionNotFollowingReason
+
+				namespace CriticalFreezeProtection
+				{
+					inline constexpr AttributeId Id = 0x00000057;
+				} // namespace CriticalFreezeProtection
+
+				namespace CriticalOverheatProtection
+				{
+					inline constexpr AttributeId Id = 0x00000058;
+				} // namespace CriticalOverheatProtection
+
+				namespace Sensors
+				{
+					inline constexpr AttributeId Id = 0x00000059;
+				} // namespace Sensors
+
+				namespace AvailableSensorHandles
+				{
+					inline constexpr AttributeId Id = 0x0000005A;
+				} // namespace AvailableSensorHandles
+
+				namespace EnabledSensorHandles
+				{
+					inline constexpr AttributeId Id = 0x0000005B;
+				} // namespace EnabledSensorHandles
+
+				namespace NumberOfSensorScheduleTransitions
+				{
+					inline constexpr AttributeId Id = 0x0000005C;
+				} // namespace NumberOfSensorScheduleTransitions
+
+				namespace SensorSchedule
+				{
+					inline constexpr AttributeId Id = 0x0000005D;
+				} // namespace SensorSchedule
 
 				namespace GeneratedCommandList
 				{

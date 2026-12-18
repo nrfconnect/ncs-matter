@@ -29,7 +29,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MaxProvisioned::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace MaxProvisioned
 				namespace ProvisionedEndpoints
@@ -37,7 +38,8 @@ namespace app
 					inline constexpr DataModel::AttributeEntry kMetadataEntry(
 						ProvisionedEndpoints::Id,
 						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
+							DataModel::AttributeQualityFlags::kListAttribute,
+							DataModel::AttributeQualityFlags::kFabricSensitive),
 						Access::Privilege::kView, std::nullopt);
 				} // namespace ProvisionedEndpoints
 				constexpr std::array<DataModel::AttributeEntry, 2> kMandatoryMetadata = {

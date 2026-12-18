@@ -18,7 +18,7 @@ namespace app
 			{
 
 				// Total number of attributes supported by the cluster, including global attributes
-				inline constexpr uint32_t kAttributesCount = 10;
+				inline constexpr uint32_t kAttributesCount = 9;
 
 				namespace GroupKeyMap
 				{
@@ -39,11 +39,6 @@ namespace app
 				{
 					inline constexpr AttributeId Id = 0x00000003;
 				} // namespace MaxGroupKeysPerFabric
-
-				namespace GroupcastAdoption
-				{
-					inline constexpr AttributeId Id = 0x00000004;
-				} // namespace GroupcastAdoption
 
 				namespace GeneratedCommandList
 				{

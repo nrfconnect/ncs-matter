@@ -26,6 +26,10 @@ namespace app
 					return AcceptHeader::kMetadataEntry;
 				case SupportedStreamingProtocols::Id:
 					return SupportedStreamingProtocols::kMetadataEntry;
+				case Movable::Id:
+					return Movable::kMetadataEntry;
+				case Presets::Id:
+					return Presets::kMetadataEntry;
 				default:
 					return std::nullopt;
 				}
@@ -42,6 +46,10 @@ namespace app
 					return LaunchContent::kMetadataEntry;
 				case LaunchURL::Id:
 					return LaunchURL::kMetadataEntry;
+				case ContentReplicationRequest::Id:
+					return ContentReplicationRequest::kMetadataEntry;
+				case PlayPreset::Id:
+					return PlayPreset::kMetadataEntry;
 
 				default:
 					return std::nullopt;

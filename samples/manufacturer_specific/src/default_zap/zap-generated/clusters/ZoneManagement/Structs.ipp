@@ -114,6 +114,8 @@ namespace app
 						encoder.Encode(to_underlying(Fields::kZoneSource), zoneSource);
 						encoder.Encode(to_underlying(Fields::kTwoDCartesianZone),
 							       twoDCartesianZone);
+						encoder.Encode(to_underlying(Fields::kNodeID), nodeID);
+						encoder.Encode(to_underlying(Fields::kEndpointID), endpointID);
 						return encoder.Finalize();
 					}
 
@@ -137,6 +139,11 @@ namespace app
 							} else if (__context_tag ==
 								   to_underlying(Fields::kTwoDCartesianZone)) {
 								err = DataModel::Decode(reader, twoDCartesianZone);
+							} else if (__context_tag == to_underlying(Fields::kNodeID)) {
+								err = DataModel::Decode(reader, nodeID);
+							} else if (__context_tag ==
+								   to_underlying(Fields::kEndpointID)) {
+								err = DataModel::Decode(reader, endpointID);
 							}
 
 							ReturnErrorOnFailure(err);

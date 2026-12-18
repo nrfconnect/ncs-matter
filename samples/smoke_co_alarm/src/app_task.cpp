@@ -401,7 +401,7 @@ CHIP_ERROR AppTask::Init()
 	k_timer_init(&mSelfTestTimer, &SelfTestTimerTimeoutCallback, nullptr);
 
 	SmokeCoAlarmCluster::Config smokeCoAlarmConfig;
-	smokeCoAlarmConfig.featureMap.Set(SmokeCoAlarm::Feature::kSmokeAlarm).Set(SmokeCoAlarm::Feature::kCoAlarm);
+	smokeCoAlarmConfig.WithSmokeAlarm({}).WithCOAlarm();
 	ReturnErrorOnFailure(
 		SmokeCoAlarmServer::Instance().Init(kSmokeCoAlarmEndpointId, smokeCoAlarmConfig, &sSmokeCoAlarmDelegate));
 

@@ -20,7 +20,7 @@ namespace app
 		namespace NetworkCommissioning
 		{
 
-			inline constexpr uint32_t kRevision = 2;
+			inline constexpr uint32_t kRevision = 3;
 
 			namespace Attributes
 			{
@@ -29,7 +29,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MaxNetworks::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kAdminister, std::nullopt);
 				} // namespace MaxNetworks
 				namespace Networks
@@ -44,14 +45,16 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(ScanMaxTimeSeconds::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace ScanMaxTimeSeconds
 				namespace ConnectMaxTimeSeconds
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(ConnectMaxTimeSeconds::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace ConnectMaxTimeSeconds
 				namespace InterfaceEnabled
@@ -83,24 +86,27 @@ namespace app
 				} // namespace LastConnectErrorValue
 				namespace SupportedWiFiBands
 				{
-					inline constexpr DataModel::AttributeEntry kMetadataEntry(
-						SupportedWiFiBands::Id,
-						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
-						Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry
+						kMetadataEntry(SupportedWiFiBands::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kListAttribute,
+								       DataModel::AttributeQualityFlags::kFixed),
+							       Access::Privilege::kView, std::nullopt);
 				} // namespace SupportedWiFiBands
 				namespace SupportedThreadFeatures
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(SupportedThreadFeatures::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace SupportedThreadFeatures
 				namespace ThreadVersion
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(ThreadVersion::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace ThreadVersion
 				constexpr std::array<DataModel::AttributeEntry, 6> kMandatoryMetadata = {
@@ -157,6 +163,13 @@ namespace app
 							       BitFlags<DataModel::CommandQualityFlags>(),
 							       Access::Privilege::kAdminister);
 				} // namespace ReorderNetwork
+				namespace QueryIdentity
+				{
+					inline constexpr DataModel::AcceptedCommandEntry
+						kMetadataEntry(QueryIdentity::Id,
+							       BitFlags<DataModel::CommandQualityFlags>(),
+							       Access::Privilege::kAdminister);
+				} // namespace QueryIdentity
 
 			} // namespace Commands
 

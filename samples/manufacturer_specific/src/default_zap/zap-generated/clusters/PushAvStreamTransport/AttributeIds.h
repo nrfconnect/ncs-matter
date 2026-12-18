@@ -18,7 +18,7 @@ namespace app
 			{
 
 				// Total number of attributes supported by the cluster, including global attributes
-				inline constexpr uint32_t kAttributesCount = 7;
+				inline constexpr uint32_t kAttributesCount = 8;
 
 				namespace SupportedFormats
 				{
@@ -29,6 +29,11 @@ namespace app
 				{
 					inline constexpr AttributeId Id = 0x00000001;
 				} // namespace CurrentConnections
+
+				namespace MaxZones
+				{
+					inline constexpr AttributeId Id = 0x00000002;
+				} // namespace MaxZones
 
 				namespace GeneratedCommandList
 				{

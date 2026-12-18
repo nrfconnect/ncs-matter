@@ -20,7 +20,7 @@ namespace app
 		namespace GroupKeyManagement
 		{
 
-			inline constexpr uint32_t kRevision = 3;
+			inline constexpr uint32_t kRevision = 4;
 
 			namespace Attributes
 			{
@@ -30,7 +30,8 @@ namespace app
 					inline constexpr DataModel::AttributeEntry kMetadataEntry(
 						GroupKeyMap::Id,
 						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
+							DataModel::AttributeQualityFlags::kListAttribute,
+							DataModel::AttributeQualityFlags::kChangesOmitted),
 						Access::Privilege::kView, Access::Privilege::kManage);
 				} // namespace GroupKeyMap
 				namespace GroupTable
@@ -45,24 +46,18 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MaxGroupsPerFabric::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace MaxGroupsPerFabric
 				namespace MaxGroupKeysPerFabric
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MaxGroupKeysPerFabric::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace MaxGroupKeysPerFabric
-				namespace GroupcastAdoption
-				{
-					inline constexpr DataModel::AttributeEntry kMetadataEntry(
-						GroupcastAdoption::Id,
-						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
-						Access::Privilege::kAdminister, Access::Privilege::kAdminister);
-				} // namespace GroupcastAdoption
 				constexpr std::array<DataModel::AttributeEntry, 4> kMandatoryMetadata = {
 					GroupKeyMap::kMetadataEntry,
 					GroupTable::kMetadataEntry,

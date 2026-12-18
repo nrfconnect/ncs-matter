@@ -54,6 +54,7 @@ namespace app
 
 					enum class Fields : uint8_t {
 						kAddedContributor = 0,
+						kFabricIndex = 254,
 					};
 
 					struct Type {
@@ -70,10 +71,13 @@ namespace app
 						{
 							return Clusters::AmbientSensingUnion::Id;
 						}
-						static constexpr bool kIsFabricScoped = false;
+						static constexpr bool kIsFabricScoped = true;
 
 						DataModel::List<const Structs::UnionContributorStruct::Type>
 							addedContributor;
+						chip::FabricIndex fabricIndex = static_cast<chip::FabricIndex>(0);
+
+						auto GetFabricIndex() const { return fabricIndex; }
 
 						CHIP_ERROR Encode(TLV::TLVWriter &aWriter, TLV::Tag aTag) const;
 					};
@@ -95,6 +99,7 @@ namespace app
 
 						DataModel::DecodableList<Structs::UnionContributorStruct::DecodableType>
 							addedContributor;
+						chip::FabricIndex fabricIndex = static_cast<chip::FabricIndex>(0);
 
 						CHIP_ERROR Decode(TLV::TLVReader &reader);
 					};
@@ -105,6 +110,7 @@ namespace app
 
 					enum class Fields : uint8_t {
 						kRemovedContributor = 0,
+						kFabricIndex = 254,
 					};
 
 					struct Type {
@@ -121,10 +127,13 @@ namespace app
 						{
 							return Clusters::AmbientSensingUnion::Id;
 						}
-						static constexpr bool kIsFabricScoped = false;
+						static constexpr bool kIsFabricScoped = true;
 
 						DataModel::List<const Structs::UnionContributorStruct::Type>
 							removedContributor;
+						chip::FabricIndex fabricIndex = static_cast<chip::FabricIndex>(0);
+
+						auto GetFabricIndex() const { return fabricIndex; }
 
 						CHIP_ERROR Encode(TLV::TLVWriter &aWriter, TLV::Tag aTag) const;
 					};
@@ -146,6 +155,7 @@ namespace app
 
 						DataModel::DecodableList<Structs::UnionContributorStruct::DecodableType>
 							removedContributor;
+						chip::FabricIndex fabricIndex = static_cast<chip::FabricIndex>(0);
 
 						CHIP_ERROR Decode(TLV::TLVReader &reader);
 					};
@@ -155,7 +165,8 @@ namespace app
 					static constexpr PriorityLevel kPriorityLevel = PriorityLevel::Info;
 
 					enum class Fields : uint8_t {
-						kStatusChangedContributor = 0,
+						kContributorStatusChange = 0,
+						kFabricIndex = 254,
 					};
 
 					struct Type {
@@ -172,10 +183,13 @@ namespace app
 						{
 							return Clusters::AmbientSensingUnion::Id;
 						}
-						static constexpr bool kIsFabricScoped = false;
+						static constexpr bool kIsFabricScoped = true;
 
-						DataModel::List<const Structs::UnionContributorStruct::Type>
-							statusChangedContributor;
+						DataModel::List<const Structs::ContributorStatusChangeStruct::Type>
+							contributorStatusChange;
+						chip::FabricIndex fabricIndex = static_cast<chip::FabricIndex>(0);
+
+						auto GetFabricIndex() const { return fabricIndex; }
 
 						CHIP_ERROR Encode(TLV::TLVWriter &aWriter, TLV::Tag aTag) const;
 					};
@@ -195,8 +209,10 @@ namespace app
 							return Clusters::AmbientSensingUnion::Id;
 						}
 
-						DataModel::DecodableList<Structs::UnionContributorStruct::DecodableType>
-							statusChangedContributor;
+						DataModel::DecodableList<
+							Structs::ContributorStatusChangeStruct::DecodableType>
+							contributorStatusChange;
+						chip::FabricIndex fabricIndex = static_cast<chip::FabricIndex>(0);
 
 						CHIP_ERROR Decode(TLV::TLVReader &reader);
 					};

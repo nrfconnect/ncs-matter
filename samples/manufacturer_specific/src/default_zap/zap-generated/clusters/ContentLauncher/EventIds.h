@@ -15,6 +15,11 @@ namespace app
 		{
 			namespace Events
 			{
+				namespace ContentReplication
+				{
+					inline constexpr EventId Id = 0x00000000;
+				} // namespace ContentReplication
+
 			} // namespace Events
 		} // namespace ContentLauncher
 	} // namespace Clusters

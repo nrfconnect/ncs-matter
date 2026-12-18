@@ -60,7 +60,7 @@ void DefaultEventHandler(const ChipDeviceEvent *event, intptr_t /* unused */)
 #endif
 #ifdef CONFIG_CHIP_NFC_BASED_COMMISSIONING
 		if (event->CHIPoBLEAdvertisingChange.Result == kActivity_Started &&
-		    chip::DeviceLayer::Internal::NFCCommissioningMgrImpl().HasOnboardingPayload()) {
+		    chip::DeviceLayer::Internal::NFCCommissioningMgrImpl().IsServingOnboardingPayload()) {
 			LOG_INF("BLE commissioning attempted while NFC commissioning is active; "
 				"the device tries NFC first and falls back to BLE, which may delay pairing");
 		}
