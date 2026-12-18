@@ -48,6 +48,7 @@ tests:
     extra_args:
       - FILE_SUFFIX=release
       - CONFIG_MATTER_LEDS=n
+      - CONFIG_MATTER_BUTTONS=n
       - CONFIG_MATTER_WATCHDOG=n
       - CONFIG_CHIP_ENABLE_PAIRING_AUTOSTART=y
     integration_platforms:
