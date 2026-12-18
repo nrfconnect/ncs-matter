@@ -57,3 +57,4 @@ The preview has the following limitations:
 * Device Firmware Update (DFU) is not supported.
 * MCUboot is not supported.
 * Device Attestation Certificate (DAC) private key migration is not supported because MRAM does not currently support clearing factory data.
+* nRF7120E target is not supported.
