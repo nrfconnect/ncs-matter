@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
  */
 
-#include <nrf54l15_cpuapp_tfm_base_partitions.dtsi>
-#include <nrf54l15_cpuapp_tfm_application_partitions.dtsi>
+#include <matter/nrf54l15_cpuapp_tfm_base_partitions.dtsi>
+#include <matter/nrf54l15_cpuapp_tfm_application_partitions.dtsi>
 
 / {
 	chosen {

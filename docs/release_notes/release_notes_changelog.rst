@@ -7,6 +7,8 @@ This page tracks changes and updates as compared to the latest official release.
 For more information refer to the following section.
 For the list of potential issues, see the :ref:`ncs_matter_known_issues` page.
 
+If you maintain a custom Matter application or board configuration based on |addon| v1.x, see :ref:`migration_200` before upgrading to v2.0.0.
+
 Changelog
 *********
 
@@ -19,6 +21,9 @@ Changelog
   * The |NCS| version to v3.4.2.
   * The ``Nrf::Matter::IdentifyCluster`` class to use the code-driven Matter SDK Identify cluster implementation directly, instead of the legacy ``Identify`` wrapper.
     The cluster is registered automatically when you create an ``Nrf::Matter::IdentifyCluster`` object.
+  * By moving the sample partition layout DTSI files from :file:`dts/` to :file:`dts/matter/`.
+    Board overlays must include them with the ``matter/`` devicetree prefix (for example, ``#include <matter/nrf52840_partitions.dtsi>``).
+    See :ref:`migration_200_partition_dtsi` for the required update steps.
 
 * Fixed:
 
