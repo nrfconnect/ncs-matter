@@ -1,0 +1,59 @@
+#
+# Copyright (c) 2026 Nordic Semiconductor
+#
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+config MATTER_PROXIMITY_RANGING_BLE_RSSI
+	bool "Proximity Ranging adapter for BLE Beacon RSSI"
+	depends on BT_LL_SOFTDEVICE
+	select BT_OBSERVER
+	# The legacy advertising commands are rejected by the controller when the CHIPoBLE advertising is restarted
+	# (for example when it switches from the fast to the slow mode) while the scanner is running.
+	select BT_EXT_ADV
+	help
+	  Builds the Nrf::Matter::BleRssiRangingAdapter, a RangingAdapter of the Matter Proximity Ranging cluster
+	  (0x0433) for the BLE Beacon RSSI technology in the scanning (initiator) role. The adapter passively
+	  scans for the Proximity Ranging beacons (service UUID 0xFFF6) of the peer selected by the
+	  StartRangingRequest command, verifies them and reports their RSSI. No BLE connection is created.
+	  An application registers the adapter in the ProximityRangingServer, which requires the cluster with the
+	  BLERBC feature in the application's ZAP file.
+
+if MATTER_PROXIMITY_RANGING_BLE_RSSI
+
+config MATTER_PROXIMITY_RANGING_BLE_RSSI_MAX_SESSIONS
+	int "Maximum number of concurrent ranging sessions"
+	default 2
+	range 1 16
+
+config MATTER_PROXIMITY_RANGING_BLE_RSSI_MEASUREMENT_WINDOW_MS
+	int "Duration of one ranging instance in milliseconds"
+	default 1500
+	range 100 60000
+	help
+	  The RSSI of the verified beacons received in this time is averaged into one measurement. The beacon
+	  advertising interval of the peer should be short enough to deliver a few beacons in the window.
+
+config MATTER_PROXIMITY_RANGING_BLE_RSSI_SCAN_INTERVAL_MS
+	int "Scan interval in milliseconds"
+	default 100
+	range 3 10240
+
+config MATTER_PROXIMITY_RANGING_BLE_RSSI_SCAN_WINDOW_MS
+	int "Scan window in milliseconds"
+	default 30
+	range 3 10240
+	help
+	  Time the radio listens in each scan interval. The window must not be longer than the interval. The
+	  ratio window/interval is the share of radio time taken from the other radio users (for example
+	  Thread), so keep it low on devices that use the radio for the operational network.
+
+choice MATTER_PROXIMITY_RANGING_LOG_LEVEL_CHOICE
+	default MATTER_PROXIMITY_RANGING_LOG_LEVEL_INF
+endchoice
+
+module = MATTER_PROXIMITY_RANGING
+module-str = Matter Proximity Ranging
+source "subsys/logging/Kconfig.template.log_config"
+
+endif # MATTER_PROXIMITY_RANGING_BLE_RSSI

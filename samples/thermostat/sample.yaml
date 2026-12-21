@@ -67,3 +67,25 @@ tests:
       - nrf54l15dk/nrf54l15/cpuapp/ns
     platform_allow:
       - nrf54l15dk/nrf54l15/cpuapp/ns
+  sample.matter.thermostat.proximity_ranging:
+    sysbuild: true
+    build_only: true
+    extra_args:
+      - CONFIG_MATTER_PROXIMITY_RANGING_BLE_RSSI=y
+    integration_platforms:
+      - nrf54l15dk/nrf54l15/cpuapp
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+    platform_allow:
+      - nrf54l15dk/nrf54l15/cpuapp
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+  sample.matter.thermostat.nrf7002eb2.proximity_ranging:
+    sysbuild: true
+    build_only: true
+    extra_args:
+      - CONFIG_MATTER_PROXIMITY_RANGING_BLE_RSSI=y
+      - thermostat_SHIELD=nrf7002eb2
+      - SB_CONFIG_WIFI_NRF70=y
+    integration_platforms:
+      - nrf54lm20dk/nrf54lm20b/cpuapp
+    platform_allow:
+      - nrf54lm20dk/nrf54lm20b/cpuapp

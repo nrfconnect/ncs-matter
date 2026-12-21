@@ -87,3 +87,5 @@ endif()
 if(CONFIG_MATTER_CERTIFICATION)
     target_sources(app PRIVATE ${MATTER_COMMONS_SRC_DIR}/certification/certification_hooks.cpp)
 endif()
+
+add_subdirectory_ifdef(CONFIG_MATTER_PROXIMITY_RANGING_BLE_RSSI ${MATTER_COMMONS_SRC_DIR}/proximity_ranging)

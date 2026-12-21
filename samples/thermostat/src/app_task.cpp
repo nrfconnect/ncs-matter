@@ -12,6 +12,7 @@
 #include "app/matter_init.h"
 #include "app/task_executor.h"
 #include "clusters/identify.h"
+#include "proximity_ranging/proximity_ranging.h"
 
 #include <app-common/zap-generated/attributes/Accessors.h>
 #include <setup_payload/OnboardingCodesUtil.h>
@@ -31,6 +32,29 @@ constexpr EndpointId kThermostatEndpointId = 1;
 Nrf::Matter::IdentifyCluster sIdentifyCluster(kThermostatEndpointId);
 
 #define TEMPERATURE_BUTTON_MASK DK_BTN2_MSK
+
+#ifdef CONFIG_MATTER_PROXIMITY_RANGING
+/* Averaged RSSI above which the user is considered to be at the thermostat, and the hysteresis to leave this state. */
+constexpr int kUserNearRssiDbm = -60;
+constexpr int kUserNearHysteresisDb = 5;
+
+/* Called with every ranging measurement of the peer (phone) selected by the Proximity Ranging cluster controller. */
+void OnProximityMeasurement(const Nrf::Matter::ProximityMeasurement &measurement)
+{
+	static bool sUserNear;
+
+	LOG_INF("Proximity: RSSI %d dBm (Tx %d dBm), ~%u cm", measurement.rssi, measurement.txPower,
+		measurement.distanceCm);
+
+	if (!sUserNear && measurement.rssi >= kUserNearRssiDbm) {
+		sUserNear = true;
+		LOG_WRN(">>> User is approaching the thermostat (RSSI %d dBm)", measurement.rssi);
+	} else if (sUserNear && measurement.rssi < kUserNearRssiDbm - kUserNearHysteresisDb) {
+		sUserNear = false;
+		LOG_WRN("<<< User moved away from the thermostat (RSSI %d dBm)", measurement.rssi);
+	}
+}
+#endif /* CONFIG_MATTER_PROXIMITY_RANGING */
 } /* namespace */
 
 void AppTask::ButtonEventHandler(Nrf::ButtonState state, Nrf::ButtonMask hasChanged)
@@ -61,7 +85,14 @@ CHIP_ERROR AppTask::Init()
 		err = TemperatureManager::Instance().Init();
 		if (err != CHIP_NO_ERROR) {
 			LOG_ERR("TemperatureManager Init fail");
+			return err;
 		}
+#ifdef CONFIG_MATTER_PROXIMITY_RANGING
+		err = Nrf::Matter::InitProximityRanging(OnProximityMeasurement);
+		if (err != CHIP_NO_ERROR) {
+			LOG_ERR("InitProximityRanging fail");
+		}
+#endif /* CONFIG_MATTER_PROXIMITY_RANGING */
 		return err;
 	} }));
 
