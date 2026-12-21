@@ -1,0 +1,11 @@
+#
+# Copyright (c) 2023-2026 Nordic Semiconductor
+#
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+config MATTER_CERTIFICATION
+	bool "Patches for Matter platform certification"
+	help
+	  It enables including software patches required for the Matter platform certification
+	  purposes. Currently it works only with the Matter template sample.
