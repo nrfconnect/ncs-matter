@@ -4,6 +4,25 @@
 # SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
 #
 
+config MATTER_SETTINGS_SHELL
+	bool "Settings shell for Matter purposes"
+	default y if CHIP_MEMORY_PROFILING
+	depends on SHELL
+	depends on NVS || ZMS
+	help
+	  Allows using matter_settings shell commands.
+	  You can use the following commands:
+	  peak - to read the maximum settings usage.
+	  reset - to reset peak value.
+	  get_size - to read the size of specific value.
+	  current - to read current settings usage.
+	  free - to read free settings space.
+
+config MATTER_PERSISTENT_STORAGE
+	bool "Persistent storage support for Matter samples"
+	help
+	  Matter persistent storage support with the configurable backend.
+
 if MATTER_PERSISTENT_STORAGE
 
 config MATTER_SETTINGS_STORAGE_BACKEND

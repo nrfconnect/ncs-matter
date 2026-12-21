@@ -1,0 +1,45 @@
+#
+# Copyright (c) 2023 Nordic Semiconductor
+#
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+config MATTER_APP_TASK_QUEUE_SIZE
+	int "Maximum number of tasks delegated to be run in the application queue"
+	default 10
+	help
+	  Define the maximum size of the queue dedicated for application tasks that
+	  have to be run in the application thread context.
+
+config MATTER_APP_TASK_MAX_SIZE
+	int "Maximum size of application task in bytes"
+	default 16
+	help
+	  Defines the maximum size of a functor that can be put in the application
+	  thread's task queue.
+
+config MATTER_ZAP_FILE_PATH
+	string "Path in sample, under which ZAP file is located"
+	help
+	  Absolute path to location under which ZAP file is located.
+	  It shall contain the file name and .zap extension.
+
+choice MATTER_ZAP_GENERATION_MODE
+	prompt "Matter ZAP generation mode"
+	default MATTER_ZAP_GENERATION_BUILD_TIME
+
+config MATTER_ZAP_GENERATION_BUILD_TIME
+	bool "Generate ZAP artifacts at build time"
+
+config MATTER_ZAP_GENERATION_STATIC
+	bool "Use pre-generated ZAP artifacts"
+endchoice
+
+config MATTER_ZAP_CLI_INSTALL_PATH
+	string "Path to directory containing zap-cli"
+	default ""
+	depends on MATTER_ZAP_GENERATION_BUILD_TIME
+	help
+	  Optional path to a preinstalled ZAP package directory that contains the
+	  zap-cli binary. When empty, the build automatically installs ZAP into
+	  the Matter SDK .zap-install directory before running code generation.

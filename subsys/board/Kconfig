@@ -1,0 +1,25 @@
+#
+# Copyright (c) 2023-2026 Nordic Semiconductor
+#
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+config MATTER_CUSTOM_BLUETOOTH_ADVERTISING
+	bool "Define the custom behavior of the Bluetooth advertisement in the application code"
+	help
+	  Disable the default Bluetooth advertising start which is defined in the board.cpp file and
+	  allows to use the custom one.
+
+config MATTER_LEDS
+	bool "LEDs usage"
+	default y
+	depends on DK_LIBRARY
+	help
+	  Enables LEDs module to be used in the application.
+
+config MATTER_USE_DEFAULT_BUTTON_HANDLER
+	bool "Use default button handler alongside the application one"
+	default y
+	help
+	  When enabled, the button handler responsible for factory reset and DFU is used alongside
+	  application handler. In order to override this handler, disable this config.

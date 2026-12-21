@@ -1,0 +1,34 @@
+#
+# Copyright (c) 2023-2026 Nordic Semiconductor
+#
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+config MATTER_TEST_EVENT_TRIGGERS
+	bool "Test event triggers support"
+	default y
+	help
+	  Enables support for test event triggers for the specific use-cases.
+
+config MATTER_TEST_EVENT_TRIGGERS_MAX
+	int "Maximum amount of event triggers"
+	default 8
+	depends on MATTER_TEST_EVENT_TRIGGERS
+	help
+	  Defines the maximum amount of event triggers.
+
+config MATTER_TEST_EVENT_TRIGGERS_REGISTER_DEFAULTS
+	bool "Register default triggers for Matter sample"
+	depends on MATTER_TEST_EVENT_TRIGGERS
+	default y
+	help
+	  Automatically register default triggers such as factory reset,
+	  device reboot, OTA start query.
+
+config MATTER_TEST_EVENT_TRIGGERS_MAX_TRIGGERS_DELEGATES
+	int "Maximum amount of the trigger delegates"
+	default 3
+	depends on MATTER_TEST_EVENT_TRIGGERS
+	help
+	  Defines the maximum number for the TestEventTriggerDelegate implementations
+	  to be registered in the nRF test event triggers class.

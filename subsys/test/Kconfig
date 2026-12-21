@@ -1,0 +1,11 @@
+#
+# Copyright (c) 2023-2026 Nordic Semiconductor
+#
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+config MATTER_TEST_SHELL
+	bool "Test - specific shell commands support for Matter samples"
+	depends on CHIP_LIB_SHELL
+	help
+	  Enables support for test - specific shell commands in Matter samples.
