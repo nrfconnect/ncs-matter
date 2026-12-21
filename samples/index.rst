@@ -13,17 +13,17 @@ The following table lists variants and extensions available out of the box for e
     :header-rows: 1
 
     * - Variant or extension
-      - :ref:`Light bulb <matter_light_bulb_sample_preview>`
-      - :ref:`Light switch <matter_light_switch_sample_preview>`
-      - :ref:`Template <matter_template_sample_preview>`
-      - :ref:`Window covering <matter_window_covering_sample_preview>`
-      - :ref:`Thermostat <matter_thermostat_sample_preview>`
-      - :ref:`Smoke CO alarm <matter_smoke_co_alarm_sample_preview>`
-      - :ref:`Temperature sensor <matter_temperature_sensor_sample_preview>`
-      - :ref:`Contact sensor <matter_contact_sensor_sample_preview>`
-      - :ref:`Closure <matter_closure_sample_preview>`
-      - :ref:`Weather Station <matter_weather_station_sample_preview>`
-      - :ref:`Bridge <matter_bridge_sample_preview>`
+      - :ref:`matter_light_bulb_sample`
+      - :ref:`matter_light_switch_sample`
+      - :ref:`matter_template_sample`
+      - :ref:`matter_window_covering_sample`
+      - :ref:`matter_thermostat_sample`
+      - :ref:`matter_smoke_co_alarm_sample`
+      - :ref:`matter_temperature_sensor_sample`
+      - :ref:`matter_contact_sensor_sample`
+      - :ref:`matter_closure_sample`
+      - :ref:`matter_weather_station_app`
+      - :ref:`matter_bridge_app`
     * - FEM support
       - ✔
       - ✔
@@ -119,4 +119,4 @@ This add-on includes also samples with support for the Aliro protocol, and Matte
    :caption: Contents
    :glob:
 
-   */README
+   ../../samples/*/README
