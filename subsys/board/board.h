@@ -182,13 +182,15 @@ private:
 
 	/* Buttons */
 	static void ButtonEventHandler(ButtonState buttonState, ButtonMask hasChanged);
+#ifdef CONFIG_MATTER_IO_SHELL
+	static void IOShellButtonHandler(ButtonState buttonState, ButtonMask hasChanged);
+#endif
 #ifdef CONFIG_MATTER_USE_SINGLE_BUTTON_HANDLER
 	static void SingleButtonHandler(const ButtonAction &action);
 #else
 	static void FunctionHandler(const ButtonAction &action);
 #endif
 	static void StartBLEAdvertisementHandler(const ButtonAction &action);
-
 
 	button_handler_t mButtonHandler = nullptr;
 };

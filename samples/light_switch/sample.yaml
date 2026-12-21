@@ -19,6 +19,15 @@ tests:
       - nrf54l15dk/nrf54l15/cpuapp
       - nrf54lm20dk/nrf54lm20b/cpuapp
       - nrf54lm20dk/nrf54lm20a/cpuapp
+  sample.matter.light_switch.io_shell.debug:
+    sysbuild: true
+    build_only: true
+    extra_args:
+      - light_switch_SNIPPET=io_shell
+    integration_platforms:
+      - nrf54lm20dongle/nrf54lm20b/cpuapp
+    platform_allow:
+      - nrf54lm20dongle/nrf54lm20b/cpuapp
   sample.matter.light_switch.nrf7002eb2.debug:
     sysbuild: true
     build_only: true

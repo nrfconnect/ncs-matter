@@ -34,3 +34,11 @@ config MATTER_USE_SINGLE_BUTTON_HANDLER
 	  - Short press: application action
 	  - Medium press: BLE advertising/SMP DFU
 	  - Long press: factory reset
+
+config MATTER_IO_SHELL
+	bool "Shell commands for simulating buttons and reading LED states"
+	depends on SHELL
+	depends on DK_LIBRARY
+	help
+	  Adds the app_io shell command, which simulates button presses
+	  of any duration and prints the state of the LEDs.

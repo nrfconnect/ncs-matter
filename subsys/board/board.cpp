@@ -5,6 +5,11 @@
  */
 
 #include "board.h"
+
+#ifdef CONFIG_MATTER_IO_SHELL
+#include "board/io_shell.h"
+#endif
+
 #include "app/group_data_provider.h"
 #include "app/task_executor.h"
 
@@ -64,10 +69,8 @@ bool Board::Init(button_handler_t buttonHandler, LedStateHandler ledStateHandler
 		return false;
 	}
 
-#ifdef CONFIG_MATTER_USE_SINGLE_BUTTON_HANDLER
-	// In single-button mode, Board forwards only short-press releases to the application handler
 	mButtonHandler = buttonHandler;
-#else
+#ifndef CONFIG_MATTER_USE_SINGLE_BUTTON_HANDLER
 	/* Register an additional button handler for the user purposes */
 	if (buttonHandler) {
 		static struct button_handler handler = {
@@ -86,6 +89,10 @@ bool Board::Init(button_handler_t buttonHandler, LedStateHandler ledStateHandler
 
 		Nrf::Matter::Certification::Init();
 	}
+#endif
+
+#ifdef CONFIG_MATTER_IO_SHELL
+	IOShell::Init(IOShellButtonHandler);
 #endif
 
 	/* Initialize function timer */
@@ -319,6 +326,23 @@ void Board::ButtonEventHandler(ButtonState buttonState, ButtonMask hasChanged)
 	}
 #endif
 }
+
+#ifdef CONFIG_MATTER_IO_SHELL
+void Board::IOShellButtonHandler(ButtonState buttonState, ButtonMask hasChanged)
+{
+#ifdef CONFIG_MATTER_USE_DEFAULT_BUTTON_HANDLER
+	ButtonEventHandler(buttonState, hasChanged);
+#endif
+#ifndef CONFIG_MATTER_USE_SINGLE_BUTTON_HANDLER
+	if (sInstance.mButtonHandler) {
+		sInstance.mButtonHandler(buttonState, hasChanged);
+	}
+#endif
+#ifdef CONFIG_MATTER_CERTIFICATION
+	Nrf::Matter::Certification::ButtonHandler(buttonState, hasChanged);
+#endif
+}
+#endif
 
 #ifndef CONFIG_MATTER_USE_SINGLE_BUTTON_HANDLER
 void Board::FunctionHandler(const ButtonAction &action)

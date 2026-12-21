@@ -8,6 +8,10 @@
 
 #include "pwm_device.h"
 
+#ifdef CONFIG_MATTER_IO_SHELL
+#include "board/io_shell.h"
+#endif
+
 #include <lib/support/CodeUtils.h>
 
 #include <zephyr/drivers/pwm.h>
@@ -100,7 +104,11 @@ void PWMDevice::Set(bool aOn)
 
 void PWMDevice::SuppressOutput()
 {
-	pwm_set_pulse_dt(mPwmDevice, 0);
+#if defined(CONFIG_MATTER_IO_SHELL)
+	IOShell::SetPwm(mPwmDevice, mPwmDevice->period, 0);
+#else
+	pwm_set_dt(mPwmDevice, mPwmDevice->period, 0);
+#endif
 }
 
 void PWMDevice::ApplyLevel()
@@ -109,8 +117,14 @@ void PWMDevice::ApplyLevel()
 	const uint8_t effectiveLevel =
 		mState == kState_On ? std::min<uint8_t>(mLevel - mMinLevel, maxEffectiveLevel) : 0;
 
-	pwm_set_pulse_dt(mPwmDevice, static_cast<uint32_t>(static_cast<const uint64_t>(mPwmDevice->period) *
-							   effectiveLevel / maxEffectiveLevel));
+	const uint32_t pulse = static_cast<uint32_t>(static_cast<const uint64_t>(mPwmDevice->period) *
+						     effectiveLevel / maxEffectiveLevel);
+
+#if defined(CONFIG_MATTER_IO_SHELL)
+	IOShell::SetPwm(mPwmDevice, mPwmDevice->period, pulse);
+#else
+	pwm_set_dt(mPwmDevice, mPwmDevice->period, pulse);
+#endif
 }
 
 } /* namespace Nrf */

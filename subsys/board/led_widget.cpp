@@ -9,6 +9,11 @@
 #ifdef CONFIG_DK_LIBRARY
 #include <dk_buttons_and_leds.h>
 #endif
+
+#ifdef CONFIG_MATTER_IO_SHELL
+#include "board/io_shell.h"
+#endif
+
 #include <zephyr/kernel.h>
 
 namespace Nrf
@@ -90,7 +95,11 @@ void LEDWidget::DoSet(bool state)
 {
 #ifdef CONFIG_DK_LIBRARY
 	mState = state;
+#ifdef CONFIG_MATTER_IO_SHELL
+	IOShell::SetLed(mGPIONum, state);
+#else
 	dk_set_led(mGPIONum, state);
+#endif
 #endif
 }
 
