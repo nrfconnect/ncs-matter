@@ -83,9 +83,8 @@ namespace app
 						kBLTChannelSoundingDeviceRoleConfig = 3,
 						kFrequencyBand = 4,
 						kBandwidth = 5,
-						kSecurityMode = 6,
-						kTrigger = 7,
-						kReportingCondition = 8,
+						kTrigger = 6,
+						kReportingCondition = 7,
 					};
 
 					struct Type {
@@ -110,7 +109,6 @@ namespace app
 							BLTChannelSoundingDeviceRoleConfig;
 						Optional<chip::BitMask<RadioBandBitmap>> frequencyBand;
 						Optional<chip::BitMask<RangingBandwidthBitmap>> bandwidth;
-						RangingSecurityEnum securityMode = static_cast<RangingSecurityEnum>(0);
 						Structs::RangingTriggerConditionStruct::Type trigger;
 						Optional<Structs::ReportingConditionStruct::Type> reportingCondition;
 
@@ -143,7 +141,6 @@ namespace app
 							BLTChannelSoundingDeviceRoleConfig;
 						Optional<chip::BitMask<RadioBandBitmap>> frequencyBand;
 						Optional<chip::BitMask<RangingBandwidthBitmap>> bandwidth;
-						RangingSecurityEnum securityMode = static_cast<RangingSecurityEnum>(0);
 						Structs::RangingTriggerConditionStruct::DecodableType trigger;
 						Optional<Structs::ReportingConditionStruct::DecodableType>
 							reportingCondition;
@@ -154,8 +151,7 @@ namespace app
 				namespace StartRangingResponse
 				{
 					enum class Fields : uint8_t {
-						kResultCode = 0,
-						kSessionID = 1,
+						kSessionID = 0,
 					};
 
 					struct Type {
@@ -171,8 +167,7 @@ namespace app
 							return Clusters::ProximityRanging::Id;
 						}
 
-						ResultCodeEnum resultCode = static_cast<ResultCodeEnum>(0);
-						DataModel::Nullable<uint8_t> sessionID;
+						uint8_t sessionID = static_cast<uint8_t>(0);
 
 						CHIP_ERROR Encode(DataModel::FabricAwareTLVWriter &aWriter,
 								  TLV::Tag aTag) const;
@@ -193,8 +188,7 @@ namespace app
 							return Clusters::ProximityRanging::Id;
 						}
 
-						ResultCodeEnum resultCode = static_cast<ResultCodeEnum>(0);
-						DataModel::Nullable<uint8_t> sessionID;
+						uint8_t sessionID = static_cast<uint8_t>(0);
 
 						CHIP_ERROR Decode(TLV::TLVReader &reader);
 					};

@@ -9,6 +9,7 @@
 #include <stdint.h>
 
 #include <app-common/zap-generated/attributes/Accessors.h>
+#include <app/ConcreteAttributePath.h>
 
 #include <lib/core/CHIPError.h>
 
@@ -23,6 +24,7 @@ public:
 	};
 
 	CHIP_ERROR Init();
+	void OnThermostatAttributeChanged(const chip::app::ConcreteAttributePath &path);
 	void AttributeChangeHandler(EndpointId endpointId, AttributeId attributeId, uint8_t *value, uint16_t size);
 	app::DataModel::Nullable<int16_t> GetLocalTemp();
 	app::DataModel::Nullable<int16_t> GetOutdoorTemp();

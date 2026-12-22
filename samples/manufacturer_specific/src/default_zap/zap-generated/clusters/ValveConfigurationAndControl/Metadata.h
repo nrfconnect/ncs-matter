@@ -20,7 +20,7 @@ namespace app
 		namespace ValveConfigurationAndControl
 		{
 
-			inline constexpr uint32_t kRevision = 1;
+			inline constexpr uint32_t kRevision = 2;
 
 			namespace Attributes
 			{
@@ -99,7 +99,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(LevelStep::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace LevelStep
 				constexpr std::array<DataModel::AttributeEntry, 5> kMandatoryMetadata = {

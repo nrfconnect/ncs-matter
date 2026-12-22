@@ -17,7 +17,7 @@ namespace app
 			{
 
 				// Total number of client to server commands supported by the cluster
-				inline constexpr uint32_t kAcceptedCommandsCount = 3;
+				inline constexpr uint32_t kAcceptedCommandsCount = 4;
 
 				// Total number of server to client commands supported by the cluster (response
 				// commands)
@@ -37,6 +37,11 @@ namespace app
 				{
 					inline constexpr CommandId Id = 0x00000002;
 				} // namespace Calibrate
+
+				namespace GroupedMoveTo
+				{
+					inline constexpr CommandId Id = 0x00000003;
+				} // namespace GroupedMoveTo
 
 			} // namespace Commands
 		} // namespace ClosureControl

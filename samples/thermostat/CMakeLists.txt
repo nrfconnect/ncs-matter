@@ -17,9 +17,12 @@ include(${ZEPHYR_NCS_MATTER_MODULE_DIR}/cmake/sample.cmake)
 
 ncs_get_zap_parent_dir(ZAP_PARENT_DIR)
 
+set(CHIP_THERMOSTAT_COMMON_DIR ${ZEPHYR_CONNECTEDHOMEIP_MODULE_DIR}/examples/thermostat/thermostat-common)
+
 target_include_directories(app PRIVATE
   src
   ${ZAP_PARENT_DIR}
+  ${CHIP_THERMOSTAT_COMMON_DIR}/include
 )
 
 target_sources(app PRIVATE
@@ -27,8 +30,12 @@ target_sources(app PRIVATE
   src/main.cpp
   src/temp_sensor_manager.cpp
   src/temperature_manager.cpp
+  src/thermostat_cluster_init.cpp
+  src/thermostat_delegate.cpp
   src/temperature_measurement/sensor.cpp
   src/zcl_callbacks.cpp
+  ${CHIP_THERMOSTAT_COMMON_DIR}/src/thermostat-setpoints-delegate-impl.cpp
+  ${CHIP_THERMOSTAT_COMMON_DIR}/src/thermostat-hold-delegate-impl.cpp
   ${ZEPHYR_NCS_MATTER_MODULE_DIR}/subsys/binding/binding_handler.cpp
 )
 

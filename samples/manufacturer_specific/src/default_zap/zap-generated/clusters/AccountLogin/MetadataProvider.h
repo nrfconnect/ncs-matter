@@ -22,6 +22,8 @@ namespace app
 			{
 				using namespace Clusters::AccountLogin::Attributes;
 				switch (attributeId) {
+				case OAuthLoggedIn::Id:
+					return OAuthLoggedIn::kMetadataEntry;
 				default:
 					return std::nullopt;
 				}
@@ -40,6 +42,8 @@ namespace app
 					return Login::kMetadataEntry;
 				case Logout::Id:
 					return Logout::kMetadataEntry;
+				case GetDeviceAuthURI::Id:
+					return GetDeviceAuthURI::kMetadataEntry;
 
 				default:
 					return std::nullopt;

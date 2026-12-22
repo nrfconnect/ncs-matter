@@ -41,7 +41,7 @@ namespace app
 					{
 						DataModel::WrappedStructEncoder encoder{ aWriter, aTag };
 						encoder.Encode(to_underlying(Fields::kUserSetpoint), userSetpoint);
-						encoder.Encode(to_underlying(Fields::kMode), mode);
+						encoder.Encode(to_underlying(Fields::kHumidistatMode), humidistatMode);
 						encoder.Encode(to_underlying(Fields::kMistType), mistType);
 						encoder.Encode(to_underlying(Fields::kContinuous), continuous);
 						encoder.Encode(to_underlying(Fields::kSleep), sleep);
@@ -61,8 +61,9 @@ namespace app
 
 							if (__context_tag == to_underlying(Fields::kUserSetpoint)) {
 								err = DataModel::Decode(reader, userSetpoint);
-							} else if (__context_tag == to_underlying(Fields::kMode)) {
-								err = DataModel::Decode(reader, mode);
+							} else if (__context_tag ==
+								   to_underlying(Fields::kHumidistatMode)) {
+								err = DataModel::Decode(reader, humidistatMode);
 							} else if (__context_tag == to_underlying(Fields::kMistType)) {
 								err = DataModel::Decode(reader, mistType);
 							} else if (__context_tag ==

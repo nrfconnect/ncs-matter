@@ -41,6 +41,8 @@ namespace app
 					{
 						DataModel::WrappedStructEncoder encoder{ aWriter, aTag };
 						encoder.Encode(to_underlying(Fields::kZone), zone);
+						encoder.Encode(to_underlying(Fields::kNodeID), nodeID);
+						encoder.Encode(to_underlying(Fields::kEndpointID), endpointID);
 						return encoder.Finalize();
 					}
 
@@ -56,6 +58,11 @@ namespace app
 
 							if (__context_tag == to_underlying(Fields::kZone)) {
 								err = DataModel::Decode(reader, zone);
+							} else if (__context_tag == to_underlying(Fields::kNodeID)) {
+								err = DataModel::Decode(reader, nodeID);
+							} else if (__context_tag ==
+								   to_underlying(Fields::kEndpointID)) {
+								err = DataModel::Decode(reader, endpointID);
 							}
 
 							ReturnErrorOnFailure(err);
@@ -99,6 +106,8 @@ namespace app
 						DataModel::WrappedStructEncoder encoder{ aWriter, aTag };
 						encoder.Encode(to_underlying(Fields::kZoneID), zoneID);
 						encoder.Encode(to_underlying(Fields::kZone), zone);
+						encoder.Encode(to_underlying(Fields::kNodeID), nodeID);
+						encoder.Encode(to_underlying(Fields::kEndpointID), endpointID);
 						return encoder.Finalize();
 					}
 
@@ -116,6 +125,11 @@ namespace app
 								err = DataModel::Decode(reader, zoneID);
 							} else if (__context_tag == to_underlying(Fields::kZone)) {
 								err = DataModel::Decode(reader, zone);
+							} else if (__context_tag == to_underlying(Fields::kNodeID)) {
+								err = DataModel::Decode(reader, nodeID);
+							} else if (__context_tag ==
+								   to_underlying(Fields::kEndpointID)) {
+								err = DataModel::Decode(reader, endpointID);
 							}
 
 							ReturnErrorOnFailure(err);

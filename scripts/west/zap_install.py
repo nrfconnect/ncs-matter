@@ -12,14 +12,14 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from zap_common import DEFAULT_MATTER_PATH, ZapInstaller, existing_dir_path
+from zap_common import DEFAULT_MATTER_PATH, DEFAULT_ZAP_INSTALL_PATH, ZapInstaller, existing_dir_path
 
 
-def run_zap_install(matter_path: Path = DEFAULT_MATTER_PATH) -> None:
+def run_zap_install(matter_path: Path = DEFAULT_MATTER_PATH, install_path: Path = DEFAULT_ZAP_INSTALL_PATH) -> None:
     """
     Ensure ZAP is installed and matches the version recommended by the Matter SDK.
     """
-    zap_installer = ZapInstaller(matter_path)
+    zap_installer = ZapInstaller(matter_path, install_path)
     zap_installer.update_zap_if_needed()
 
 
@@ -33,10 +33,12 @@ def main() -> int:
     parser.add_argument('-m', '--matter-path', type=existing_dir_path,
                         default=DEFAULT_MATTER_PATH,
                         help=f'Path to Matter SDK. Default is {DEFAULT_MATTER_PATH}')
+    parser.add_argument('-i', '--install-path', type=Path, default=DEFAULT_ZAP_INSTALL_PATH,
+                        help=f'ZAP installation directory. Default is {DEFAULT_ZAP_INSTALL_PATH}')
     args = parser.parse_args()
 
     try:
-        run_zap_install(args.matter_path)
+        run_zap_install(args.matter_path, args.install_path)
     except Exception as e:
         print(f'Error: {e}', file=sys.stderr)
         return 1

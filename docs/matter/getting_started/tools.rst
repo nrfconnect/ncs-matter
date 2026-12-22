@@ -203,7 +203,7 @@ You can install the ZAP tool either automatically or manually:
 
       You can use the Matter west commands to automatically download and install the appropriate ZAP tool version dedicated to your current Matter revision.
       This tool checks the version of the Matter stack, which is located in the default location based on the ``ZEPHYR_BASE`` variable.
-      The ``zap-gui`` and ``zap-generate`` commands automatically install the right version of the ZAP tool in the ``.zap-install`` directory within the |addon|.
+      The ``zap-gui`` and ``zap-generate`` commands automatically install the right version of the ZAP tool in the :file:`.zap-install` directory within the |addon|.
       After the first installation, if the version of the Matter SDK did not change, the installed version will be used for all command invocations.
 
       To install the ZAP tool according to the default Matter SDK location, use the following command:

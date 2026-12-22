@@ -53,11 +53,6 @@ namespace app
 				// prone, and was removed. See
 				// src/app/common/templates/config-data.yaml.
 			};
-
-			// Bitmap for Feature
-			enum class Feature : uint32_t {
-				kOnOff = 0x1,
-			};
 		} // namespace WaterHeaterMode
 	} // namespace Clusters
 } // namespace app

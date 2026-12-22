@@ -22,10 +22,12 @@ namespace app
 			{
 				using namespace Clusters::Humidistat::Attributes;
 				switch (attributeId) {
-				case Mode::Id:
-					return Mode::kMetadataEntry;
-				case SystemState::Id:
-					return SystemState::kMetadataEntry;
+				case SupportedModes::Id:
+					return SupportedModes::kMetadataEntry;
+				case HumidistatMode::Id:
+					return HumidistatMode::kMetadataEntry;
+				case HumidistatSystemState::Id:
+					return HumidistatSystemState::kMetadataEntry;
 				case UserSetpoint::Id:
 					return UserSetpoint::kMetadataEntry;
 				case MinSetpoint::Id:
@@ -44,6 +46,10 @@ namespace app
 					return Sleep::kMetadataEntry;
 				case Optimal::Id:
 					return Optimal::kMetadataEntry;
+				case CondPumpEnabled::Id:
+					return CondPumpEnabled::kMetadataEntry;
+				case CondRunCount::Id:
+					return CondRunCount::kMetadataEntry;
 				default:
 					return std::nullopt;
 				}

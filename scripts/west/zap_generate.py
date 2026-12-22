@@ -4,7 +4,9 @@
 
 import argparse
 import os
+import platform
 import shutil
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -27,6 +29,24 @@ from tools.zap_regen_all import JinjaCodegenTarget, ZAPGenerateTarget, ZapInput
 # fmt: on
 
 ZEPHYR_BASE = os.environ.get('ZEPHYR_BASE', "")
+
+
+def run_python_script(cmd: list) -> None:
+    """
+    Runs a Matter SDK Python script, where cmd[0] is the path to the script.
+
+    The script runs through the current interpreter, because Windows cannot run
+    Python scripts directly, and in the UTF-8 mode, so that reading the input
+    files does not depend on the host locale.
+    """
+    try:
+        subprocess.check_call([sys.executable, '-X', 'utf8'] + [str(x) for x in cmd])
+    except subprocess.CalledProcessError:
+        if platform.system() == 'Windows':
+            log.wrn('If the generation failed with "The filename or extension is too long", '
+                    'enable long paths by setting LongPathsEnabled to 1 in the '
+                    'HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\FileSystem registry key.')
+        raise
 
 
 @dataclass
@@ -70,10 +90,10 @@ class ZapGenerate(WestCommand):
     def build_command(self, zap_file_path, output_path, templates_path=None):
         if templates_path is None:
             # Generate the .matter file from the .zap file
-            cmd = [sys.executable, self.zap_generate_path, zap_file_path, "-o", output_path]
+            cmd = [self.zap_generate_path, zap_file_path, "-o", output_path]
         else:
             # Generate source files from the .zap file
-            cmd = [sys.executable, self.zap_generate_path, zap_file_path, "-o", output_path, "-t", templates_path]
+            cmd = [self.zap_generate_path, zap_file_path, "-o", output_path, "-t", templates_path]
         return [str(x) for x in cmd]
 
     def do_run(self, args, unknown_args):
@@ -187,13 +207,13 @@ class ZapGenerate(WestCommand):
                 update_zcl_in_zap(zap.zap_file, zap.zcl_file, app_templates_path)
 
             # Generate source files
-            self.check_call(self.build_command(zap.zap_file, output_path, app_templates_path))
+            run_python_script(self.build_command(zap.zap_file, output_path, app_templates_path))
 
             # Generate callback files omitted from upstream app-templates.json
-            self.check_call(self.build_command(zap.zap_file, output_path, callback_templates_path))
+            run_python_script(self.build_command(zap.zap_file, output_path, callback_templates_path))
 
             # Generate .matter file
-            self.check_call(self.build_command(zap.zap_file, output_path))
+            run_python_script(self.build_command(zap.zap_file, output_path))
 
             if args.full or zap.full:
                 # Full build is about generating an apropertiate Matter data model files in a specific directory layout.
@@ -234,21 +254,23 @@ class ZapGenerate(WestCommand):
                 # The .matter file is generated next to the .zap file by extractGeneratedIdl
                 matter_file_path = zap.zap_file.with_suffix(".matter").resolve()
 
-                # Temporarily change directory to matter_path so JinjaCodegenTarget and ZAPGenerateTarget can find their scripts
+                # Temporarily change directory to matter_path so JinjaCodegenTarget and ZAPGenerateTarget can find their scripts.
+                # The commands are run by run_python_script() instead of the generate() methods of the targets,
+                # which run the scripts directly, and that does not work on Windows.
                 original_cwd = os.getcwd()
                 os.chdir(args.matter_path)
                 try:
-                    ZAPGenerateTarget(zap_input, template=template, output_dir=zap_output_dir).generate()
-                    JinjaCodegenTarget(
+                    run_python_script(ZAPGenerateTarget(zap_input, template=template, output_dir=zap_output_dir).build_cmd())
+                    run_python_script(JinjaCodegenTarget(
                         generator="cpp-sdk",
                         idl_path="src/controller/data_model/controller-clusters.matter",
-                        output_directory=codegen_output_dir).generate()
+                        output_directory=codegen_output_dir).command)
                     # Use absolute path as string to ensure it's resolved correctly
                     # even after changing working directory
-                    JinjaCodegenTarget(
+                    run_python_script(JinjaCodegenTarget(
                         generator="cpp-sdk",
                         idl_path=str(matter_file_path),
-                        output_directory=codegen_output_dir).generate()
+                        output_directory=codegen_output_dir).command)
                 finally:
                     # Restore original working directory
                     os.chdir(original_cwd)

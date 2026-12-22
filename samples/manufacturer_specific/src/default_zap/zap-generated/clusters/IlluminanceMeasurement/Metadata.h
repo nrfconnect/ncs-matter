@@ -20,7 +20,7 @@ namespace app
 		namespace IlluminanceMeasurement
 		{
 
-			inline constexpr uint32_t kRevision = 3;
+			inline constexpr uint32_t kRevision = 5;
 
 			namespace Attributes
 			{
@@ -36,28 +36,32 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MinMeasuredValue::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace MinMeasuredValue
 				namespace MaxMeasuredValue
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MaxMeasuredValue::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace MaxMeasuredValue
 				namespace Tolerance
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(Tolerance::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace Tolerance
 				namespace LightSensorType
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(LightSensorType::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace LightSensorType
 				constexpr std::array<DataModel::AttributeEntry, 3> kMandatoryMetadata = {

@@ -42,16 +42,19 @@ namespace app
 				} // namespace RebootCount
 				namespace UpTime
 				{
-					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(UpTime::Id, BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry kMetadataEntry(
+						UpTime::Id,
+						BitFlags<DataModel::AttributeQualityFlags>(
+							DataModel::AttributeQualityFlags::kChangesOmitted),
+						Access::Privilege::kView, std::nullopt);
 				} // namespace UpTime
 				namespace TotalOperationalHours
 				{
-					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(TotalOperationalHours::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry kMetadataEntry(
+						TotalOperationalHours::Id,
+						BitFlags<DataModel::AttributeQualityFlags>(
+							DataModel::AttributeQualityFlags::kChangesOmitted),
+						Access::Privilege::kView, std::nullopt);
 				} // namespace TotalOperationalHours
 				namespace BootReason
 				{
@@ -93,10 +96,11 @@ namespace app
 				} // namespace TestEventTriggersEnabled
 				namespace DeviceLoadStatus
 				{
-					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(DeviceLoadStatus::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
-							       Access::Privilege::kView, std::nullopt);
+					inline constexpr DataModel::AttributeEntry kMetadataEntry(
+						DeviceLoadStatus::Id,
+						BitFlags<DataModel::AttributeQualityFlags>(
+							DataModel::AttributeQualityFlags::kChangesOmitted),
+						Access::Privilege::kView, std::nullopt);
 				} // namespace DeviceLoadStatus
 				constexpr std::array<DataModel::AttributeEntry, 3> kMandatoryMetadata = {
 					NetworkInterfaces::kMetadataEntry,

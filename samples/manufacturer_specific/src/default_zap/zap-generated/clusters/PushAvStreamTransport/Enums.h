@@ -115,11 +115,12 @@ namespace app
 				kAutomation = 0x01,
 				kEmergency = 0x02,
 				kDoorbellPressed = 0x03,
+				kAmbientContext = 0x04,
 				// All received enum values that are not listed above will be mapped
 				// to kUnknownEnumValue. This is a helper enum value that should only
 				// be used by code to process how it handles receiving and unknown
 				// enum value. This specific should never be transmitted.
-				kUnknownEnumValue = 4,
+				kUnknownEnumValue = 5,
 			};
 
 			// Bitmap for Feature

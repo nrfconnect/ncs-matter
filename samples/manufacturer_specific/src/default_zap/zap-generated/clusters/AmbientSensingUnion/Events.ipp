@@ -42,9 +42,11 @@ namespace app
 						TLV::TLVType outer;
 						ReturnErrorOnFailure(
 							aWriter.StartContainer(aTag, TLV::kTLVType_Structure, outer));
-						ReturnErrorOnFailure(DataModel::Encode(
+						ReturnErrorOnFailure(DataModel::EncodeForRead(
 							aWriter, TLV::ContextTag(Fields::kAddedContributor),
-							addedContributor));
+							GetFabricIndex(), addedContributor));
+						ReturnErrorOnFailure(DataModel::Encode(
+							aWriter, TLV::ContextTag(Fields::kFabricIndex), fabricIndex));
 						return aWriter.EndContainer(outer);
 					}
 
@@ -60,6 +62,9 @@ namespace app
 
 							if (__context_tag == to_underlying(Fields::kAddedContributor)) {
 								err = DataModel::Decode(reader, addedContributor);
+							} else if (__context_tag ==
+								   to_underlying(Fields::kFabricIndex)) {
+								err = DataModel::Decode(reader, fabricIndex);
 							} else {
 							}
 
@@ -74,9 +79,11 @@ namespace app
 						TLV::TLVType outer;
 						ReturnErrorOnFailure(
 							aWriter.StartContainer(aTag, TLV::kTLVType_Structure, outer));
-						ReturnErrorOnFailure(DataModel::Encode(
+						ReturnErrorOnFailure(DataModel::EncodeForRead(
 							aWriter, TLV::ContextTag(Fields::kRemovedContributor),
-							removedContributor));
+							GetFabricIndex(), removedContributor));
+						ReturnErrorOnFailure(DataModel::Encode(
+							aWriter, TLV::ContextTag(Fields::kFabricIndex), fabricIndex));
 						return aWriter.EndContainer(outer);
 					}
 
@@ -93,6 +100,9 @@ namespace app
 							if (__context_tag ==
 							    to_underlying(Fields::kRemovedContributor)) {
 								err = DataModel::Decode(reader, removedContributor);
+							} else if (__context_tag ==
+								   to_underlying(Fields::kFabricIndex)) {
+								err = DataModel::Decode(reader, fabricIndex);
 							} else {
 							}
 
@@ -107,9 +117,11 @@ namespace app
 						TLV::TLVType outer;
 						ReturnErrorOnFailure(
 							aWriter.StartContainer(aTag, TLV::kTLVType_Structure, outer));
+						ReturnErrorOnFailure(DataModel::EncodeForRead(
+							aWriter, TLV::ContextTag(Fields::kContributorStatusChange),
+							GetFabricIndex(), contributorStatusChange));
 						ReturnErrorOnFailure(DataModel::Encode(
-							aWriter, TLV::ContextTag(Fields::kStatusChangedContributor),
-							statusChangedContributor));
+							aWriter, TLV::ContextTag(Fields::kFabricIndex), fabricIndex));
 						return aWriter.EndContainer(outer);
 					}
 
@@ -124,9 +136,12 @@ namespace app
 							ReturnErrorOnFailure(err);
 
 							if (__context_tag ==
-							    to_underlying(Fields::kStatusChangedContributor)) {
+							    to_underlying(Fields::kContributorStatusChange)) {
 								err = DataModel::Decode(reader,
-											statusChangedContributor);
+											contributorStatusChange);
+							} else if (__context_tag ==
+								   to_underlying(Fields::kFabricIndex)) {
+								err = DataModel::Decode(reader, fabricIndex);
 							} else {
 							}
 

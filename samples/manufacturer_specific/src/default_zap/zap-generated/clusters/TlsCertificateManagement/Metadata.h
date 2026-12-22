@@ -29,7 +29,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MaxRootCertificates::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace MaxRootCertificates
 				namespace ProvisionedRootCertificates
@@ -37,14 +38,16 @@ namespace app
 					inline constexpr DataModel::AttributeEntry kMetadataEntry(
 						ProvisionedRootCertificates::Id,
 						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
+							DataModel::AttributeQualityFlags::kListAttribute,
+							DataModel::AttributeQualityFlags::kFabricSensitive),
 						Access::Privilege::kView, std::nullopt);
 				} // namespace ProvisionedRootCertificates
 				namespace MaxClientCertificates
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MaxClientCertificates::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace MaxClientCertificates
 				namespace ProvisionedClientCertificates
@@ -52,7 +55,8 @@ namespace app
 					inline constexpr DataModel::AttributeEntry kMetadataEntry(
 						ProvisionedClientCertificates::Id,
 						BitFlags<DataModel::AttributeQualityFlags>(
-							DataModel::AttributeQualityFlags::kListAttribute),
+							DataModel::AttributeQualityFlags::kListAttribute,
+							DataModel::AttributeQualityFlags::kFabricSensitive),
 						Access::Privilege::kView, std::nullopt);
 				} // namespace ProvisionedClientCertificates
 				constexpr std::array<DataModel::AttributeEntry, 4> kMandatoryMetadata = {

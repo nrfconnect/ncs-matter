@@ -20,7 +20,7 @@ namespace app
 		namespace Groups
 		{
 
-			inline constexpr uint32_t kRevision = 4;
+			inline constexpr uint32_t kRevision = 5;
 
 			namespace Attributes
 			{
@@ -29,7 +29,8 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(NameSupport::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace NameSupport
 				constexpr std::array<DataModel::AttributeEntry, 1> kMandatoryMetadata = {

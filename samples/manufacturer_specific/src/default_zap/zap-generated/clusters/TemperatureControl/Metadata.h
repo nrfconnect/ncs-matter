@@ -36,20 +36,24 @@ namespace app
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MinTemperature::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace MinTemperature
 				namespace MaxTemperature
 				{
 					inline constexpr DataModel::AttributeEntry
 						kMetadataEntry(MaxTemperature::Id,
-							       BitFlags<DataModel::AttributeQualityFlags>(),
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace MaxTemperature
 				namespace Step
 				{
 					inline constexpr DataModel::AttributeEntry
-						kMetadataEntry(Step::Id, BitFlags<DataModel::AttributeQualityFlags>(),
+						kMetadataEntry(Step::Id,
+							       BitFlags<DataModel::AttributeQualityFlags>(
+								       DataModel::AttributeQualityFlags::kFixed),
 							       Access::Privilege::kView, std::nullopt);
 				} // namespace Step
 				namespace SelectedTemperatureLevel

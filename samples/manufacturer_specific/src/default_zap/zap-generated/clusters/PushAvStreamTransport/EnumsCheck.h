@@ -115,6 +115,7 @@ namespace app
 			case EnumType::kAutomation:
 			case EnumType::kEmergency:
 			case EnumType::kDoorbellPressed:
+			case EnumType::kAmbientContext:
 				return val;
 			default:
 				return EnumType::kUnknownEnumValue;
