@@ -329,8 +329,8 @@ Settings usage
 To adjust the settings usage, you need to modify the :file:`boards/<board_name>.overlay` board file related to your target board.
 For example, to modify the ``storage_partition`` partition in the :ref:`Matter Template <matter_template_sample>` sample for the ``nrf54l15dk/nrf54l15/cpuapp`` target, complete the following steps:
 
-1. Locate the base partition for the ``nrf54l15dk/nrf54l15/cpuapp`` board target file :file:`nrf54l15_cpuapp_partitions.dtsi` located under the :file:`dts` directory.
-2. Copy the content of this file to your :file:`boards/nrf54l15dk_nrf54l15_cpuapp.overlay` board file.
+#. Locate the base partition for the ``nrf54l15dk/nrf54l15/cpuapp`` board target file :file:`matter/nrf54l15_cpuapp_partitions.dtsi` located under the :file:`dts/matter/` directory.
+#. Copy the content of this file to your :file:`boards/nrf54l15dk_nrf54l15_cpuapp.overlay` board file.
 #. In your :file:`boards/nrf54l15dk_nrf54l15_cpuapp.overlay` board file, locate the ``storage_partition`` partition.
 
    For example:

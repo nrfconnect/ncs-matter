@@ -105,6 +105,40 @@ Build-time ZAP code generation
 
             west build -b nrf52840dk/nrf52840 -- -DCONFIG_MATTER_ZAP_CLI_INSTALL_PATH=\"${ZEPHYR_BASE}/../modules/lib/matter/.zap-install\"
 
+.. _migration_200_partition_dtsi:
+
+Partition layout DTSI includes
+==============================
+
+.. toggle::
+
+   The shared partition layout DTSI files for |addon| samples moved from the add-on :file:`dts/` directory to :file:`dts/matter/`.
+   In-tree samples include them through the devicetree ``matter`` include prefix.
+
+   If your application or board overlays still use the v1.x style include, the build fails because the devicetree compiler no longer finds the file at the old path.
+
+   Before (|addon| v2.0.0 samples and copies):
+
+   .. code-block:: dts
+
+      #include <nrf52840_partitions.dtsi>
+
+   After (|addon| v2.0.0):
+
+   .. code-block:: dts
+
+      #include <matter/nrf52840_partitions.dtsi>
+
+   Complete the following steps when you upgrade:
+
+   #. Search your project for ``#include <*_partitions.dtsi>`` lines that do not use the ``matter/`` prefix.
+      Update every match in application board overlays and in MCUboot board overlays under :file:`sysbuild/mcuboot/boards/`.
+   #. If you copied a base partition file from the add-on into your own repository, replace it with an include of the add-on file, or copy the content from the matching file under :file:`dts/matter/` in the |addon| tree (for example, :file:`dts/matter/nrf5340_cpuapp_partitions.dtsi`).
+
+   .. note::
+      Changing only the include path and file location does not alter flash partition sizes.
+      You do not need to reflash production devices for this migration.
+
 .. _migration_200_recommended:
 
 Recommended changes

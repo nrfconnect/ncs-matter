@@ -347,13 +347,13 @@ class CheckDocRequirementsTestCase(MatterSampleTestCase):
         return roots
 
     def _partition_dtsi_dir(self) -> Path:
-        rel = self._workspace_config().get('partition_dtsi_dir', 'dts')
+        rel = self._workspace_config().get('partition_dtsi_dir', 'dts/matter')
         return self._workspace_root() / rel
 
     def _overlay_partition_include_re(self) -> re.Pattern[str]:
         pattern = self._workspace_config().get(
             'overlay_partition_include_pattern',
-            r'#include\s+<samples/matter/([^>]+_partitions\.dtsi)>',
+            r'#include\s+<matter/([^>]+_partitions\.dtsi)>',
         )
         return re.compile(pattern, re.MULTILINE)
 
@@ -696,7 +696,7 @@ class CheckDocRequirementsTestCase(MatterSampleTestCase):
     def _build_board_to_partition_dtsi_map(self) -> dict[str, str]:
         """
         Map board target (overlay stem) -> Matter partition DTSI filename by scanning
-        ``samples/matter/**.overlay`` for ``#include <*_partitions.dtsi>``.
+        ``**/*.overlay`` for ``#include <*_partitions.dtsi>``.
         """
         if self._board_to_partition_dtsi_cache is not None:
             return self._board_to_partition_dtsi_cache
@@ -804,7 +804,7 @@ class CheckDocRequirementsTestCase(MatterSampleTestCase):
 
     def _validate_flash_partitions_doc_vs_dtsi(self) -> None:
         """Compare Reference Matter memory layouts tables with
-        ``dts/samples/matter/*_partitions.dtsi``.
+        ``dts/matter/*_partitions.dtsi``.
         """
         flash_tabs = self._get_parsed_flash_layout_doc_tables()
         if not flash_tabs:

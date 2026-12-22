@@ -35,7 +35,7 @@ Device firmware upgrade support
       Matter samples for this target use a single application slot (MCUboot single-app mode) and disable Matter OTA in the sysbuild configuration.
       Other MCUboot update options, such as serial recovery or single-slot SMP firmware-loader updates, are separate and are not enabled in these Matter samples.
       To add DFU on the nRF54LC10A hardware, connect external flash, define the additional partitions for image swap, and enable the DFU-related Kconfig options for your build.
-      For partition layout examples, see the :file:`dts/nrf54l10_cpuapp_partitions.dtsi` file in the Matter add-on repository.
+      For partition layout examples, see the :file:`dts/matter/nrf54l10_cpuapp_partitions.dtsi` file in the |addon| repository.
       See :ref:`ncs_matter_hw_requirements_external_flash` for more information.
 
    .. tabs::

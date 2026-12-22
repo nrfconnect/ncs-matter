@@ -4,4 +4,4 @@
  * SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
  */
 
-#include <nrf5340_cpunet_partitions.dtsi>
+#include <matter/nrf5340_cpunet_partitions.dtsi>

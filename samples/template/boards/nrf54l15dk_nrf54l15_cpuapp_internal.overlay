@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
  */
 
-#include <nrf54l15_cpuapp_internal_partitions.dtsi>
+#include <matter/nrf54l15_cpuapp_internal_partitions.dtsi>
 
 / {
 	aliases {

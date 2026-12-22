@@ -14,8 +14,8 @@ workspace:
   template_sample_path: "samples/template"
   samples_roots:
     - "samples"
-  partition_dtsi_dir: "dts"
-  overlay_partition_include_pattern: '#include\\s+<samples/matter/([^>]+_partitions\\.dtsi)>'
+  partition_dtsi_dir: "dts/matter"
+  overlay_partition_include_pattern: '#include\\s+<matter/([^>]+_partitions\\.dtsi)>'
   optional_addon_patterns:
     - nrf21540dk
     - nrf21540ek

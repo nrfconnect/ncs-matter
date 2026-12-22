@@ -56,12 +56,12 @@ All Nordic Matter samples in the |addon| use MCUboot as the primary bootloader, 
 
 Consider the following when defining partitions for your end product:
 
-* Use the default partition layout for your target SoC by including the base partition file :file:`<soc_name>_cpuapp_partitions.dtsi` located under the :file:`dts` directory.
+* Use the default partition layout for your target SoC by including the base partition file :file:`<soc_name>_cpuapp_partitions.dtsi` located under the :file:`dts/matter/` directory.
   Include the base partition file in your :file:`boards/<board_name>.overlay` board file using the following line:
 
   .. code-block:: dts
 
-     #include "<samples/matter/<soc_name>_cpuapp_partitions.dtsi>"
+     #include <matter/<soc_name>_cpuapp_partitions.dtsi>
 
 * To modify the partition layout, copy the whole content of the base partition file to your :file:`boards/<board_name>.overlay` board file and modify the partitions as needed.
   See :ref:`ug_matter_device_optimizing_memory_configuration` to learn how to adjust the partition sizes.
