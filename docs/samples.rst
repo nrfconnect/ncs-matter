@@ -119,4 +119,4 @@ This add-on includes also samples with support for the Aliro protocol, and Matte
    :caption: Contents
    :glob:
 
-   */README
+   samples/*/README
