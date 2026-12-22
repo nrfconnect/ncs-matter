@@ -4,8 +4,10 @@
 # SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
 #
 
-target_sources(app PRIVATE
-  ${CMAKE_CURRENT_SOURCE_DIR}/task_executor.cpp
-  ${CMAKE_CURRENT_SOURCE_DIR}/matter_init.cpp
-  ${CMAKE_CURRENT_SOURCE_DIR}/matter_event_handler.cpp
+matter_subsys_library(matter-app)
+
+zephyr_library_sources(
+  task_executor.cpp
+  matter_init.cpp
+  matter_event_handler.cpp
 )

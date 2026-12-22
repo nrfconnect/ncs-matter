@@ -34,7 +34,6 @@ target_sources(app PRIVATE
   src/core/matter_bridged_device.cpp
   src/core/bridge_storage_manager.cpp
   src/core/bridged_device_data_provider.cpp
-  ${ZEPHYR_NCS_MATTER_MODULE_DIR}/subsys/binding/binding_handler.cpp
 )
 
 if(CONFIG_BRIDGED_DEVICE_BT)

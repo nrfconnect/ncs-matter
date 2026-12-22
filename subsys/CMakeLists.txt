@@ -6,11 +6,14 @@
 
 set(MATTER_COMMONS_SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 
-target_include_directories(app PRIVATE ${MATTER_COMMONS_SRC_DIR})
+include(${CMAKE_CURRENT_LIST_DIR}/../cmake/matter_subsys_library.cmake)
+
+zephyr_include_directories(${MATTER_COMMONS_SRC_DIR})
 
 add_subdirectory(app)
 add_subdirectory(board)
 add_subdirectory(clusters)
+add_subdirectory_ifdef(CONFIG_MATTER_BINDING_HANDLER binding)
 
 add_subdirectory_ifdef(CONFIG_MATTER_TEST_EVENT_TRIGGERS event_triggers)
 add_subdirectory_ifdef(CONFIG_MATTER_WATCHDOG watchdog)

@@ -1,0 +1,11 @@
+#
+# Copyright (c) 2026 Nordic Semiconductor
+#
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+config MATTER_BINDING_HANDLER
+	bool "Matter binding table handler"
+	help
+	  Enables the common Binding cluster handler implementation used to invoke
+	  bound cluster commands from application code.
