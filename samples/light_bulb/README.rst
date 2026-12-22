@@ -194,7 +194,7 @@ To prepare the light switch device, follow the first three steps in the :ref:`Ma
 
    In this guide, the light bulb device's node ID is ``1`` and the light switch device's node ID is ``2``.
 
-.. include:: /../samples/light_switch/README.rst
+.. include:: ../light_switch/README.rst
    :start-after: matter_light_switch_sample_testing_start
    :end-before: matter_light_switch_sample_testing_end
 

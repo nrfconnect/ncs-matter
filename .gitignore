@@ -12,6 +12,7 @@ __pycache__/
 # docs
 /docs/_build*
 /docs/venv
+/docs/samples/
 
 # Ignore backup zap files
 *.zap~

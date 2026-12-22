@@ -27,9 +27,10 @@ MATTER_MODULE = NCS_ROOT / 'modules' / 'lib' / 'matter'
 
 sys.path.insert(0, str(DOC_BASE / '_extensions'))
 
-from west_substitutions import load_west_substitutions
+from west_substitutions import load_west_substitutions  # noqa: E402
 
 extensions = [
+    'external_content',
     'table_from_rows',
     'breathe',
     'sphinxcontrib.mscgen',
@@ -54,7 +55,21 @@ repo_root_path = str(NCS_MATTER_BASE)
 root_doc = 'index'
 
 templates_path = ['_templates']
-exclude_patterns = ['_build_sphinx', '_build_doxygen', 'venv', '.venv', 'Thumbs.db', '.DS_Store']
+exclude_patterns = ['_build_sphinx', '_build_doxygen',
+                    'venv', '.venv', 'Thumbs.db', '.DS_Store']
+
+# Sync ``samples/**/*.rst`` into ``docs/samples/`` for Sphinx (srcdir cannot point outside ``docs/``).
+# ``docs/samples/`` is removed after each build; edit READMEs under repository ``samples/`` only.
+external_content_contents = [
+    (DOC_BASE, '[!_]*'),
+    (NCS_MATTER_BASE, 'samples/**/*.rst'),
+    (NCS_MATTER_BASE, 'samples/*.rst'),
+]
+external_content_keep = [
+    '_extensions/**',
+    '_templates/**',
+]
+external_content_ephemeral_paths = ['samples']
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
@@ -73,7 +88,7 @@ html_theme_options = {
 # Copied into the HTML output for the hosted documentation version switcher.
 html_extra_path = ['versions.json']
 
-## -- Options for Breathe ----------------------------------------------------
+# -- Options for Breathe ----------------------------------------------------
 # https://breathe.readthedocs.io/en/latest/index.html
 #
 # WARNING: please, check breathe maintainership status before using this
@@ -86,6 +101,8 @@ breathe_default_members = ('members', )
 # Include following files at the end of each .rst file.
 # Substitutions such as |ncs_version| are not expanded in external link URIs by
 # Sphinx, so apply them when loading links.txt.
+
+
 def _read_rst_substitutions(path: Path) -> dict[str, str]:
     substitutions: dict[str, str] = {}
     for line in path.read_text(encoding='utf-8').splitlines():
