@@ -1,0 +1,9 @@
+#
+# Copyright (c) 2026 Nordic Semiconductor ASA
+#
+# SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+#
+
+matter_subsys_library(matter-binding)
+
+zephyr_library_sources(binding_handler.cpp)

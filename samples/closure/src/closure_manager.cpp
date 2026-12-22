@@ -19,7 +19,7 @@
 
 #include "physical_device.h"
 
-#include "finite_map.h"
+#include "util/finite_map.h"
 
 LOG_MODULE_DECLARE(closure_manager, CONFIG_CHIP_APP_LOG_LEVEL);
 

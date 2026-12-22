@@ -9,6 +9,7 @@ if CHIP
 rsource "app/Kconfig"
 rsource "board/Kconfig"
 rsource "clusters/Kconfig"
+rsource "binding/Kconfig"
 rsource "migration/Kconfig"
 rsource "persistent_storage/Kconfig"
 rsource "event_triggers/Kconfig"

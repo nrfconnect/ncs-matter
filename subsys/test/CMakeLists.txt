@@ -4,4 +4,6 @@
 # SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
 #
 
-target_sources(app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/test_shell.cpp)
+matter_subsys_library(matter-test)
+
+zephyr_library_sources(test_shell.cpp)

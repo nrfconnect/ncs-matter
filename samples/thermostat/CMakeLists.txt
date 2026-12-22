@@ -29,7 +29,6 @@ target_sources(app PRIVATE
   src/temperature_manager.cpp
   src/temperature_measurement/sensor.cpp
   src/zcl_callbacks.cpp
-  ${ZEPHYR_NCS_MATTER_MODULE_DIR}/subsys/binding/binding_handler.cpp
 )
 
 ncs_configure_data_model()

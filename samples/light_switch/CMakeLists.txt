@@ -29,7 +29,6 @@ target_sources(app PRIVATE
   src/light_switch.cpp
   src/main.cpp
   src/shell_commands.cpp
-  ${ZEPHYR_NCS_MATTER_MODULE_DIR}/subsys/binding/binding_handler.cpp
 )
 
 ncs_configure_data_model()

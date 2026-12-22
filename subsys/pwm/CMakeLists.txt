@@ -4,4 +4,6 @@
 # SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
 #
 
-target_sources(app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/pwm_device.cpp)
+matter_subsys_library(matter-pwm)
+
+zephyr_library_sources(pwm_device.cpp)

@@ -20,7 +20,6 @@ ncs_get_zap_parent_dir(ZAP_PARENT_DIR)
 
 target_include_directories(app PRIVATE
   src
-  ${ZEPHYR_NCS_MATTER_MODULE_DIR}/subsys/util
   ${ZAP_PARENT_DIR}
 )
 
