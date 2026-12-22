@@ -58,17 +58,13 @@ templates_path = ['_templates']
 exclude_patterns = ['_build_sphinx', '_build_doxygen',
                     'venv', '.venv', 'Thumbs.db', '.DS_Store']
 
-# Sync ``samples/**/*.rst`` into ``docs/samples/`` for Sphinx (srcdir cannot point outside ``docs/``).
-# ``docs/samples/`` is removed after each build; edit READMEs under repository ``samples/`` only.
+# Sync sample READMEs into ``docs/samples/<name>/`` for Sphinx (srcdir cannot point outside ``docs/``).
+# Overview page: ``docs/samples.rst`` (persistent). ``docs/samples/`` is removed after each build.
 external_content_contents = [
-    (DOC_BASE, '[!_]*'),
-    (NCS_MATTER_BASE, 'samples/**/*.rst'),
-    (NCS_MATTER_BASE, 'samples/*.rst'),
+    (NCS_MATTER_BASE, 'samples/**/README.rst'),
 ]
-external_content_keep = [
-    '_extensions/**',
-    '_templates/**',
-]
+# Only remove stale files under these paths (never the rest of docs/, e.g. ``_doxygen/``).
+external_content_sync_roots = ['samples']
 external_content_ephemeral_paths = ['samples']
 
 # -- Options for HTML output -------------------------------------------------

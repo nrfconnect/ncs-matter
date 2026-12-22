@@ -18,7 +18,7 @@ For additional context on other solutions, refer to the following resources:
    :glob:
 
    setup
-   samples/index
+   samples
    snippets/index
    matter/index
    memory
