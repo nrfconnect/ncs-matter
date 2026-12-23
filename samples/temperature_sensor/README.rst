@@ -1,6 +1,6 @@
 .. |matter_name| replace:: Temperature Sensor
 .. |matter_type| replace:: sample
-.. |matter_dks_thread| replace:: ``nrf52840dk/nrf52840``, ``nrf5340dk/nrf5340/cpuapp``, ``nrf54l15dk/nrf54l15/cpuapp``, ``nrf54l15tag/nrf54l15/cpuapp``, ``nrf54lm20dk/nrf54lm20b/cpuapp``, ``nrf54lm20dk/nrf54lm20a/cpuapp``, and ``nrf54lc10dk/nrf54lc10a/cpuapp`` board targets
+.. |matter_dks_thread| replace:: ``nrf52840dk/nrf52840``, ``nrf5340dk/nrf5340/cpuapp``, ``nrf54l15dk/nrf54l15/cpuapp``, ``nrf54l15tag/nrf54l15/cpuapp``, ``nrf54lm20dk/nrf54lm20b/cpuapp``, ``nrf54lm20dk/nrf54lm20a/cpuapp``, ``nrf54lc10dk/nrf54lc10a/cpuapp``, and ``nrf54lm20dongle/nrf54lm20b/cpuapp`` board targets
 .. |matter_dks_internal| replace:: nRF54LM20 DK
 .. |sample path| replace:: :file:`samples/matter/temperature_sensor`
 .. |matter_qr_code_payload| replace:: MT:K.K9042C00KA0648G00
@@ -74,6 +74,7 @@ Advanced configuration options
 .. include:: /includes/configuration/advanced/intro.txt
 .. include:: /includes/configuration/advanced/dfu.txt
 .. include:: /includes/configuration/advanced/factory_data.txt
+.. include:: /includes/configuration/advanced/factory_data_nrf54lm20dongle.txt
 .. include:: /includes/configuration/advanced/custom_board.txt
 .. include:: /includes/configuration/advanced/internal_memory.txt
 .. include:: /includes/configuration/advanced/nfc_commissioning.txt
@@ -83,7 +84,7 @@ User interface
 
 .. include:: /includes/interface/intro.txt
 
-.. include:: /includes/interface/interface_table_l15_tag.txt
+.. include:: /includes/interface/interface_table_l15_tag_lm20_dongle.txt
 
 .. include:: /includes/interface/interface.txt
 
@@ -94,9 +95,11 @@ Second LED:
    The LED starts blinking evenly (500 ms on/500 ms off) when the ``Identify`` command of the Identify cluster is received on the endpoint ``1``.
    You can use the command's argument to specify the duration of the effect.
 
+.. |dongle_short_press| replace:: it functions as the User Active Mode Trigger (UAT) button.
+
 .. tabs::
 
-      .. group-tab:: Default
+      .. group-tab:: Other boards
 
          First Button:
             .. include:: /includes/interface/main_button.txt
@@ -128,6 +131,9 @@ Second LED:
             * If pressed for more than three seconds, it initiates the factory reset of the device.
               Releasing the button within three seconds of the initiation cancels the factory reset procedure.
 
+      .. group-tab:: nRF54LM20 Dongle
+
+         .. include:: /includes/interface/nrf54lm20dongle.txt
 
 Building and running
 ********************
@@ -149,7 +155,7 @@ Complete the following steps to test the |matter_name| device using CHIP Tool:
 .. |node_id| replace:: 1
 
 .. include:: /includes/testing/1_prepare_matter_network_thread.txt
-.. include:: /includes/testing/2_prepare_dk.txt
+.. include:: /includes/testing/2_prepare_board_with_dongle.txt
 .. include:: /includes/testing/3_commission_thread.txt
 
 .. rst-class:: numbered-step

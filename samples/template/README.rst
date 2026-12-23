@@ -1,6 +1,6 @@
 .. |matter_name| replace:: Template
 .. |matter_type| replace:: sample
-.. |matter_dks_thread| replace:: ``nrf52840dk/nrf52840``, ``nrf5340dk/nrf5340/cpuapp``, ``nrf54l15dk/nrf54l15/cpuapp``, ``nrf54l15tag/nrf54l15/cpuapp``, ``nrf54lm20dk/nrf54lm20b/cpuapp``, ``nrf54lm20dk/nrf54lm20a/cpuapp``, and ``nrf54lc10dk/nrf54lc10a/cpuapp`` board targets
+.. |matter_dks_thread| replace:: ``nrf52840dk/nrf52840``, ``nrf5340dk/nrf5340/cpuapp``, ``nrf54l15dk/nrf54l15/cpuapp``, ``nrf54l15tag/nrf54l15/cpuapp``, ``nrf54lm20dk/nrf54lm20b/cpuapp``, ``nrf54lm20dk/nrf54lm20a/cpuapp``, ``nrf54lc10dk/nrf54lc10a/cpuapp``, and ``nrf54lm20dongle/nrf54lm20b/cpuapp`` board targets
 .. |matter_dks_wifi| replace:: ``nrf54lm20dk/nrf54lm20b/cpuapp`` and ``nrf54lm20dk/nrf54lm20a/cpuapp`` board targets with the ``nrf7002eb2`` shield attached
 .. |matter_dks_internal| replace:: nRF54LM20 DK and nRF54L15 DK
 .. |matter_dks_tfm| replace:: ``nrf54l15dk/nrf54l15/cpuapp`` board target
@@ -60,6 +60,7 @@ Advanced configuration options
 .. include:: /includes/configuration/advanced/dfu.txt
 .. include:: /includes/configuration/advanced/tfm.txt
 .. include:: /includes/configuration/advanced/factory_data.txt
+.. include:: /includes/configuration/advanced/factory_data_nrf54lm20dongle.txt
 .. include:: /includes/configuration/advanced/custom_board.txt
 .. include:: /includes/configuration/advanced/internal_memory.txt
 .. include:: /includes/configuration/advanced/nfc_commissioning.txt
@@ -70,17 +71,27 @@ User interface
 
 .. include:: /includes/interface/intro.txt
 
-.. include:: /includes/interface/interface_table_70dk_l15_tag.txt
+.. include:: /includes/interface/interface_table_70dk_l15_tag_lm20_dongle.txt
 
 .. include:: /includes/interface/interface.txt
 
 First LED:
    .. include:: /includes/interface/state_led.txt
 
-First Button:
-   .. include:: /includes/interface/main_button.txt
+.. |dongle_short_press| replace:: the sample takes no action.
 
-.. include:: /includes/interface/segger_usb.txt
+.. tabs::
+
+   .. group-tab:: Other boards
+
+      First Button:
+         .. include:: /includes/interface/main_button.txt
+
+      .. include:: /includes/interface/segger_usb.txt
+
+   .. group-tab:: nRF54LM20 Dongle
+
+      .. include:: /includes/interface/nrf54lm20dongle.txt
 
 Building and running
 ********************
@@ -88,7 +99,6 @@ Building and running
 .. include:: /includes/building_and_running/intro.txt
 
 |matter_ble_advertising_auto|
-
 
 Advanced building options
 =========================
@@ -109,7 +119,7 @@ Complete the following steps to test the |matter_name| device using CHIP Tool:
 .. |node_id| replace:: 1
 
 .. include:: /includes/testing/1_prepare_matter_network_thread_wifi.txt
-.. include:: /includes/testing/2_prepare_dk.txt
+.. include:: /includes/testing/2_prepare_board_with_dongle.txt
 .. include:: /includes/testing/3_commission_thread_wifi.txt
 
 .. rst-class:: numbered-step

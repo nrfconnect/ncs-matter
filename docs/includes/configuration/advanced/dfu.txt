@@ -16,6 +16,11 @@ Device firmware upgrade support
    The DFU over Matter is enabled by default.
    Additionally, you can enable the DFU over SMP by using the ``-DCONFIG_CHIP_DFU_OVER_BT_SMP=y`` build flag.
 
+   .. note::
+      For samples that list the nRF54LM20 Dongle (``nrf54lm20dongle/nrf54lm20b/cpuapp``) in their requirements, the dongle configuration uses a single application slot.
+      The dongle configuration disables Matter OTA and does not support application-side DFU over Bluetooth LE SMP because both methods require a second application slot.
+      MCUboot firmware-loader updates are separate from these methods.
+
    See `Providing CMake options`_ for instructions on how to add these options to your build.
 
    The following platforms require external flash memory to perform the DFU:

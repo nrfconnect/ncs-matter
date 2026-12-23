@@ -1,6 +1,6 @@
 .. |matter_name| replace:: Light switch
 .. |matter_type| replace:: sample
-.. |matter_dks_thread| replace:: ``nrf52840dk/nrf52840``, ``nrf5340dk/nrf5340/cpuapp``, ``nrf54l15dk/nrf54l15/cpuapp``, ``nrf54lm20dk/nrf54lm20b/cpuapp``, and ``nrf54lm20dk/nrf54lm20a/cpuapp`` board targets
+.. |matter_dks_thread| replace:: ``nrf52840dk/nrf52840``, ``nrf5340dk/nrf5340/cpuapp``, ``nrf54l15dk/nrf54l15/cpuapp``, ``nrf54lm20dk/nrf54lm20b/cpuapp``, ``nrf54lm20dk/nrf54lm20a/cpuapp``, and ``nrf54lm20dongle/nrf54lm20b/cpuapp`` board targets
 .. |matter_dks_wifi| replace:: ``nrf54lm20dk/nrf54lm20b/cpuapp`` and ``nrf54lm20dk/nrf54lm20a/cpuapp`` board targets with the ``nrf7002eb2`` shield attached
 .. |matter_dks_internal| replace:: nRF54LM20 DK
 .. |matter_dks_tfm| replace:: ``nrf54l15dk/nrf54l15/cpuapp`` board target
@@ -95,6 +95,7 @@ Advanced configuration options
 .. include:: /includes/configuration/advanced/tfm.txt
 .. include:: /includes/configuration/advanced/dfu.txt
 .. include:: /includes/configuration/advanced/factory_data.txt
+.. include:: /includes/configuration/advanced/factory_data_nrf54lm20dongle.txt
 .. include:: /includes/configuration/advanced/custom_board.txt
 .. include:: /includes/configuration/advanced/internal_memory.txt
 .. include:: /includes/configuration/advanced/nfc_commissioning.txt
@@ -130,7 +131,7 @@ User interface
 
 .. include:: /includes/interface/intro.txt
 
-.. include:: /includes/interface/interface_table_70dk.txt
+.. include:: /includes/interface/interface_table_70dk_lm20_dongle.txt
 
 .. include:: /includes/interface/interface.txt
 
@@ -141,27 +142,39 @@ Second LED:
    The LED starts blinking evenly (500 ms on/500 ms off) when the Identify command of the Identify cluster is received on the endpoint ``1``.
    The command's argument can be used to specify the duration of the effect.
 
-First Button:
-   .. include:: /includes/interface/main_button.txt
+.. |dongle_short_press| replace:: it changes the light state to the opposite one on the bound lighting device.
 
-Second Button:
-   Controls the light on the bound lighting device.
-   Depending on how long you press the button:
+.. tabs::
 
-   * If pressed for less than 0.5 seconds, it changes the light state to the opposite one on the bound lighting device (:ref:`light bulb <matter_light_bulb_sample>`).
-   * If pressed for more than 0.5 seconds, it changes the brightness of the light on the bound lighting bulb device (:ref:`light bulb <matter_light_bulb_sample>`).
-     The brightness is changing from 0% to 100% with 1% increments every 300 milliseconds as long as the |Second Button| is pressed.
+   .. group-tab:: Other boards
 
-Third Button:
-   Functions as the User Active Mode Trigger (UAT) button.
-   For more information about Intermittently Connected Devices (ICD) and User Active Mode Trigger, see the :ref:`ug_matter_device_low_power_icd` documentation section.
+      First Button:
+         .. include:: /includes/interface/main_button.txt
 
-   .. note::
-      To use this functionality, :ref:`enable the LIT ICD support <matter_light_switch_sample_lit_icd>`.
-      ICD and UAT functionality is currently supported only for Matter over Thread.
+      Second Button:
+         Controls the light on the bound lighting device.
+         The button behavior depends on how long you press it:
 
-.. include:: /includes/interface/segger_usb.txt
-.. include:: /includes/interface/nfc.txt
+         * If pressed for less than 0.5 seconds, it changes the light state to the opposite one on the bound lighting device (:ref:`light bulb <matter_light_bulb_sample>`).
+         * If pressed for more than 0.5 seconds, it changes the brightness of the light on the bound lighting bulb device (:ref:`light bulb <matter_light_bulb_sample>`).
+           The brightness is changing from 0% to 100% with 1% increments every 300 milliseconds as long as the |Second Button| is pressed.
+
+      Third Button:
+         Functions as the User Active Mode Trigger (UAT) button.
+         For more information about Intermittently Connected Devices (ICD) and User Active Mode Trigger, see the :ref:`ug_matter_device_low_power_icd` documentation section.
+
+         .. note::
+            To use this functionality, :ref:`enable the LIT ICD support <matter_light_switch_sample_lit_icd>`.
+            ICD and UAT functionality is currently supported only for Matter over Thread.
+
+      .. include:: /includes/interface/segger_usb.txt
+      .. include:: /includes/interface/nfc.txt
+
+   .. group-tab:: nRF54LM20 Dongle
+
+      .. include:: /includes/interface/nrf54lm20dongle.txt
+
+      The dongle does not support dimming or triggering the User Active Mode by a button press.
 
 .. _matter_light_switch_sample_ui_matter_cli:
 
@@ -271,7 +284,7 @@ Complete the following steps to test the |matter_name| device using CHIP Tool:
 .. |node_id| replace:: 2
 
 .. include:: /includes/testing/1_prepare_matter_network_thread.txt
-.. include:: /includes/testing/2_prepare_dk.txt
+.. include:: /includes/testing/2_prepare_board_with_dongle.txt
 .. include:: /includes/testing/3_commission_thread.txt
 
 .. rst-class:: numbered-step
@@ -373,13 +386,17 @@ All devices are now bound and ready for testing communication.
 Control the light bulb device
 -----------------------------
 
-1. On the light switch device, use the :ref:`buttons <matter_light_switch_sample_ui>` to control the bound light bulbs:
+1. Use the :ref:`light switch buttons <matter_light_switch_sample_ui>` to control the bound light bulbs.
 
-   a. Press the |Second Button| to turn off the state-indication LED located on the bound light bulb device.
-   #. Press the |Second Button| to turn the LED on again.
-   #. Press the |Second Button| and hold it for more than 0.5 seconds to test the dimmer functionality.
+   On a development kit, complete the following steps:
 
-      The state-indication LED on the bound light bulb device changes its brightness from 0% to 100% with 1% increments every 300 milliseconds as long as the |Second Button| is pressed.
+   a. Press the |Second Button| to turn off the light on the bound device.
+   #. Press the |Second Button| again to turn the light on.
+   #. Hold the |Second Button| for more than 0.5 seconds to test dimming.
+
+      While you hold the button, the light changes brightness from 0% to 100% in 1% increments every 300 milliseconds.
+
+   On the nRF54LM20 Dongle, briefly press and release **Button 1** to toggle the light.
 
 #. Using the terminal emulator connected to the light switch, run the following :ref:`Matter CLI commands <matter_light_switch_sample_ui_matter_cli>`:
 

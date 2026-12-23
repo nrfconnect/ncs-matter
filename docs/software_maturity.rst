@@ -127,6 +127,7 @@ The following table indicates the software maturity levels of the support for ea
            - nRF54L15
            - nRF54LM20A
            - nRF54LM20B
+           - nRF54LM20 Dongle
            - nRF54LV10A
            - nRF54LS05A
            - nRF54LS05B
@@ -140,10 +141,12 @@ The following table indicates the software maturity levels of the support for ea
            - --
            - --
            - --
+           - --
          * - **Matter Intermittently Connected Device**
            - --
            - Supported
            - Experimental
+           - Supported
            - Supported
            - Supported
            - Supported
@@ -160,10 +163,12 @@ The following table indicates the software maturity levels of the support for ea
            - --
            - --
            - --
+           - --
          * - **Matter commissioning over Bluetooth LE with QR code onboarding**
            - --
            - Supported
            - Experimental
+           - Supported
            - Supported
            - Supported
            - Supported
@@ -177,6 +182,7 @@ The following table indicates the software maturity levels of the support for ea
            - Supported
            - Supported
            - Supported
+           - Supported
            - --
            - --
            - --
@@ -184,6 +190,7 @@ The following table indicates the software maturity levels of the support for ea
            - --
            - Supported
            - Experimental
+           - Supported
            - Supported
            - Supported
            - Supported
@@ -200,6 +207,7 @@ The following table indicates the software maturity levels of the support for ea
            - --
            - --
            - --
+           - --
          * - **OTA DFU over Matter**
            - --
            - Supported
@@ -207,6 +215,7 @@ The following table indicates the software maturity levels of the support for ea
            - Supported
            - Supported
            - Supported
+           - --
            - --
            - --
            - --
