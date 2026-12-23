@@ -52,11 +52,13 @@ Matter over Thread
 
 In this design, the Matter stack, the OpenThread stack, and the Bluetooth LE stack run on a single SoC.
 
-This platform design is suitable for the following development kits:
+This platform design is suitable for the following board targets:
 
 .. table-from-rows:: /includes/sample_board_rows.txt
    :header: heading
-   :rows: nrf52840dk_nrf52840, nrf5340dk_nrf5340_cpuapp, nrf54l15dk_nrf54l15_cpuapp_and_cpuapp_ns, nrf54lm20dk_nrf54lm20a_cpuapp, nrf54lm20dk_nrf54lm20b_cpuapp, nrf54lc10dk_nrf54lc10a_cpuapp
+   :rows: nrf52840dk_nrf52840, nrf5340dk_nrf5340_cpuapp, nrf54l15dk_nrf54l15_cpuapp_and_cpuapp_ns, nrf54lm20dk_nrf54lm20a_cpuapp, nrf54lm20dk_nrf54lm20b_cpuapp, nrf54lc10dk_nrf54lc10a_cpuapp, nrf54lm20dongle_nrf54lm20b_cpuapp
+
+See the requirements for each :ref:`Matter sample <matter_samples>` to check which boards it supports.
 
 The design differences between the supported SoCs are the following:
 

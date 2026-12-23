@@ -22,11 +22,18 @@ namespace Nrf
 {
 namespace Matter
 {
+/* The nRF54LM20 Dongle uses Red LED 1, which shares the pin with the light bulb PWM LED. */
+#if defined(CONFIG_BOARD_NRF54LM20DONGLE)
+	inline constexpr Nrf::DeviceLeds kIdentifyLed = Nrf::DeviceLeds::LED4;
+#else
+	inline constexpr Nrf::DeviceLeds kIdentifyLed = Nrf::DeviceLeds::LED2;
+#endif
+
 	/**
 	 * @brief Implementation of the Identify delegate for nRF development kits.
 	 *
 	 * This class is used to implement the Identify delegate for nRF development
-	 * kits. It is used to blink the LED2 on an nRF development kit.
+	 * kits. It blinks the LED selected by @c kIdentifyLed.
 	 *
 	 * This class is designed to be used as a base class for custom identify
 	 * delegate implementations. Derived classes can override the virtual methods
@@ -54,7 +61,7 @@ namespace Matter
 		{
 			Nrf::PostTask([] {
 				Nrf::GetBoard()
-					.GetLED(Nrf::DeviceLeds::LED2)
+					.GetLED(kIdentifyLed)
 					.Blink(Nrf::LedConsts::kIdentifyBlinkRate_ms);
 			});
 		}
@@ -64,7 +71,7 @@ namespace Matter
 			if (mCustomIdentifyStopCallback) {
 				mCustomIdentifyStopCallback();
 			} else {
-				Nrf::PostTask([] { Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).Set(false); });
+				Nrf::PostTask([] { Nrf::GetBoard().GetLED(kIdentifyLed).Set(false); });
 			}
 		}
 
@@ -75,21 +82,21 @@ namespace Matter
 			case chip::app::Clusters::Identify::EffectIdentifierEnum::kBreathe:
 				Nrf::PostTask([] {
 					Nrf::GetBoard()
-						.GetLED(Nrf::DeviceLeds::LED2)
+						.GetLED(kIdentifyLed)
 						.Blink(Nrf::LedConsts::kTriggerEffectStart_ms,
 						       Nrf::LedConsts::kTriggerEffectFinish_ms);
 				});
 				break;
 			case chip::app::Clusters::Identify::EffectIdentifierEnum::kOkay:
 			case chip::app::Clusters::Identify::EffectIdentifierEnum::kChannelChange:
-				Nrf::PostTask([] { Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).Set(true); });
+				Nrf::PostTask([] { Nrf::GetBoard().GetLED(kIdentifyLed).Set(true); });
 				break;
 			case chip::app::Clusters::Identify::EffectIdentifierEnum::kFinishEffect:
 			case chip::app::Clusters::Identify::EffectIdentifierEnum::kStopEffect:
 				if (mCustomIdentifyStopCallback) {
 					mCustomIdentifyStopCallback();
 				} else {
-					Nrf::PostTask([] { Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).Set(false); });
+					Nrf::PostTask([] { Nrf::GetBoard().GetLED(kIdentifyLed).Set(false); });
 				}
 				break;
 			default:

@@ -34,20 +34,20 @@ This section explains the names of **Buttons** and **LEDs** visible on a board d
      - **Button 1**
      - **Button 2**
      - **Button 3**
-   * - nRF70 DKs
-     - **LED 1**
-     - **LED 2**
-     - Not available
-     - Not available
-     - **Button 1**
-     - **Button 2**
-     - Not available
-     - Not available
    * - nRF54L15 TAG
      - **Red LED**
      - **Green LED**
      - **Blue LED**
      - Not available
+     - **Button 1**
+     - Not available
+     - Not available
+     - Not available
+   * - nRF54LM20 Dongle
+     - **Red LED 0**
+     - **Red LED 1**
+     - **Blue LED 0**
+     - **Green LED 0**
      - **Button 1**
      - Not available
      - Not available

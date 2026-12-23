@@ -29,8 +29,9 @@ endchoice
 # The nRF54LC10 DK keeps MCUboot but uses a single application slot:
 # it has no external flash and its RRAM cannot hold two Matter-sized slots.
 # DFU can be added by introducing external flash.
+# The nRF54LM20 Dongle also uses a single application slot with no external flash.
 config MATTER_ADD_ON_OTA
-	default n if BOARD_NRF54LC10DK
+	default n if BOARD_NRF54LC10DK || BOARD_NRF54LM20DONGLE
 
 if BOOTLOADER_MCUBOOT
 
@@ -91,6 +92,6 @@ endif # BOOTLOADER_MCUBOOT
 
 #### Enable generating factory data
 config MATTER_ADD_ON_FACTORY_DATA_GENERATE
-	default y
+	default y if !BOARD_NRF54LM20DONGLE
 
 source "share/sysbuild/Kconfig"

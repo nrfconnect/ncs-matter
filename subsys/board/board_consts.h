@@ -18,8 +18,9 @@ namespace FactoryResetConsts
 
 namespace AdvertisingConsts
 {
-#if NUMBER_OF_BUTTONS == 2
-	constexpr uint32_t kAdvertisingTriggerTimeout = 3000;
+#ifdef CONFIG_MATTER_USE_SINGLE_BUTTON_HANDLER
+	constexpr uint32_t kShortPressTimeout = 1500;
+	constexpr uint32_t kAdvertisingTriggerTimeout = 1500;
 #endif
 } /* namespace AdvertisingConsts */
 

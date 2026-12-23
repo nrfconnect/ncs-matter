@@ -11,6 +11,11 @@
 #include "app/matter_init.h"
 #include "app/task_executor.h"
 #include "board/board.h"
+
+#ifdef CONFIG_MATTER_IO_SHELL
+#include "board/io_shell.h"
+#endif
+
 #include "clusters/cluster_init.h"
 #include "lib/core/CHIPError.h"
 #include "lib/support/CodeUtils.h"
@@ -50,9 +55,11 @@ void AppTask::UpdateNordicDevkitClusterState()
 {
 	SystemLayer().ScheduleLambda([] {
 		Protocols::InteractionModel::Status status;
-		Nrf::ButtonState button_state;
-
-		dk_read_buttons(&button_state, nullptr);
+#ifdef CONFIG_MATTER_IO_SHELL
+		Nrf::ButtonState button_state = Nrf::IOShell::GetButtons();
+#else
+		Nrf::ButtonState button_state = dk_get_buttons();
+#endif
 
 		status = Clusters::NordicDevKit::Attributes::UserLED::Set(
 			kNordicDevKitEndpointId, Nrf::GetBoard().GetLED(Nrf::DeviceLeds::LED2).GetState());

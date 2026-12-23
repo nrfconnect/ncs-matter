@@ -1,6 +1,6 @@
 .. |matter_name| replace:: Manufacturer-specific
 .. |matter_type| replace:: sample
-.. |matter_dks_thread| replace:: ``nrf52840dk/nrf52840``, ``nrf5340dk/nrf5340/cpuapp``, ``nrf54l15dk/nrf54l15/cpuapp``, ``nrf54lm20dk/nrf54lm20b/cpuapp``, and ``nrf54lm20dk/nrf54lm20a/cpuapp`` board targets
+.. |matter_dks_thread| replace:: ``nrf52840dk/nrf52840``, ``nrf5340dk/nrf5340/cpuapp``, ``nrf54l15dk/nrf54l15/cpuapp``, ``nrf54lm20dk/nrf54lm20b/cpuapp``, ``nrf54lm20dk/nrf54lm20a/cpuapp``, and ``nrf54lm20dongle/nrf54lm20b/cpuapp`` board targets
 .. |matter_dks_wifi| replace:: ``nrf54lm20dk/nrf54lm20b/cpuapp`` and ``nrf54lm20dk/nrf54lm20a/cpuapp`` board targets with the ``nrf7002eb2`` shield attached
 .. |matter_dks_internal| replace:: nRF54LM20 DK
 .. |matter_dks_tfm| replace:: ``nrf54l15dk/nrf54l15/cpuapp`` board target
@@ -51,10 +51,16 @@ Overview
       **Button 1** is used to set the state of the ``NordicDevkit`` cluster's attribute, ``UserButton``.
       **LED 1** reflects the state of the ``UserLED``.
 
+   .. group-tab:: nRF54LM20 Dongle
+
+      **Button 1** generates a ``UserButtonChanged`` event when you release it after a short press.
+      **Green LED 0** reflects the state of the ``UserLED``.
+
 The Matter command ``SetLED`` is used to control the state of ``UserLED``.
 It takes one argument - the action to be performed (``0`` to turn the LED off, ``1`` to turn it on, ``2`` to toggle the state).
 The ``UserLED`` attribute is persistent and stored across the reboots.
-The ``UserButtonChanged`` event is generated when the ``UserButton`` attribute is changed.
+On development kits, the sample generates a ``UserButtonChanged`` event when the ``UserButton`` attribute changes.
+On the nRF54LM20 Dongle, the sample generates the event when you release **Button 1** after a short press.
 
 The ``NordicDevkit`` cluster introduces a writable ``DevKitName`` attribute, of string type as well.
 The ``DevKitName`` attribute is persistent and stored across the reboots.
@@ -85,6 +91,7 @@ Advanced configuration options
 .. include:: /includes/configuration/advanced/tfm.txt
 .. include:: /includes/configuration/advanced/dfu.txt
 .. include:: /includes/configuration/advanced/factory_data.txt
+.. include:: /includes/configuration/advanced/factory_data_nrf54lm20dongle.txt
 .. include:: /includes/configuration/advanced/custom_board.txt
 .. include:: /includes/configuration/advanced/internal_memory.txt
 .. include:: /includes/configuration/advanced/nfc_commissioning.txt
@@ -94,7 +101,7 @@ User interface
 
 .. include:: /includes/interface/intro.txt
 
-.. include:: /includes/interface/interface_table_70dk.txt
+.. include:: /includes/interface/interface_table_70dk_l15_tag_lm20_dongle.txt
 
 .. include:: /includes/interface/interface.txt
 
@@ -104,14 +111,24 @@ First LED:
 Second LED:
    Reflects the state of ``UserLED`` attribute in the ``NordicDevkit`` cluster.
 
-First Button:
-   .. include:: /includes/interface/main_button.txt
+.. |dongle_short_press| replace:: it generates a ``UserButtonChanged`` event after commissioning.
 
-Second Button:
-   Sets the state of ``UserButton`` attribute in the ``NordicDevkit`` cluster to ``true`` on press and ``false`` on release.
+.. tabs::
 
-.. include:: /includes/interface/segger_usb.txt
-.. include:: /includes/interface/nfc.txt
+   .. group-tab:: Other boards
+
+      First Button:
+         .. include:: /includes/interface/main_button.txt
+
+      Second Button:
+         Sets the state of ``UserButton`` attribute in the ``NordicDevkit`` cluster to ``true`` on press and ``false`` on release.
+
+      .. include:: /includes/interface/segger_usb.txt
+      .. include:: /includes/interface/nfc.txt
+
+   .. group-tab:: nRF54LM20 Dongle
+
+      .. include:: /includes/interface/nrf54lm20dongle.txt
 
 Building and running
 ********************
@@ -139,7 +156,7 @@ Complete the following steps to test the |matter_name| device using CHIP Tool:
 .. |node_id| replace:: 1
 
 .. include:: /includes/testing/1_prepare_matter_network_thread_wifi.txt
-.. include:: /includes/testing/2_prepare_dk.txt
+.. include:: /includes/testing/2_prepare_board_with_dongle.txt
 .. include:: /includes/testing/3_commission_thread_wifi.txt
 
 .. rst-class:: numbered-step
@@ -235,15 +252,17 @@ In the interactive mode, subscribe to the ``UserButton`` attribute to monitor th
 Press the button assigned to the ``UserButton``
 -----------------------------------------------
 
-Being subscribed to the ``UserButton`` attribute, press the button assigned to the ``UserButton`` and wait for the attribute state to be updated.
-You should see the attribute state updated in the CHIP Tool interactive mode.
+On a development kit, press the button assigned to ``UserButton`` and wait for the updated attribute value to appear in the CHIP Tool interactive mode.
+
+On the nRF54LM20 Dongle, briefly press and release **Button 1**, then check for the ``UserButtonChanged`` event in the next step.
+The dongle handles a short press on release, so the ``UserButton`` attribute does not report the button as held.
 
 .. rst-class:: numbered-step
 
 Read the ``UserButtonChanged`` event
 ------------------------------------
 
-In the interactive mode, read the ``UserButtonChanged`` event to check that events were generated on ``UserButton`` attribute changes by running the following command:
+To check that the sample generated a ``UserButtonChanged`` event, run the following command in the interactive mode:
 
 .. parsed-literal::
    :class: highlight

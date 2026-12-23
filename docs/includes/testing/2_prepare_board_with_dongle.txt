@@ -1,0 +1,13 @@
+.. rst-class:: numbered-step
+
+Prepare the device
+------------------
+
+Complete the following steps after programming the sample:
+
+#. Connect the board to your computer over USB.
+#. Open the serial port in a terminal emulator, such as nRF Connect Serial Terminal.
+#. If programming did not erase the device, restore factory defaults.
+
+   On a development kit, hold the first button listed for your board in the User interface section for six seconds.
+   On the nRF54LM20 Dongle, hold **Button 1** for six seconds.

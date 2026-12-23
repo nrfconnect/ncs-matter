@@ -17,9 +17,9 @@
 namespace Nrf
 {
 enum class DeviceState : uint8_t { DeviceDisconnected, DeviceAdvertisingBLE, DeviceConnectedBLE, DeviceProvisioned };
-enum class DeviceLeds : uint8_t { LED1, LED2, LED3, LED4 };
+enum class DeviceLeds : uint8_t { LED1, LED2, LED3, LED4, LED5, LED6 };
 enum class ButtonAction : uint8_t { Pressed, Released };
-enum class BoardFunctions : uint8_t { None, SoftwareUpdate, FactoryReset };
+enum class BoardFunctions : uint8_t { None, ShortPress, SoftwareUpdate, BLEAdvertising, FactoryReset };
 
 using ButtonState = uint32_t;
 using ButtonMask = uint32_t;
@@ -162,6 +162,14 @@ private:
 	Nrf::LEDWidget mLED4;
 	bool mLED4SavedState;
 #endif
+#if NUMBER_OF_LEDS >= 5
+	Nrf::LEDWidget mLED5;
+	bool mLED5SavedState;
+#endif
+#if NUMBER_OF_LEDS >= 6
+	Nrf::LEDWidget mLED6;
+	bool mLED6SavedState;
+#endif
 
 	/* Function Timer */
 	void CancelTimer();
@@ -170,11 +178,18 @@ private:
 	static void FunctionTimerEventHandler();
 
 	bool mFunctionTimerActive = false;
-	BoardFunctions mFunction;
+	BoardFunctions mFunction = BoardFunctions::None;
 
 	/* Buttons */
 	static void ButtonEventHandler(ButtonState buttonState, ButtonMask hasChanged);
+#ifdef CONFIG_MATTER_IO_SHELL
+	static void IOShellButtonHandler(ButtonState buttonState, ButtonMask hasChanged);
+#endif
+#ifdef CONFIG_MATTER_USE_SINGLE_BUTTON_HANDLER
+	static void SingleButtonHandler(const ButtonAction &action);
+#else
 	static void FunctionHandler(const ButtonAction &action);
+#endif
 	static void StartBLEAdvertisementHandler(const ButtonAction &action);
 
 	button_handler_t mButtonHandler = nullptr;

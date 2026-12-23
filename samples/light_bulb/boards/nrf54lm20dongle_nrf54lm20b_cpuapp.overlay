@@ -1,0 +1,51 @@
+/*
+ * Copyright (c) 2026 Nordic Semiconductor ASA
+ *
+ * SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
+ */
+
+#include <nrf54lm20dongle_partitions.dtsi>
+
+/ {
+	aliases {
+		/* Use the red PWM LED as the light bulb */
+		pwm-led1 = &red_pwm_led;
+
+		/* Use watchdog wdt31 as the application watchdog */
+		watchdog0 = &wdt31;
+	};
+};
+
+&pwm20 {
+	pinctrl-0 = <&pwm20_bulb_default>;
+	pinctrl-1 = <&pwm20_bulb_sleep>;
+};
+
+&pinctrl {
+	pwm20_bulb_default: pwm20_bulb_default {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 1, 24)>,
+				<NRF_PSEL(PWM_OUT1, 1, 26)>,
+				<NRF_PSEL(PWM_OUT2, 1, 27)>;
+			nordic,invert;
+		};
+	};
+
+	pwm20_bulb_sleep: pwm20_bulb_sleep {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 1, 24)>,
+				<NRF_PSEL(PWM_OUT1, 1, 26)>,
+				<NRF_PSEL(PWM_OUT2, 1, 27)>;
+			low-power-enable;
+		};
+	};
+};
+
+&wdt31 {
+	status = "okay";
+};
+
+/* Keep the whole boot log, until the host opens the port */
+&board_cdc_acm_uart {
+	tx-fifo-size = <8192>;
+};

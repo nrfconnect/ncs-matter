@@ -1,6 +1,6 @@
 .. |matter_name| replace:: Light Bulb
 .. |matter_type| replace:: sample
-.. |matter_dks_thread| replace:: ``nrf52840dk/nrf52840``, ``nrf5340dk/nrf5340/cpuapp``, ``nrf54l15dk/nrf54l15/cpuapp``, ``nrf54lm20dk/nrf54lm20b/cpuapp``, and ``nrf54lm20dk/nrf54lm20a/cpuapp`` board targets
+.. |matter_dks_thread| replace:: ``nrf52840dk/nrf52840``, ``nrf5340dk/nrf5340/cpuapp``, ``nrf54l15dk/nrf54l15/cpuapp``, ``nrf54lm20dk/nrf54lm20b/cpuapp``, ``nrf54lm20dk/nrf54lm20a/cpuapp``, and ``nrf54lm20dongle/nrf54lm20b/cpuapp`` board targets
 .. |matter_dks_wifi| replace:: ``nrf54lm20dk/nrf54lm20b/cpuapp`` and ``nrf54lm20dk/nrf54lm20a/cpuapp`` board targets with the ``nrf7002eb2`` shield attached
 .. |matter_dks_internal| replace:: nRF54LM20 DK
 .. |matter_dks_tfm| replace:: ``nrf54l15dk/nrf54l15/cpuapp`` board target
@@ -78,6 +78,7 @@ Advanced configuration options
 .. include:: /includes/configuration/advanced/tfm.txt
 .. include:: /includes/configuration/advanced/fem.txt
 .. include:: /includes/configuration/advanced/factory_data.txt
+.. include:: /includes/configuration/advanced/factory_data_nrf54lm20dongle.txt
 .. include:: /includes/configuration/advanced/custom_board.txt
 .. include:: /includes/configuration/advanced/internal_memory.txt
 .. include:: /includes/configuration/advanced/nfc_commissioning.txt
@@ -87,7 +88,7 @@ User interface
 
 .. include:: /includes/interface/intro.txt
 
-.. include:: /includes/interface/interface_table_70dk.txt
+.. include:: /includes/interface/interface_table_70dk_lm20_dongle.txt
 
 .. include:: /includes/interface/interface.txt
 
@@ -110,14 +111,24 @@ Second LED:
       Level Control (dimming) is not shown as LED brightness.
       Use a Matter controller, ecosystem application, or UART logs to verify level commands.
 
-First Button:
-   .. include:: /includes/interface/main_button.txt
+.. |dongle_short_press| replace:: it changes the light bulb state to the opposite one.
 
-Second Button:
-   Changes the light bulb state to the opposite one.
+.. tabs::
 
-.. include:: /includes/interface/segger_usb.txt
-.. include:: /includes/interface/nfc.txt
+   .. group-tab:: Other boards
+
+      First Button:
+         .. include:: /includes/interface/main_button.txt
+
+      Second Button:
+         Changes the light bulb state to the opposite one.
+
+      .. include:: /includes/interface/segger_usb.txt
+      .. include:: /includes/interface/nfc.txt
+
+   .. group-tab:: nRF54LM20 Dongle
+
+      .. include:: /includes/interface/nrf54lm20dongle.txt
 
 Building and running
 ********************
@@ -147,7 +158,7 @@ Complete the following steps to test the |matter_name| device using CHIP Tool:
 .. |node_id| replace:: 1
 
 .. include:: /includes/testing/1_prepare_matter_network_thread_wifi.txt
-.. include:: /includes/testing/2_prepare_dk.txt
+.. include:: /includes/testing/2_prepare_board_with_dongle.txt
 .. include:: /includes/testing/3_commission_thread_wifi.txt
 
 .. rst-class:: numbered-step

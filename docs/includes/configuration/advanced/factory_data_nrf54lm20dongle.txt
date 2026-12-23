@@ -1,0 +1,24 @@
+Factory data support for the nRF54LM20 Dongle
+---------------------------------------------
+
+.. toggle::
+
+   In this |matter_type|, |NCS| factory data is disabled by default for the nRF54LM20 Dongle (``nrf54lm20dongle/nrf54lm20b/cpuapp``).
+
+   You can enable factory data for the dongle when programming it with a J-Link debugger.
+   To do this, complete the following steps:
+
+   1. In the :file:`boards/nrf54lm20dongle_nrf54lm20b_cpuapp.overlay` file, replace the ``#include <nrf54lm20dongle_partitions.dtsi>`` line with ``#include <nrf54lm20dongle_factory_data_partitions.dtsi>``.
+      This partition layout adds the factory data partition.
+   #. Set the following Kconfig options to ``y``:
+
+      * :kconfig:option:`CONFIG_CHIP_FACTORY_DATA`
+      * :kconfig:option:`CONFIG_CHIP_FACTORY_DATA_NRFCONNECT_BACKEND`
+      * :kconfig:option:`CONFIG_CHIP_FACTORY_DATA_BUILD`
+      * :kconfig:option:`SB_CONFIG_MATTER_ADD_ON_FACTORY_DATA_GENERATE`
+
+      See the following example command:
+
+      .. code-block:: console
+
+         west build -b nrf54lm20dongle/nrf54lm20b/cpuapp -- -DCONFIG_CHIP_FACTORY_DATA=y -DCONFIG_CHIP_FACTORY_DATA_NRFCONNECT_BACKEND=y -DCONFIG_CHIP_FACTORY_DATA_BUILD=y -DSB_CONFIG_MATTER_ADD_ON_FACTORY_DATA_GENERATE=y

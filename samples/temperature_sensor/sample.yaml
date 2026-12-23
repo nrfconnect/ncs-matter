@@ -25,6 +25,15 @@ tests:
       - nrf54lm20dk/nrf54lm20b/cpuapp
       - nrf54lm20dk/nrf54lm20a/cpuapp
       - nrf54lc10dk/nrf54lc10a/cpuapp
+  sample.matter.temperature_sensor.io_shell.debug:
+    sysbuild: true
+    build_only: true
+    extra_args:
+      - temperature_sensor_SNIPPET=io_shell
+    integration_platforms:
+      - nrf54lm20dongle/nrf54lm20b/cpuapp
+    platform_allow:
+      - nrf54lm20dongle/nrf54lm20b/cpuapp
   sample.matter.temperature_sensor.release:
     sysbuild: true
     build_only: true

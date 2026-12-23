@@ -29,6 +29,16 @@ tests:
       - nrf54lm20dk/nrf54lm20b/cpuapp
       - nrf54lm20dk/nrf54lm20a/cpuapp
       - nrf54lc10dk/nrf54lc10a/cpuapp
+  sample.matter.template.io_shell.debug:
+    sysbuild: true
+    build_only: true
+    extra_args:
+      - CONFIG_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS=y
+      - template_SNIPPET=io_shell
+    integration_platforms:
+      - nrf54lm20dongle/nrf54lm20b/cpuapp
+    platform_allow:
+      - nrf54lm20dongle/nrf54lm20b/cpuapp
   sample.matter.template.nrf7002eb2.debug:
     sysbuild: true
     build_only: true
